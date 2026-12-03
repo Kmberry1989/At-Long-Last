@@ -1,5 +1,5 @@
 import { PlayerPortrait } from './PlayerPortrait.jsx'
-import { BrandText } from './BrandIcon.jsx'
+import { BrandIcon, BrandText } from './BrandIcon.jsx'
 import { IndependentNight } from './IndependentNight.jsx'
 import { Suspense, lazy, startTransition, useEffect, useMemo, useRef, useState } from 'react'
 import { DuelRevealOverlay } from './DuelRevealOverlay.jsx'
@@ -86,6 +86,7 @@ export function GameScreen() {
 function LegacyGameScreen() {
   const { couple, hasPartner, progress } = useCouple()
   const { playAction, playPieceStep, playDiceImpact, playDiceRattle, playDiceCast, playSuccess, playPhase, playThemeArrival, setStage } = useAudio()
+  const { closeGame } = useSession()
   const arrivalCueKeyRef = useRef('')
   const [pacingMode, setPacingMode] = useState(() => {
     try {
@@ -460,6 +461,10 @@ function LegacyGameScreen() {
           />
         </Suspense>
         <div className="hud top">
+          <button className="game-menu-control" type="button" aria-label="Return to menu" title="Return to menu" onClick={() => closeGame?.()}>
+            <BrandIcon name="back" />
+            <span>Menu</span>
+          </button>
           <LoveTank hearts={session.hearts} onOpenGuide={() => setHeartGuideOpen(true)} />
           <button
             type="button"

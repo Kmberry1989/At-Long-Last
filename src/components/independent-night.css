@@ -33,8 +33,25 @@
 @keyframes kiss-recording-pulse { 50% { box-shadow: 0 0 28px rgba(255, 118, 135, .55); } }
 @media (prefers-reduced-motion: reduce) { .kiss-bookend-stamp, .kiss-bookend-action.is-recording { animation: none !important; opacity: .94; transform: translate(-50%, -50%); } }
 .independent-night .hud.top { flex-wrap: nowrap; }
-.game-screen.active.independent-night .hud.top { width: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; grid-template-columns: none; }
-.game-screen.active.independent-night .hud.top .trade-hud-btn { position: relative; flex: 0 0 52px; }
+.game-screen.active.independent-night .hud.top { width: auto; display: flex; align-items: center; justify-content: center; gap: 8px; grid-template-columns: none; }
+.game-screen.active.independent-night .hud.top .trade-hud-btn,
+.game-screen.active.independent-night .hud.top .game-menu-control { position: relative; flex: 0 0 52px; }
+.game-screen.active.independent-night .hud.top .game-menu-control {
+  box-sizing: border-box;
+  width: 52px;
+  height: 52px;
+  min-height: 52px;
+  padding: 0;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid rgba(237, 207, 158, .78);
+  border-radius: 50%;
+  color: #fff2dc;
+  background: radial-gradient(circle at 34% 24%, #654a50, #252032 72%);
+  box-shadow: 0 6px 18px rgba(15, 9, 20, .38), inset 0 1px 0 rgba(255, 248, 229, .28);
+}
+.game-screen.active.independent-night .hud.top .game-menu-control .brand-icon { width: 22px; height: 22px; }
+.game-screen.active.independent-night .hud.top .game-menu-control span { font: 700 9px/1 'DM Sans', Arial, sans-serif; }
 .trade-offer-dot { position: absolute !important; z-index: 2; top: 1px; right: 1px; width: 11px; height: 11px; border: 2px solid #fff5dc; border-radius: 50%; background: #db6878; box-shadow: 0 0 8px #db6878; }
 
 .first-turn-toss {

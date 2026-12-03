@@ -5380,7 +5380,7 @@ body:has(.our-story-screen) .app-shell > .account-toggle { opacity: 0; pointer-e
   right: 10px;
   width: auto;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
 }
 .game-screen .hud.top .chip,
@@ -5402,6 +5402,22 @@ body:has(.our-story-screen) .app-shell > .account-toggle { opacity: 0; pointer-e
 .game-screen .hud.top .chip > strong { font-size: 14px; }
 .game-screen .hud.top .chip > span,
 .game-screen .hud.top .trade-hud-btn > span:first-child { flex: 0 0 auto; }
+.game-screen .hud.top .game-menu-control {
+  width: 100%;
+  height: 42px;
+  min-height: 42px;
+  padding: 0 5px;
+  border: 1px solid rgba(224, 189, 131, .68);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #faecd6;
+  background: linear-gradient(145deg, rgba(40, 30, 43, .97), rgba(20, 25, 36, .97));
+  font: 700 12px/1 'DM Sans', Arial, sans-serif;
+}
+.game-screen .hud.top .game-menu-control .brand-icon { width: 23px; height: 23px; }
 .game-screen .control-badge {
   position: relative;
   isolation: isolate;
@@ -5676,11 +5692,11 @@ body:has(.our-story-screen) .app-shell > .account-toggle { opacity: 0; pointer-e
   z-index: 1;
 }
 
-.game-screen.independent-night .hud.top > .control-badge:nth-child(1)::after { content: 'Trade'; }
-.game-screen:not(.independent-night) .hud.top > .control-badge:nth-child(1)::after { content: 'Hearts'; }
-.game-screen:not(.independent-night) .hud.top > .control-badge:nth-child(2)::after { content: 'Pace'; }
-.game-screen:not(.independent-night) .hud.top > .control-badge:nth-child(3)::after { content: 'Trade'; }
-.game-screen:not(.independent-night) .hud.top > .control-badge:nth-child(4)::after { content: 'Round'; }
+.game-screen.independent-night .hud.top > .trade-hud-btn::after { content: 'Trade'; }
+.game-screen:not(.independent-night) .hud.top > .love-tank::after { content: 'Hearts'; }
+.game-screen:not(.independent-night) .hud.top > .pacing-mode-pill::after { content: 'Pace'; }
+.game-screen:not(.independent-night) .hud.top > .trade-hud-btn::after { content: 'Trade'; }
+.game-screen:not(.independent-night) .hud.top > .chip::after { content: 'Round'; }
 
 /* Corner portraits and the lone trade control read as one intentional board frame. */
 .game-screen.independent-night .hud.players { isolation: isolate; }

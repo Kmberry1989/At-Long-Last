@@ -41,7 +41,7 @@ const MOMENT_COIN_AUTO_DELAY_MS = 1050
 export function IndependentNight() {
   const { couple, hasPartner, progress: coupleProgress } = useCouple()
   const { db, enabled, userId } = useFirebaseApp()
-  const { session, gameOpen, boardState, journalEntries, applyPreviewNight, startFreshSession, canRecoverSession, error: providerError } = useSession()
+  const { session, gameOpen, closeGame, boardState, journalEntries, applyPreviewNight, startFreshSession, canRecoverSession, error: providerError } = useSession()
   const selectedIdStorageKey = `at-long-last:selected-night-step:${session?.id || 'none'}:${userId || 'preview'}`
   const roundRevealDismissedKey = `at-long-last:round-reveals-seen:${session?.id || 'none'}:${userId || 'preview'}`
   const pieceReleaseKey = `at-long-last:piece-box-release:${session?.id || 'none'}`
@@ -580,6 +580,10 @@ export function IndependentNight() {
         </Suspense>
         {progress.canRoll && !selected && !rollPresentation && !showFirstTurnCoin && loaded && boardReady && !working && !rolling && (!usesKissBookend || Boolean(ownKiss)) && <div className="dice-roll-hint" role="status"><span aria-hidden="true">⚄</span> Your turn · tap the dice to roll</div>}
         <div className="hud top">
+          <button className="game-menu-control" type="button" aria-label="Return to menu" title="Return to menu" onClick={() => closeGame?.()}>
+            <BrandIcon name="back" />
+            <span>Menu</span>
+          </button>
           <button className={`trade-hud-btn control-badge${incomingTradeOffer ? ' has-offer' : ''}`} type="button"
             aria-label={incomingTradeOffer ? `Review trade offer from ${session.players[pendingTradeOffer.fromPlayerIndex]?.displayName || 'your person'}` : 'Open Keepsake Trade'}
             title={incomingTradeOffer ? 'Review trade offer' : 'Open Keepsake Trade'}

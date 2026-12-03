@@ -168,6 +168,7 @@ export function SessionProvider({ children }) {
       return null
     }
   })
+  const [previewGameOpen, setPreviewGameOpen] = useState(true)
   const [sessionAttempt, setSessionAttempt] = useState(0)
 
   const { db, enabled, ready, userId } = useFirebaseApp()
@@ -234,7 +235,7 @@ export function SessionProvider({ children }) {
     setBoardState(couple?.boardState || createDefaultBoardState())
   }, [couple?.boardState])
 
-  const gameOpen = !enabled || Boolean(couple?.id && openCoupleId === couple.id)
+  const gameOpen = enabled ? Boolean(couple?.id && openCoupleId === couple.id) : previewGameOpen
   useEffect(() => {
     if (coupleLoading) return
     if (!couple?.id || (openCoupleId && openCoupleId !== couple.id)) {
@@ -256,9 +257,13 @@ export function SessionProvider({ children }) {
   function openGame() {
     setError('')
     setSessionAttempt((attempt) => attempt + 1)
+    if (!enabled) setPreviewGameOpen(true)
     openCouple(couple?.id || null)
   }
-  function closeGame() { openCouple(null) }
+  function closeGame() {
+    if (!enabled) { setPreviewGameOpen(false); return }
+    openCouple(null)
+  }
   async function beginNight(preset = couple?.sessionPreset) {
     if (!couple?.id || working) return
     setWorking(true)
