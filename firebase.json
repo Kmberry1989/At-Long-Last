@@ -6,7 +6,7 @@
         "oAuthBrandDisplayName": "At Long Last",
         "supportEmail": "kylematthewberry@gmail.com",
         "authorizedRedirectUris": [
-          "https://atlonglast.vercel.app"
+          "https://at-long-last.netlify.app"
         ]
       }
     }
