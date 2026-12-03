@@ -27,7 +27,7 @@
 }
 .connect-four-header { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: 100%; min-height: 66px; }
 .connect-four-players { display: contents; }
-.connect-four-player { position: absolute; top: 50%; display: grid; justify-items: center; gap: 2px; min-width: 48px; transform: translateY(-50%); color: rgba(255,239,212,.85); font: 600 clamp(9px, 2.5vw, 12px)/1.1 'DM Sans', Arial, sans-serif; }
+.connect-four-player { position: absolute; top: 50%; display: grid; justify-items: center; gap: 2px; min-width: 48px; transform: translateY(-50%); color: rgba(255,239,212,.85); font: 600 clamp(9px, 2.5vw, 12px)/1.1 'DM Sans', Arial, sans-serif; pointer-events: none; }
 .connect-four-player.player-0 { left: 0; }
 .connect-four-player.player-1 { right: 0; }
 .connect-four-player.is-turn-active { z-index: 5; color: #ffe4ae; }
@@ -43,7 +43,7 @@
 .connect-four-title-block h2 { margin: 2px 0 0; color: #fff0d3; font: 700 clamp(19px, 5vw, 27px)/1 'Fraunces', Georgia, serif; }
 .connect-four-status { margin: 4px 0 0; color: #f4d8ac; font: 700 clamp(11px, 3vw, 14px)/1.15 'DM Sans', Arial, sans-serif; }
 .connect-four-status.is-winner { color: #ffe2a0; text-shadow: 0 0 16px rgba(250,195,99,.68); }
-.connect-four-close { grid-column: 3; grid-row: 1; justify-self: end; width: 36px; height: 36px; padding: 0; border: 1px solid rgba(240,216,179,.32); border-radius: 50%; color: #f9e6c6; background: rgba(255,255,255,.06); font-size: 26px; line-height: 1; cursor: pointer; }
+.connect-four-close { position: relative; z-index: 6; grid-column: 3; grid-row: 1; justify-self: end; width: 36px; height: 36px; padding: 0; border: 1px solid rgba(240,216,179,.32); border-radius: 50%; color: #f9e6c6; background: rgba(255,255,255,.06); font-size: 26px; line-height: 1; cursor: pointer; }
 .connect-four-board-wrap { display: grid; place-items: center; flex: 1 1 auto; width: 100%; min-height: 0; }
 .connect-four-board-stage { position: relative; container-type: size; width: min(100%, 530px); max-height: 100%; aspect-ratio: 1150 / 1367; }
 .connect-four-board-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 20px 24px rgba(0,0,0,.4)); }
