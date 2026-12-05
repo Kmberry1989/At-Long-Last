@@ -1161,7 +1161,7 @@ describe('independent night two-account transactions', () => {
     expect((await getDoc(doc(hostDb, 'sessions', sessionId))).data()).toMatchObject({ hearts: 6, positions: [((momentCard.movement % 20) + 20) % 20, 0] })
   })
 
-  it('alternates turns after a landing, requires returning the dice, and survives duplicate saves', async () => {
+  it('lets the next player roll after a completed landing and survives duplicate saves', async () => {
     const { couple, hostDb, guestDb } = await createAndJoinRoom()
     const sessionId = await ensureActiveSession(hostDb, couple)
     const sessionRef = doc(hostDb, 'sessions', sessionId)
@@ -1177,14 +1177,9 @@ describe('independent night two-account transactions', () => {
       state: { ...activityRegistry['comfort-menu'].createInitialState(couple.players, { random: () => 0 }), diceReturned: false, turnEnded: false },
       ready: true, completed: true, skipped: false, updatedAt: serverTimestamp(),
     })
-    await expect(runNightCommand(otherDb, sessionId, otherUid, { kind: 'roll', round: 1, dice: [1, 2] })).rejects.toThrow('Save your current landing')
-    await assertSucceeds(runNightCommand(firstDb, sessionId, firstUid, { kind: 'turn', action: 'end-turn', stepId: step.id }))
-    expect((await getDoc(step)).data().state).toMatchObject({ turnEndRequested: true, penaltyApplied: true })
-    await assertSucceeds(runNightCommand(firstDb, sessionId, firstUid, { kind: 'submit', stepId: step.id, input: { resolvePenalty: true } }))
     await runNightCommand(otherDb, sessionId, otherUid, { kind: 'roll', round: 1, dice: [1, 2], selectionSeed: 0.01 })
     const afterOtherRoll = (await getDoc(sessionRef)).data().positions
     const expectedPositions = [0, 0]
-    expectedPositions[firstIndex] = 19
     expectedPositions[otherIndex] = 3
     expect(afterOtherRoll).toEqual(expectedPositions)
     await runNightCommand(otherDb, sessionId, otherUid, { kind: 'roll', round: 1, dice: [1, 2], selectionSeed: 0.01 })

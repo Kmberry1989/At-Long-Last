@@ -18,10 +18,11 @@ import { useAudio } from '../audio/AudioProvider.jsx'
 import { arcadeStage } from '../audio/arcadeThemes.js'
 import { savePieceStyle, subscribePieceStyles } from '../features/couple/portraitService.js'
 import { activeFlowerSpecies, localDateStr, resolveFlower } from '../features/couple/progressService.js'
+import { getSessionPreset, SESSION_PRESET_OPTIONS } from '../features/session/sessionPresets.js'
 import './PairingHome.css'
 
 export function PairingHome({ avatar, onAvatarChange }) {
-  const { couple, inviteByEmail, acceptInvitation, declineInvitation, incomingInvitations = [], sentInvitation, invitationsLoading, invitationError, commitPairing, unpair, loading, error, profile, progress: coupleProgress } = useCouple()
+  const { couple, inviteByEmail, acceptInvitation, declineInvitation, incomingInvitations = [], sentInvitation, invitationsLoading, invitationError, commitPairing, unpair, loading, error, profile, progress: coupleProgress, updateSessionPreset } = useCouple()
   const { user, db, enabled, authWorking, verifyEmail, refreshEmailVerification } = useFirebaseApp()
   const { session, gameOpen, readyToPlay, error: sessionError, beginNight, openGame, closeGame, working: sessionWorking, journalEntries = [] } = useSession()
   const audio = useAudio()
@@ -48,6 +49,7 @@ export function PairingHome({ avatar, onAvatarChange }) {
   const [connectFourError, setConnectFourError] = useState('')
   const [connectFourTokenPreview, setConnectFourTokenPreview] = useState({})
   const [arcadeOpen, setArcadeOpen] = useState(false)
+  const [presetSaving, setPresetSaving] = useState(false)
   const profileButtonRef = useRef(null)
   const partner = couple?.players?.find((player) => player.uid !== user?.uid)
   const ownPlayer = couple?.players?.find((player) => player.uid === user?.uid)
@@ -57,6 +59,8 @@ export function PairingHome({ avatar, onAvatarChange }) {
     pieceTexture: pieceStyles[user?.uid]?.pieceTexture || 'smooth',
   }
   const paired = couple?.playerIds?.length === 2
+  const selectedPreset = getSessionPreset(couple?.sessionPreset)
+  const isRoomOwner = couple?.playerIds?.[0] === user?.uid
   const committed = hasCommitted(couple)
   const ownCommitment = couple?.commitments?.includes(user?.uid)
   const hasCurrentNight = Boolean(couple?.activeSessionId && (!session || session.status === 'active'))
@@ -142,7 +146,17 @@ export function PairingHome({ avatar, onAvatarChange }) {
       setStoryScreen('collection')
       return
     }
-    act(() => beginNight('long'))
+    act(() => beginNight(selectedPreset.id))
+  }
+
+  async function chooseSessionPreset(presetId) {
+    if (!isRoomOwner || presetSaving || disabled || presetId === selectedPreset.id) return
+    setPresetSaving(true)
+    try {
+      await updateSessionPreset(presetId)
+    } finally {
+      setPresetSaving(false)
+    }
   }
 
   async function dropConnectFour(column, tokenId) {
@@ -285,6 +299,19 @@ export function PairingHome({ avatar, onAvatarChange }) {
             <button className="ghost-btn" onClick={() => { setConfirmCommit(false); setAcceptPermanent(false) }} type="button">Not yet</button>
           </form> : <button className="primary-btn" disabled={disabled} onClick={() => setConfirmCommit(true)} type="button">Commit</button>}
         </div>}
+        {!hasCurrentNight && <section aria-label="Choose your night length" className="session-preset-chooser">
+          <div className="session-preset-heading">
+            <div><p className="eyebrow">Tonight's pace</p><h3>How much room do you have?</h3></div>
+            <span className="session-preset-current">{selectedPreset.minutesLabel}</span>
+          </div>
+          <p className="support-copy">{isRoomOwner ? 'Choose a pace for both of you. You can change it until the night begins.' : `${partner?.displayName || 'Your person'} is choosing the pace for both of you.`}</p>
+          <div aria-label="Night length" className="session-preset-options" role="radiogroup">
+            {SESSION_PRESET_OPTIONS.map((preset) => <button aria-checked={selectedPreset.id === preset.id} className={`session-preset-option${selectedPreset.id === preset.id ? ' selected' : ''}`} disabled={!isRoomOwner || disabled || presetSaving} key={preset.id} onClick={() => chooseSessionPreset(preset.id)} role="radio" type="button">
+              <span className="session-preset-option-top"><strong>{preset.label}</strong><span>{preset.minutesLabel}</span></span>
+              <span>{preset.description}</span>
+            </button>)}
+          </div>
+        </section>}
         {hasCurrentNight ? <button className="primary-btn night-start-button" disabled={disabled} onClick={openGame} type="button"><BrandIcon name="moon" /><span>Continue our night</span></button> : <button className="primary-btn night-start-button" disabled={disabled} onClick={beginOrChooseTheme} type="button"><BrandIcon name="moon" /><span>{themeAgreed ? 'Begin our night' : 'Choose a theme together'}</span></button>}
         <div className="lobby-game-links">
           <button aria-label="Open Our Arcade" className="secondary-link couple-arcade-lobby-link" onClick={() => { audio?.playArcadeSfx?.('four-ever', 'open'); setArcadeOpen(true) }} type="button"><img alt="" src="/assets/arcade/icons/our-arcade.png" /></button>

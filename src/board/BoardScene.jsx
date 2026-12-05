@@ -568,6 +568,30 @@ export function getBoardCameraShotPose(kind, focus, elapsedSeconds = 0, shotProg
   return { position, target }
 }
 
+export function getBoardIdleCameraPose({ targetFocus, activePos, phoneViewport = false, isKeepsakePhase = false, activePieceMove = false }) {
+  const focus = targetFocus?.isVector3
+    ? targetFocus
+    : new THREE.Vector3(targetFocus?.x || 0, targetFocus?.y || 0, targetFocus?.z || 0)
+  const active = activePos?.isVector3
+    ? activePos
+    : new THREE.Vector3(activePos?.x || 0, activePos?.y || 0, activePos?.z || 0)
+  const focusFactor = phoneViewport ? 0.14 : 0.22
+  const targetFactor = phoneViewport ? 0.28 : 0.38
+  const position = new THREE.Vector3(
+    isKeepsakePhase ? active.x * 0.42 : focus.x * focusFactor,
+    isKeepsakePhase ? 10.5 : activePieceMove ? (phoneViewport ? 15.5 : 13.5) : (phoneViewport ? 20.5 : 18),
+    isKeepsakePhase
+      ? 12.5 + active.z * 0.15
+      : (activePieceMove ? (phoneViewport ? 20 : 17) : (phoneViewport ? 31 : 24)) + focus.z * (phoneViewport ? 0.14 : 0.2),
+  )
+  const target = new THREE.Vector3(
+    isKeepsakePhase ? active.x * 0.35 : focus.x * focusFactor,
+    0,
+    isKeepsakePhase ? active.z * 0.35 : focus.z * targetFactor,
+  )
+  return { position, target }
+}
+
 function createSingleDie(value, skin, isDie2 = false) {
   const die = new THREE.Group()
   const bodyGeometry = new RoundedBoxGeometry(0.96, 0.96, 0.96, 5, 0.16)
@@ -1977,8 +2001,8 @@ export function BoardScene({
         idleMs: latestSceneTime - lastViewInputAt,
       })
       controls.autoRotate = cameraShotMode === 'board' && idleOrbit
+      const phoneViewport = Math.min(mount.clientWidth, mount.clientHeight) <= 600
       if (cameraShotMode !== 'board') {
-        const phoneViewport = Math.min(mount.clientWidth, mount.clientHeight) <= 600
         const pose = getBoardCameraShotPose(cameraShotMode, shotFocus, elapsed, coinShotProgress, phoneViewport)
         const cameraEase = 1 - Math.exp(-frameDeltaSeconds * (cameraShotMode === 'coin' ? 6.5 : 4.5))
         camera.position.lerp(pose.position, cameraEase)
@@ -1992,22 +2016,17 @@ export function BoardScene({
         } else if (!manualView) {
           const isKeepsakePhase = phaseRef.current === 'keepsake'
           const targetFocus = pacingMode === 'sharedSpotlight' || isKeepsakePhase ? activePos : midpoint
-          const targetY = isKeepsakePhase ? 10.5 : activePieceMove ? 13.5 : 18
-          const targetZ = isKeepsakePhase ? 12.5 + activePos.z * 0.15 : (activePieceMove ? 17 : 24) + targetFocus.z * 0.2
+          const idlePose = getBoardIdleCameraPose({ targetFocus, activePos, phoneViewport, isKeepsakePhase, activePieceMove })
           camera.position.x = THREE.MathUtils.lerp(
             camera.position.x,
-            isKeepsakePhase ? activePos.x * 0.42 : targetFocus.x * 0.22,
+            idlePose.position.x,
             0.04,
           )
-          camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, 0.04)
-          camera.position.z = THREE.MathUtils.lerp(
-            camera.position.z,
-            targetZ,
-            0.04,
-          )
-          controls.target.x = THREE.MathUtils.lerp(controls.target.x, isKeepsakePhase ? activePos.x * 0.35 : targetFocus.x * 0.2, 0.04)
-          controls.target.y = THREE.MathUtils.lerp(controls.target.y, 0, 0.04)
-          controls.target.z = THREE.MathUtils.lerp(controls.target.z, isKeepsakePhase ? activePos.z * 0.35 : targetFocus.z * 0.38, 0.04)
+          camera.position.y = THREE.MathUtils.lerp(camera.position.y, idlePose.position.y, 0.04)
+          camera.position.z = THREE.MathUtils.lerp(camera.position.z, idlePose.position.z, 0.04)
+          controls.target.x = THREE.MathUtils.lerp(controls.target.x, idlePose.target.x, 0.04)
+          controls.target.y = THREE.MathUtils.lerp(controls.target.y, idlePose.target.y, 0.04)
+          controls.target.z = THREE.MathUtils.lerp(controls.target.z, idlePose.target.z, 0.04)
         }
       }
 

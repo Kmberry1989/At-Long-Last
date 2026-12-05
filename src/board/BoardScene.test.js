@@ -22,6 +22,7 @@ import {
   createPieceMovePlan,
   getBoardSpaceMotion,
   getBoardCameraShotPose,
+  getBoardIdleCameraPose,
   getLandingEffectForSpaceType,
   getDiceHomeBaseMotion,
   getPlayerPbrFinish,
@@ -266,6 +267,16 @@ describe('cinematic board camera shots', () => {
     expect(Math.hypot(phonePose.position.x, phonePose.position.z)).toBeLessThan(15.48)
     expect(phonePose.position.distanceTo(phonePose.target)).toBeGreaterThan(pose.position.distanceTo(pose.target) * 1.35)
     expect(phonePose.position.y).toBeGreaterThan(pose.position.y)
+  })
+
+  it('widens the idle board framing on phone screens without changing close-up shots', () => {
+    const focus = new THREE.Vector3(0, 0, 0)
+    const desktop = getBoardIdleCameraPose({ targetFocus: focus, activePos: focus })
+    const phone = getBoardIdleCameraPose({ targetFocus: focus, activePos: focus, phoneViewport: true })
+
+    expect(phone.position.distanceTo(phone.target)).toBeGreaterThan(desktop.position.distanceTo(desktop.target) * 1.15)
+    expect(phone.position.y).toBeGreaterThan(desktop.position.y)
+    expect(phone.position.z).toBeGreaterThan(desktop.position.z)
   })
 })
 

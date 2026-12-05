@@ -14,7 +14,7 @@ function pair() {
 }
 beforeEach(() => {
   localStorage.clear()
-  state.couple = { couple: null, hasPartner: false, loading: false, profile: { displayName: 'Alex' }, inviteByEmail: vi.fn(), acceptInvitation: vi.fn(), declineInvitation: vi.fn(), incomingInvitations: [], sentInvitation: null, commitPairing: vi.fn(), unpair: vi.fn(), launchPreview: vi.fn(), error: '' }
+  state.couple = { couple: null, hasPartner: false, loading: false, profile: { displayName: 'Alex' }, inviteByEmail: vi.fn(), acceptInvitation: vi.fn(), declineInvitation: vi.fn(), incomingInvitations: [], sentInvitation: null, commitPairing: vi.fn(), unpair: vi.fn(), launchPreview: vi.fn(), updateSessionPreset: vi.fn(), error: '' }
   state.firebase = { ready: true, enabled: true, isSignedIn: true, user: { uid: 'a', displayName: 'Alex', email: 'alex@example.test', emailVerified: true }, authWorking: false, signOutUser: vi.fn(), signInWithEmail: vi.fn(), signInWithProvider: vi.fn(), createAccount: vi.fn(), updateDisplayName: vi.fn() }
   state.session = { readyToPlay: false, gameOpen: false, error: '', beginNight: vi.fn(), openGame: vi.fn(), closeGame: vi.fn(), journalEntries: [] }
 })
@@ -120,18 +120,29 @@ describe('permanent pairing menus', () => {
     expect(screen.getByRole('button', { name: 'Verify email' })).toBeVisible()
     expect(screen.queryByRole('button', { name: 'Commit' })).toBeNull()
   })
-  it('starts the longest night from one centered action without lobby editing or length choices', () => {
-    pair(); state.couple.progress = { selectedTheme: 'garden' }; render(<LobbyScreen />)
+  it('starts the Quick night by default and lets the room owner choose a longer pace', async () => {
+    pair(); state.couple.progress = { selectedTheme: 'garden' }; state.couple.updateSessionPreset = vi.fn(async (preset) => { state.couple.couple.sessionPreset = preset }); render(<LobbyScreen />)
     expect(screen.queryByRole('button', { name: /Couple's Vault|Milestones/i })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Scrapbook' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Collection' })).toBeNull()
-    expect(screen.queryByText('Length')).toBeNull()
-    expect(screen.queryByRole('button', { name: /Edit Name/i })).toBeNull()
-    expect(screen.queryByRole('button', { name: /Quick|Date night|Stay awhile/ })).toBeNull()
+    expect(screen.getByRole('radiogroup', { name: 'Night length' })).toBeVisible()
+    expect(screen.getByRole('radio', { name: /Quick.*10 min/i })).toHaveAttribute('aria-checked', 'true')
+    expect(screen.getByRole('radio', { name: /Date night.*25 min/i })).toBeVisible()
+    expect(screen.getByRole('radio', { name: /Stay awhile.*40 min/i })).toBeVisible()
     const start = screen.getByRole('button', { name: 'Begin our night' })
     expect(start.querySelector('.brand-icon')).not.toBeNull()
+    fireEvent.click(screen.getByRole('radio', { name: /Stay awhile.*40 min/i }))
+    expect(state.couple.updateSessionPreset).toHaveBeenCalledWith('long')
+    await waitFor(() => expect(screen.getByRole('radio', { name: /Stay awhile.*40 min/i })).toHaveAttribute('aria-checked', 'true'))
     fireEvent.click(start)
     expect(state.session.beginNight).toHaveBeenCalledWith('long')
+  })
+  it('shows the shared preset to the partner without allowing a second writer', () => {
+    pair(); state.couple.couple.players[0].uid = 'host'; state.couple.couple.players[1].uid = 'a'; state.couple.couple.playerIds = ['host', 'a']; state.couple.couple.sessionPreset = 'long'
+    render(<LobbyScreen />)
+    expect(screen.getByText(/Alex is choosing the pace/)).toBeVisible()
+    expect(screen.getByRole('radio', { name: /Stay awhile.*40 min/i })).toHaveAttribute('aria-checked', 'true')
+    expect(screen.getByRole('radio', { name: /Quick.*10 min/i })).toBeDisabled()
   })
   it('routes a new couple with no matching theme vote to Collection before starting', () => {
     pair(); render(<LobbyScreen />)

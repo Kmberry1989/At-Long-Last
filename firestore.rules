@@ -456,7 +456,7 @@ service cloud.firestore {
       return changed.hasAny(['commitments', 'commitmentEmails', 'committedAt']) ? isCommitUpdate(coupleId)
         : request.resource.data.status == 'unpaired' ? isUnpairUpdate()
         : resource.data.status == 'waiting' && request.resource.data.status == 'paired' ? isPairingJoinUpdate(coupleId)
-        : changed.hasAny(['activeSessionId', 'sessionPreset']) && changed.hasOnly(['activeSessionId', 'sessionPreset', 'updatedAt'])
+        : changed.hasAny(['activeSessionId']) && changed.hasOnly(['activeSessionId', 'sessionPreset', 'updatedAt'])
           ? (request.resource.data.activeSessionId == null ? isDetachNightUpdate(coupleId) : isPairingNightUpdate(coupleId))
         : changed.hasOnly(['boardState', 'updatedAt']) ? isValidBoardRewardUpdate()
         : isValidCoupleLifecycleUpdateCompact(coupleId);
@@ -628,6 +628,7 @@ service cloud.firestore {
                 changed.hasOnly(['sessionPreset', 'updatedAt'])
                 && before.playerIds[0] == request.auth.uid
                 && hasNoActiveSession(before)
+                && before.status in ['waiting', 'paired']
                 && isPreset(after.sessionPreset)
               )
               || (
@@ -745,6 +746,10 @@ service cloud.firestore {
         'plot-twist', 'soundtrack-shuffle', 'emoji-forecast',
         'closer-than-words', 'date-trailer', 'favorite-detail',
         'green-light-tonight', 'chemistry-recipe', 'doorstep-scene',
+        'repair-kit', 'long-distance-window', 'kindness-ledger',
+        'quiet-company', 'couple-coop', 'what-if-machine',
+        'museum-gift-shop', 'daily-double', 'longing-ledger',
+        'slow-hello', 'whispered-map', 'afterglow-notes',
       ];
     }
 
@@ -1129,8 +1134,7 @@ service cloud.firestore {
     function isValidActiveSessionMutationBudget() {
       let after = request.resource.data;
       let changed = after.diff(resource.data).affectedKeys();
-      return isParticipant(resource.data.coupleId)
-        && after.keys().size() == resource.data.keys().size()
+      return after.keys().size() == resource.data.keys().size()
         && after.keys().hasOnly(resource.data.keys())
         && resource.data.status == 'active'
         && after.status == 'active'
@@ -1170,6 +1174,16 @@ service cloud.firestore {
         && after.updatedAt == request.time;
     }
 
+    // Active independent-night and activity transactions never change the
+    // session lifecycle status. Dispatch those writes to the bounded validator
+    // without also evaluating the terminal/session-schema validators.
+    function isActiveSessionMutationCandidate() {
+      return resource.data.status == 'active'
+        && request.resource.data.status == 'active'
+        && request.resource.data.endedAt == null
+        && resource.data.get('pacingVersion', 0) == 1;
+    }
+
     function isValidActivity(data) {
       return data is map
         && data.keys().hasAll([
@@ -1198,22 +1212,28 @@ service cloud.firestore {
 
     function isValidActivityCreate() {
       let data = request.resource.data;
-      return isValidActivity(data)
-        && isParticipant(data.coupleId)
-        && exists(
-          /databases/$(database)/documents/sessions/$(data.sessionId)
-        )
-        && get(
-          /databases/$(database)/documents/sessions/$(data.sessionId)
-        ).data.coupleId == data.coupleId
-        && get(
-          /databases/$(database)/documents/sessions/$(data.sessionId)
-        ).data.status == 'active'
+      let sessionPath = /databases/$(database)/documents/sessions/$(data.sessionId);
+      // Creates never carry a result or resolvedAt; keep this envelope
+      // separate from the heavier completion-result validator.
+      return data is map
+        && data.keys().hasAll([
+          'coupleId', 'sessionId', 'state', 'status', 'type',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'coupleId', 'sessionId', 'state', 'status', 'type',
+          'createdAt', 'updatedAt'
+        ])
+        && isBoundedString(data.coupleId, 1, 128)
+        && isBoundedString(data.sessionId, 1, 128)
+        && isValidActivityStateMinimal(data.type, data.state)
         && data.status == 'in_progress'
-        && !('result' in data)
-        && !('resolvedAt' in data)
+        && data.type in activityIds()
         && data.createdAt == request.time
-        && data.updatedAt == request.time;
+        && data.updatedAt == request.time
+        && exists(sessionPath)
+        && get(sessionPath).data.coupleId == data.coupleId
+        && get(sessionPath).data.status == 'active';
     }
 
     function isValidActivityUpdate() {
@@ -1989,7 +2009,9 @@ service cloud.firestore {
         && isActiveParticipant(resource.data.coupleId)
         && (request.resource.data.status == 'abandoned'
           ? (isValidLegacySessionAbandon(sessionId) || isValidSessionUpdateCompact())
-          : (isValidIndependentCompletion() || isValidActiveSessionTouch() || isValidActiveSessionMutationBudget() || isValidSessionUpdateCompact()));
+          : (isActiveSessionMutationCandidate()
+            ? isValidActiveSessionMutationBudget()
+            : (isValidIndependentCompletion() || isValidSessionUpdateCompact())));
 
       allow delete: if false;
     }
@@ -2016,12 +2038,12 @@ service cloud.firestore {
             && (!guides.keys().hasAny(['0']) || validPortraitGuide(guides['0']))
             && (!guides.keys().hasAny(['1']) || validPortraitGuide(guides['1'])));
       }
-      function validStep(data) {
+      function validStep(data, nightData) {
         return data.keys().hasAll(['kind', 'type', 'round', 'ownerIndex', 'state', 'ready', 'completed', 'skipped', 'updatedAt'])
           && data.keys().hasOnly(['kind', 'type', 'round', 'ownerIndex', 'state', 'ready', 'completed', 'skipped', 'updatedAt'])
           && data.kind in ['activity', 'duel', 'keepsake', 'board']
           && isBoundedString(data.type, 1, 100)
-          && data.round is int && data.round >= 1 && data.round <= night().totalRounds
+          && data.round is int && data.round >= 1 && data.round <= nightData.totalRounds
           && data.ownerIndex in [-1, 0, 1]
           && data.state is map && data.state.keys().size() <= 25
           && validPortraitGuides(data)
@@ -2037,8 +2059,8 @@ service cloud.firestore {
         return after == before || (after.size() == before.size() + 1
           && after.hasAll(before) && after[after.size() - 1].playerIndex == mine);
       }
-      function preservesPartnerInput() {
-        let index = night().players[0].uid == request.auth.uid ? 0 : 1;
+      function preservesPartnerInput(nightData) {
+        let index = nightData.players[0].uid == request.auth.uid ? 0 : 1;
         let mine = string(index);
         let keys = resource.data.state.keys();
         return resource.data.kind == 'duel' ? (resource.data.type == 'portrait-panic-directed'
@@ -2056,7 +2078,7 @@ service cloud.firestore {
           : keys.hasAny(['submissions']) ? ownMapOnly('submissions', mine)
           : keys.hasAny(['captions']) ? ownMapOnly('captions', mine) : true;
       }
-      function isTurnMetadataUpdate() {
+      function isTurnMetadataUpdate(nightData) {
         let stateChanges = request.resource.data.state.diff(resource.data.state).affectedKeys();
         return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state', 'updatedAt'])
           && stateChanges.hasOnly([
@@ -2064,30 +2086,39 @@ service cloud.firestore {
             'penaltyResolution', 'penaltyMove', 'race'
           ])
           && resource.data.ownerIndex in [0, 1]
-          && night().players[resource.data.ownerIndex].uid == request.auth.uid
+          && nightData.players[resource.data.ownerIndex].uid == request.auth.uid
           && resource.data.completed
           && (request.resource.data.state.get('diceReturned', false) == true
             || request.resource.data.state.get('turnEndRequested', false) == true
             || request.resource.data.state.get('penaltyResolution', null) != null);
       }
-      allow read: if isAuthenticated() && request.auth.uid in [night().players[0].uid, night().players[1].uid];
-      allow create: if isActiveParticipant(night().coupleId)
-        && night().get('pacingVersion', 0) == 1 && night().status == 'active'
-        && validStep(request.resource.data)
-        && (request.resource.data.kind == 'duel'
-          ? (request.resource.data.ownerIndex == -1 && stepId == 'duel-' + string(request.resource.data.round) && request.resource.data.type in ['constellation-home', 'heartbeat-hold-tender', 'letterpress-one-word', 'sync-breath', 'gratitude-duel', 'doodle-duel-memory', 'portrait-panic-directed', 'wavelength-slider', 'emoji-court', 'reaction-heart', 'kiss-courier', 'fever-dream-date', 'voice-note-trailer', 'temperature-check', 'slow-draw-portrait-romantic', 'wavelength-duel', 'love-in-the-blanks', 'our-next-line'])
-          : (request.resource.data.ownerIndex in [0, 1]
-            && night().players[request.resource.data.ownerIndex].uid == request.auth.uid
-            && stepId == 'roll-' + string(request.resource.data.round) + '-' + string(request.resource.data.ownerIndex)))
-        && (request.resource.data.kind != 'activity' || request.resource.data.type in activityIds());
-      allow update: if isActiveParticipant(night().coupleId)
-        && night().status == 'active' && validStep(request.resource.data)
-        && (isTurnMetadataUpdate() || preservesPartnerInput())
-        && (resource.data.kind != 'keepsake' && resource.data.kind != 'board' || night().players[resource.data.ownerIndex].uid == request.auth.uid)
+      function isNightParticipant() {
+        let nightData = night();
+        return isAuthenticated() && request.auth.uid in [nightData.players[0].uid, nightData.players[1].uid];
+      }
+      function isValidStepCreate() {
+        let nightData = night();
+        let data = request.resource.data;
+        return isActiveParticipant(nightData.coupleId)
+          && nightData.get('pacingVersion', 0) == 1 && nightData.status == 'active'
+          && validStep(data, nightData)
+          && (data.kind == 'duel'
+            ? (data.ownerIndex == -1 && stepId == 'duel-' + string(data.round) && data.type in ['constellation-home', 'heartbeat-hold-tender', 'letterpress-one-word', 'sync-breath', 'gratitude-duel', 'doodle-duel-memory', 'portrait-panic-directed', 'wavelength-slider', 'emoji-court', 'reaction-heart', 'kiss-courier', 'fever-dream-date', 'voice-note-trailer', 'temperature-check', 'slow-draw-portrait-romantic', 'wavelength-duel', 'love-in-the-blanks', 'our-next-line'])
+            : (data.ownerIndex in [0, 1]
+              && nightData.players[data.ownerIndex].uid == request.auth.uid
+              && stepId == 'roll-' + string(data.round) + '-' + string(data.ownerIndex)))
+          && (data.kind != 'activity' || data.type in activityIds());
+      }
+      function isValidStepUpdate() {
+        let nightData = night();
+        return isActiveParticipant(nightData.coupleId)
+        && nightData.status == 'active' && validStep(request.resource.data, nightData)
+        && (isTurnMetadataUpdate(nightData) || preservesPartnerInput(nightData))
+        && (resource.data.kind != 'keepsake' && resource.data.kind != 'board' || nightData.players[resource.data.ownerIndex].uid == request.auth.uid)
         && (!request.resource.data.state.diff(resource.data.state).affectedKeys().hasAny([
           'diceReturned', 'turnEnded', 'turnEndRequested', 'penaltyApplied', 'penaltyCard',
           'penaltyResolution', 'penaltyMove'
-        ]) || night().players[resource.data.ownerIndex].uid == request.auth.uid)
+        ]) || nightData.players[resource.data.ownerIndex].uid == request.auth.uid)
         && (!resource.data.completed || (
           request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state', 'updatedAt'])
           && (resource.data.kind == 'board'
@@ -2109,8 +2140,12 @@ service cloud.firestore {
               'penaltyResolution', 'penaltyMove', 'race'
             ])
           )))
-        && (!resource.data.skipped || isTurnMetadataUpdate())
+        && (!resource.data.skipped || isTurnMetadataUpdate(nightData))
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state', 'ready', 'completed', 'skipped', 'updatedAt']);
+      }
+      allow read: if isNightParticipant();
+      allow create: if isValidStepCreate();
+      allow update: if isValidStepUpdate();
       allow delete: if false;
     }
 

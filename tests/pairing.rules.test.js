@@ -4,6 +4,7 @@ import { doc, getDoc, setDoc, updateDoc, deleteDoc, deleteField } from 'firebase
 import { beforeAll, beforeEach, afterAll, describe, expect, it } from 'vitest'
 import { recordNightComplete } from '../src/features/couple/progressService.js'
 import { acknowledgeMoment } from '../src/features/couple/milestoneService.js'
+import { updateCoupleSessionPreset } from '../src/features/couple/coupleService.js'
 import { createPairingInvite, acceptPairingInvite, commitPairing, unpairAccounts, beginPairingNight, refreshPairingInvite, emailLockKey } from '../src/features/couple/pairingService.js'
 let env
 const email = (uid) => `${uid}@example.test`
@@ -63,6 +64,21 @@ describe('persistent pairing and permanent email commitments', () => {
     const results = await Promise.all([beginPairingNight({ db: b, coupleId: id, preset }), beginPairingNight({ db: a, coupleId: id, preset })])
     expect(results[0]).toBe(results[1])
     expect((await getDoc(doc(a, 'couples', id))).data().playerIds).toEqual(['alpha', 'beta'])
+  })
+  it('persists the host-selected preset to both accounts before creating the shared session', async () => {
+    const { a, b, id } = await connect()
+    expect((await getDoc(doc(b, 'couples', id))).data().sessionPreset).toBe('quick')
+
+    await updateCoupleSessionPreset({ db: a, coupleId: id, preset: 'long', userId: 'alpha' })
+
+    expect((await getDoc(doc(dbFor('beta'), 'couples', id))).data().sessionPreset).toBe('long')
+    await expect(updateCoupleSessionPreset({ db: b, coupleId: id, preset: 'standard', userId: 'beta' })).rejects.toThrow(/room owner/)
+
+    const sessionId = await beginPairingNight({ db: a, coupleId: id, preset: 'long' })
+    const reloadedGuest = await getDoc(doc(dbFor('beta'), 'couples', id))
+    const session = await getDoc(doc(dbFor('beta'), 'sessions', sessionId))
+    expect(reloadedGuest.data()).toMatchObject({ activeSessionId: sessionId, sessionPreset: 'long' })
+    expect(session.data()).toMatchObject({ coupleId: id, preset: 'long', status: 'active' })
   })
   it('archives an uncommitted connection without deleting its saved history', async () => {
     const { a, b, id } = await connect(); await unpairAccounts({ db: a, coupleId: id, userId: 'alpha' })

@@ -29,6 +29,7 @@ import {
   waterFlower as waterFlowerDocument,
 } from './progressService.js'
 import { createDefaultBoardState } from '../session/sessionWiring.js'
+import { getSessionPreset } from '../session/sessionPresets.js'
 import { PLAYER_THEMES, resolvePlayerAvatar } from './playerAvatar.js'
 
 import { sendEmailInvitation, acceptEmailInvitation, declineEmailInvitation, subscribeToEmailInvitations, subscribeToSentInvitation } from './emailInvitationService.js'
@@ -384,7 +385,7 @@ export function CoupleProvider({ children }) {
       inviteCode: 'PREVIEW',
       shareLink: '',
       status: 'paired',
-      sessionPreset: 'standard',
+      sessionPreset: 'quick',
       playerIds: ['preview-you', 'preview-echo'],
       players: [
         {
@@ -407,7 +408,17 @@ export function CoupleProvider({ children }) {
   }
 
   async function updateSessionPreset(preset) {
-    if (!db || !couple?.id || !userId) {
+    if (!couple?.id || !userId) {
+      return
+    }
+
+    if (!enabled) {
+      const nextPreset = getSessionPreset(preset).id
+      setPreviewCouple((current) => current ? { ...current, sessionPreset: nextPreset } : current)
+      return
+    }
+
+    if (!db) {
       return
     }
 
@@ -647,7 +658,7 @@ export function CoupleProvider({ children }) {
       pickFlower,
       publicLobbyMessages,
       publicLobbies,
-      sessionPreset: couple?.sessionPreset || 'standard',
+      sessionPreset: couple?.sessionPreset || 'quick',
       roomVisibility: couple?.visibility ?? 'private',
       setRoomVisibility,
       selectedPublicLobbyId,
