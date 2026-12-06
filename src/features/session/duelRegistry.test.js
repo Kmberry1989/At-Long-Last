@@ -10,17 +10,22 @@ describe('duelRegistry', () => {
     expect(duelRegistry['wavelength-duel'].resolveHearts(perfect, perfect)).toBe(10)
     expect(duelRegistry['wavelength-duel'].resolveHearts(perfect, { excerpt: 'a=bbbbb;g=bbbbb' })).toBe(2)
   })
-  it('contains the full 18-item duel pack with unique ids', () => {
-    expect(duelIds).toHaveLength(18)
-    expect(new Set(duelIds).size).toBe(18)
+  it('contains the full 21-item duel pack with unique ids', () => {
+    expect(duelIds).toHaveLength(21)
+    expect(new Set(duelIds).size).toBe(21)
     expect(duelIds).toContain('wavelength-duel')
     expect(duelIds).toContain('love-in-the-blanks')
     expect(duelIds).toContain('our-next-line')
+    expect(duelIds).toEqual(expect.arrayContaining([
+      'doodle-duel-postcard',
+      'doodle-duel-tiny-world',
+      'doodle-duel-repair',
+    ]))
   })
 
   it('keeps legacy duel implementations available without adding them to new nights', () => {
-    expect(duelIds).toHaveLength(18)
-    expect(selectableDuelDefinitions).toHaveLength(10)
+    expect(duelIds).toHaveLength(21)
+    expect(selectableDuelDefinitions).toHaveLength(13)
     expect(duelRegistry['heartbeat-hold-tender']).toBeDefined()
     expect(duelRegistry['reaction-heart']).toBeDefined()
     expect(selectableDuelDefinitions.map((entry) => entry.id)).not.toContain('heartbeat-hold-tender')
@@ -35,6 +40,11 @@ describe('duelRegistry', () => {
     expect(gratitudePrompts).toContain('A kind boundary you respect that helps me feel safe')
     expect(selectableDuelDefinitions.map((entry) => entry.id)).toContain('gratitude-duel')
     expect(selectableDuelDefinitions.map((entry) => entry.id)).toContain('portrait-panic-directed')
+    expect(selectableDuelDefinitions.map((entry) => entry.id)).toEqual(expect.arrayContaining([
+      'doodle-duel-postcard',
+      'doodle-duel-tiny-world',
+      'doodle-duel-repair',
+    ]))
   })
 
   it('retries when both players are too close', () => {

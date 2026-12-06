@@ -827,6 +827,18 @@ const duelComponentMap = {
     component: DoodleDuel,
     resolveTie: resolveSharedCompletion,
   },
+  'doodle-duel-postcard': {
+    component: DoodleDuel,
+    resolveTie: resolveSharedCompletion,
+  },
+  'doodle-duel-repair': {
+    component: DoodleDuel,
+    resolveTie: resolveSharedCompletion,
+  },
+  'doodle-duel-tiny-world': {
+    component: DoodleDuel,
+    resolveTie: resolveSharedCompletion,
+  },
   'emoji-court': {
     component: TextSprintDuel,
     resolveTie: resolveSharedCompletion,

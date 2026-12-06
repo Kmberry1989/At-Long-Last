@@ -8,9 +8,9 @@ const players = [
   { uid: 'avery', displayName: 'Avery' },
   { uid: 'rowan', displayName: 'Rowan' },
 ]
-const twoAnswerActivityIds = activityIds.filter(id => {
+const textEntryActivityIds = activityIds.filter(id => {
   const state = activityRegistry[id].createInitialState(players, { activePlayerIndex: 0, random: () => 0, history: [] })
-  return Object.keys(state).sort().join(',') === 'activityId,entries,prompt,turnIndex'
+  return Array.isArray(state.entries) && state.entries.length === 0
 })
 
 describe('activity catalog opening playtest', () => {
@@ -37,8 +37,8 @@ describe('activity catalog opening playtest', () => {
   })
 })
 
-describe('two-answer activity playtest', () => {
-  it.each(twoAnswerActivityIds)('%s completes in either player order', id => {
+describe('text-entry activity playtest', () => {
+  it.each(textEntryActivityIds)('%s completes in either player order', id => {
     const entry = activityRegistry[id]
     for (const order of [[0, 1], [1, 0]]) {
       let state = entry.createInitialState(players, { activePlayerIndex: order[0], random: () => 0, history: [] })

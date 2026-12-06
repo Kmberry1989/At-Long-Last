@@ -713,3 +713,18 @@ Original prompt: gameplay test and audit and feedback. WITH SUGGESTIONS FOR REPL
 - Removed Comfort Menu from the weighted board activity cycle and random activity picker; kept it in the full registry so older saved nights can still resolve it.
 - Split its prompts into the catalog's archived activity section and updated the active/archive counts.
 - Validation: `git diff --check` passed. No tests were run.
+
+## 2026-12-05 — Wave Five activity and doodle expansion
+
+- Added Story Stitch, a four-turn alternating collaborative story, and Signal Swap, a two-player hidden 4×4 coordinate game with overlap scoring. Both write journal-ready payloads and reject invalid turn/input submissions.
+- Added three selectable Doodle Duel variants: Postcard Sketch, Tiny World, and Repair Sketch. They reuse the verified canvas duel implementation, receive distinct registry/rules entries, and have generated visual tile/art support.
+- Generated and inspected `public/assets/activity-tiles/story-stitch.png` and `public/assets/activity-tiles/signal-swap.png` with the image-generation tool, then wired them into activity tiles and the duel arena.
+- Focused regressions passed for the new activity state machines, art map, full catalog rendering, duel registry, and session wiring. Firestore emulator suite passed 64/64. Production build and `git diff --check` passed; lint retains three existing warnings.
+- Local Playwright client ran against both preview URLs without browser console errors, but the configured local Firebase auth gate showed the sign-in screen instead of allowing the unauthenticated preview route. Authenticated local preview and physical-device interaction remain separate certification work.
+- Repaired the stale `activityRegistry.test.js` contracts and empty text-entry suite while adding the new regressions. The full app suite still reports 577/602 passing with 25 unrelated legacy failures, concentrated in stale ActivityCardModal/duel UI contracts, sealed-activity expectations, independent-night pacing, and WebGL renderer setup; the focused Wave Five set is green.
+- Added accessible row/column names to Signal Swap cells, removed hidden coordinates from the browser debug state, and mapped the new doodle duels to the existing sketch art. Kept the additions within the shared board activity flow.
+
+## 2026-12-05 — Shared journey replay
+
+- Expanded the night replay with two round-by-round player lanes, each turn's destination and dice total, plus the saved scrapbook highlights. The opening player appears first so the visual order follows the shared board turn.
+- Added responsive horizontal scrolling for longer nights and keyboard/screen-reader labels for route stops. The route appears from the current finale; historical scrapbook replays continue to show the saved moments they already have.

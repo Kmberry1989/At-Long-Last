@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { JournalTimeline } from './JournalTimeline.jsx'
+import { BrandIcon } from './BrandIcon.jsx'
+import { BOARD_SPACES } from '../features/session/boardConfig.js'
 import './night-replay.css'
 
 const HIGHLIGHT_LIMIT = 8
@@ -73,7 +75,65 @@ export function selectNightHighlights(entries, now = Date.now()) {
   return selected.map(({ entry }) => entry)
 }
 
-export function NightReplay({ entries, players = [], onClose }) {
+const ROUTE_ICONS = { connection: 'promise', duel: 'duel', heart: 'heart', keepsake: 'treasure', oops: 'reset' }
+
+function NightRoute({ steps, players, totalRounds, startingPlayerIndex = 0 }) {
+  if (!Array.isArray(steps) || !steps.length) return null
+
+  const rounds = Array.from({ length: Math.max(1, Number(totalRounds) || 0) }, (_, index) => index + 1)
+  const laneOrder = players.length === 2
+    ? [startingPlayerIndex, 1 - startingPlayerIndex]
+    : players.map((_, playerIndex) => playerIndex)
+  const movesByPlayer = players.map((_, playerIndex) => new Map(
+    steps
+      .filter(step => step.ownerIndex === playerIndex && step.state?.move)
+      .map(step => [step.round, { move: step.state.move, completed: step.completed }]),
+  ))
+
+  return (
+    <section aria-label="Our shared route" className="night-route-section">
+      <h3>Our shared route</h3>
+      <div className="night-route-scroll" tabIndex="0" aria-label="Scroll through the night’s board rounds">
+        <div className="night-route-grid" style={{ '--route-rounds': rounds.length }}>
+          <span className="night-route-corner" aria-hidden="true" />
+          {rounds.map(round => <strong className="night-route-round" key={round}>Round {round}</strong>)}
+          {laneOrder.map(playerIndex => {
+            const player = players[playerIndex]
+            const color = player.color || (playerIndex === 0 ? '#be7180' : '#709b9b')
+            const label = player.displayName || `Player ${playerIndex + 1}`
+            return (
+              <div className="night-route-lane" key={player.uid || playerIndex}>
+                <strong className="night-route-player" style={{ '--route-player': color }}>{label}</strong>
+                {rounds.map(round => {
+                  const record = movesByPlayer[playerIndex].get(round)
+                  const move = record?.move
+                  const destination = move ? BOARD_SPACES.find(space => space.id === move.spaceId) : null
+                  const diceTotal = Array.isArray(move?.dice) ? move.dice.reduce((sum, die) => sum + die, 0) : move?.steps
+                  return (
+                    <div
+                      aria-label={move ? `Round ${round}: ${label} rolled ${diceTotal} and landed on ${destination?.label || 'a board space'}${record.completed ? ', completed' : ''}` : `Round ${round}: no saved move`}
+                      className={`night-route-stop${record?.completed ? ' complete' : ''}${move ? '' : ' empty'}`}
+                      key={round}
+                      role="group"
+                    >
+                      {move ? <>
+                        <span className="night-route-marker" style={{ '--route-player': color }}><BrandIcon name={ROUTE_ICONS[destination?.type] || 'sparkle'} /></span>
+                        <strong>{destination?.label || 'Board stop'}</strong>
+                        <span className="night-route-roll"><BrandIcon name="dice" /> {diceTotal}</span>
+                      </> : <span aria-hidden="true">·</span>}
+                    </div>
+                  )
+                })}
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function NightReplay({ entries, players = [], steps, totalRounds, startingPlayerIndex = 0, onClose }) {
   const closeRef = useRef(null)
   const highlights = useMemo(() => selectNightHighlights(entries), [entries])
 
@@ -98,13 +158,15 @@ export function NightReplay({ entries, players = [], onClose }) {
   return createPortal(<div className="night-replay-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose?.() }}>
     <section aria-label="Replay this night" aria-modal="true" className="night-replay-dialog" role="dialog">
       <header className="night-replay-header">
-        <div><p className="eyebrow">A few favorite pages</p><h2>Replay this night</h2></div>
-        <button aria-label="Close replay" className="ghost-btn" onClick={onClose} ref={closeRef} type="button">Close</button>
+        <h2>Replay this night</h2>
       </header>
       <p className="night-replay-intro">A little rewind through the moments you saved together.</p>
+      <NightRoute startingPlayerIndex={startingPlayerIndex} players={players} steps={steps} totalRounds={totalRounds} />
+      <h3 className="night-replay-saved-heading">Saved moments</h3>
       {highlights.length
         ? <JournalTimeline entries={highlights} players={players} revealVaults />
         : <div className="journal-card journal-empty scrapbook-empty"><strong>No saved moments to replay yet</strong></div>}
+      <button aria-label="Close replay" className="night-replay-close" onClick={onClose} ref={closeRef} type="button">Close</button>
     </section>
   </div>, document.body)
 }

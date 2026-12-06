@@ -660,7 +660,7 @@ export function IndependentNight() {
       {session.phase === 'finale' && nightPiecesCollected && <FinaleScreen session={session} finalSummary={buildFinalSummary(session, tonight)} journalEntries={journalEntries}
         themeId={coupleProgress?.selectedTheme || 'cozy'} players={session.players} canPlayAgain={canRecoverSession} working={working}
         onOpenScrapbook={() => setJournalOpen(true)} onOpenReplay={() => setNightReplayOpen(true)} onPlayAgain={startFreshSession} />}
-      {nightReplayOpen && <NightReplay entries={journalEntries.filter(entry => entry.sessionId === session.id)} players={session.players} onClose={() => setNightReplayOpen(false)} />}
+      {nightReplayOpen && <NightReplay entries={journalEntries.filter(entry => entry.sessionId === session.id)} players={session.players} steps={steps} totalRounds={session.totalRounds} startingPlayerIndex={session.startingPlayerIndex} onClose={() => setNightReplayOpen(false)} />}
       <Suspense fallback={null}><JournalDrawer sessionId={session.id} entries={journalEntries} players={session.players} onClose={() => setJournalOpen(false)} open={journalOpen} /></Suspense>
       <TruceTradeModal isOpen={tradeOpen && session.phase === 'turn'} onClose={() => setTradeOpen(false)} session={session} playerIndex={playerIndex}
         onSendOffer={({ offeredInstanceId }) => run({ kind: 'tradeOffer', offeredInstanceId })}

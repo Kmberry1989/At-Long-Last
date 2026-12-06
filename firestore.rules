@@ -750,6 +750,7 @@ service cloud.firestore {
         'quiet-company', 'couple-coop', 'what-if-machine',
         'museum-gift-shop', 'daily-double', 'longing-ledger',
         'slow-hello', 'whispered-map', 'afterglow-notes',
+        'story-stitch', 'signal-swap',
       ];
     }
 
@@ -2103,7 +2104,7 @@ service cloud.firestore {
           && nightData.get('pacingVersion', 0) == 1 && nightData.status == 'active'
           && validStep(data, nightData)
           && (data.kind == 'duel'
-            ? (data.ownerIndex == -1 && stepId == 'duel-' + string(data.round) && data.type in ['constellation-home', 'heartbeat-hold-tender', 'letterpress-one-word', 'sync-breath', 'gratitude-duel', 'doodle-duel-memory', 'portrait-panic-directed', 'wavelength-slider', 'emoji-court', 'reaction-heart', 'kiss-courier', 'fever-dream-date', 'voice-note-trailer', 'temperature-check', 'slow-draw-portrait-romantic', 'wavelength-duel', 'love-in-the-blanks', 'our-next-line'])
+            ? (data.ownerIndex == -1 && stepId == 'duel-' + string(data.round) && data.type in ['constellation-home', 'heartbeat-hold-tender', 'letterpress-one-word', 'sync-breath', 'gratitude-duel', 'doodle-duel-memory', 'doodle-duel-postcard', 'doodle-duel-tiny-world', 'doodle-duel-repair', 'portrait-panic-directed', 'wavelength-slider', 'emoji-court', 'reaction-heart', 'kiss-courier', 'fever-dream-date', 'voice-note-trailer', 'temperature-check', 'slow-draw-portrait-romantic', 'wavelength-duel', 'love-in-the-blanks', 'our-next-line'])
             : (data.ownerIndex in [0, 1]
               && nightData.players[data.ownerIndex].uid == request.auth.uid
               && stepId == 'roll-' + string(data.round) + '-' + string(data.ownerIndex)))

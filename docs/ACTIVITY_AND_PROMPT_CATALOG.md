@@ -1,13 +1,13 @@
 # At Long Last: Activity and Prompt Catalog
 
-**Snapshot:** November 27, 2026. This catalog reflects the prompt and activity data currently wired into the game. It includes board activities, all registered duels (including legacy/non-selectable duels), and the full user-facing prompt banks for those experiences. Repeated shared questions are shown under each bank that uses them. Static UI copy, tutorial instructions, generated player answers, and word-dictionary validation lists are excluded.
+**Snapshot:** December 5, 2026. This catalog reflects the prompt and activity data currently wired into the game. It includes board activities, all registered duels (including legacy/non-selectable duels), and the full user-facing prompt banks for those experiences. Repeated shared questions are shown under each bank that uses them. Static UI copy, tutorial instructions, generated player answers, and word-dictionary validation lists are excluded.
 
-**Response format:** Prompt wording below is the question text only. Prompt activities now answer through fixed multiple-choice selections: the first player chooses and the partner predicts, or both players choose privately when the prompt is a preference or consent check. Typed prose is not accepted as a prompt answer. Correct predictions and matching independent choices receive the small applicable heart bonus; mismatches still receive the shared base reward.
+**Response format:** Prompt wording below is the question text only. Prompt activities answer through fixed multiple-choice selections: the first player chooses and the partner predicts, or both players choose privately when the prompt is a preference or consent check. Typed prose is not accepted as a prompt answer. The Wave Five activities listed below are explicit interactive exceptions: Story Stitch uses alternating prose lines, while Signal Swap uses hidden grid coordinates. Correct predictions and matching independent choices receive the small applicable heart bonus; mismatches still receive the shared base reward.
 
 ## At a glance
 
-- **76 catalogued board activities:** 75 in the active cycle, with one archived below.
-- **18 registered duels**; 10 are in the current selectable mini-game pool.
+- **90 catalogued board activities:** 89 in the active cycle, with one archived below.
+- **21 registered duels**; 13 are in the current selectable mini-game pool.
 - **6 arcade/finale games**, grouped by game style below.
 - Prompt variants are included as stored, including alternate activity prompts and expanded banks.
 
@@ -2204,6 +2204,39 @@ Includes every registered duel. “Selectable” means it can be drawn into a ne
 - **Mechanics:** Each player privately adds eight single words to a shared story or song seed, then the night reveal alternates their words.
 - **Activity steps:** Choose a story or song seed; Add eight words, one at a time; Read the lines woven together later
 
+## Wave Five interactive activities
+
+### Story Stitch
+
+- **ID:** `story-stitch` · **Vibe:** tender · **Type:** story · **Intensity:** 1 · **Status:** Selectable
+- **Description:** Take turns adding one line to a shared story; the finished scene belongs to both of you.
+- **Prompt bank:** A late train leaves the station with one strange passenger and a very good reason to hurry; You discover a museum devoted entirely to the small things you have done for each other; A postcard arrives from an island neither of you remembers visiting, signed with both your names; There is a new door in the rain outside your home, and the key is already in your pocket; Years from now, you are cooking together when a familiar object begins to tell its story.
+- **Activity steps:** Alternate four vivid lines; keep the story visible after each turn; save the completed scene to the journal.
+
+### Signal Swap
+
+- **ID:** `signal-swap` · **Vibe:** playful · **Type:** signal · **Intensity:** 1 · **Status:** Selectable
+- **Description:** Place three hidden signals on a shared grid, then see where your paths met.
+- **Prompt bank:** Place three lanterns to light a path your partner will want to follow; Plant three markers where a secret garden should grow between you; Choose three stars that turn the empty sky into something that feels like yours; Lay three warm spots on the blanket where the best part of the evening might happen.
+- **Activity steps:** Each player locks three unique cells on a 4×4 grid; reveal overlaps and distance; save the shared map to the journal.
+
+## Wave Five Doodle Duels
+
+### Postcard Sketch
+
+- **ID:** `doodle-duel-postcard` · **Vibe:** tender · **Intensity:** 1 · **Status:** Selectable
+- **Mechanics:** Each player sketches a tiny postcard from a place they want to visit together; both drawings reveal as one pair.
+
+### Tiny World
+
+- **ID:** `doodle-duel-tiny-world` · **Vibe:** playful · **Intensity:** 1 · **Status:** Selectable
+- **Mechanics:** Each player draws one tiny-world detail from the same seed; the reveal asks what belongs in the space between them.
+
+### Repair Sketch
+
+- **ID:** `doodle-duel-repair` · **Vibe:** tender · **Intensity:** 2 · **Status:** Selectable
+- **Mechanics:** Each player sketches a gesture, object, or place that makes repair feel possible; the drawings reveal without scoring.
+
 ## Source files
 
 The catalog is compiled from these current game data sources:
@@ -2212,5 +2245,6 @@ The catalog is compiled from these current game data sources:
 - `src/features/session/expandedPromptData.js`, `activityPromptExpansion.js`, and `moreNightPrompts.js`
 - `src/features/session/connectionGameData.js`, `sealedActivityData.js`, `nightQuestionBank.js`
 - `src/features/session/waveTwoGameData.js`, `waveThreeGameData.js`, `waveFourGameData.js`
+- `src/features/session/waveFiveGameData.js`, `waveFiveGameRegistry.jsx`
 - `src/features/session/wavelengthDuelData.js`, `wavelengthExtraPrompts.js`
 - `src/features/session/letterpressData.js`, `coupleArcade.js`, `starMapData.js`, `duelRegistry.jsx`, `momentCards.js`, and `sessionLogic.js`

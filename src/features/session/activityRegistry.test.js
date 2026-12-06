@@ -7,15 +7,54 @@ const players = [
 ]
 
 describe('activityRegistry', () => {
-  it('contains the full 88-item activity pack with balanced vibes and unique content', () => {
-    expect(activityIds).toHaveLength(88)
-    expect(new Set(activityIds).size).toBe(88)
+  it('contains the full 90-item activity pack with balanced vibes and unique content', () => {
+    expect(activityIds).toHaveLength(90)
+    expect(new Set(activityIds).size).toBe(90)
     const entries = Object.values(activityRegistry)
-    expect(entries.filter((entry) => entry.vibe === 'tender')).toHaveLength(28)
-    expect(entries.filter((entry) => entry.vibe === 'playful')).toHaveLength(34)
+    expect(entries.filter((entry) => entry.vibe === 'tender')).toHaveLength(29)
+    expect(entries.filter((entry) => entry.vibe === 'playful')).toHaveLength(35)
     expect(entries.filter((entry) => entry.vibe === 'spicy')).toHaveLength(26)
-    expect(new Set(entries.map((entry) => entry.prompt).filter(Boolean)).size).toBe(74)
+    expect(new Set(entries.map((entry) => entry.prompt).filter(Boolean)).size).toBe(76)
 
+  })
+
+  it('lets Story Stitch alternate four authored lines before resolving', () => {
+    const entry = activityRegistry['story-stitch']
+    let state = entry.createInitialState(players, { activePlayerIndex: 0, random: () => 0 })
+
+    expect(entry.advance(state, { input: { text: 'Not their turn.' }, playerIndex: 1 }).state).toBe(state)
+    for (const [playerIndex, text] of [
+      [0, 'The train arrived with a blue suitcase.'],
+      [1, 'Inside was a map to the place we had dreamed about.'],
+      [0, 'We followed it through the rain and found warm lights.'],
+      [1, 'By morning, the strange passenger felt like an old friend.'],
+    ]) {
+      const step = entry.advance(state, { input: { text }, playerIndex })
+      state = step.state
+      if (playerIndex === 1 && state.lines.length < 4) expect(step.completed).toBe(false)
+    }
+
+    const result = entry.resolve(state, players)
+    expect(state.lines).toHaveLength(4)
+    expect(state.turnIndex).toBe(-1)
+    expect(result.heartBonus).toBe(5)
+    expect(result.payload.lines.map((line) => line.playerIndex)).toEqual([0, 1, 0, 1])
+    expect(result.text).toContain('Elaine: By morning')
+  })
+
+  it('validates Signal Swap coordinates and rewards overlapping hidden signals', () => {
+    const entry = activityRegistry['signal-swap']
+    let state = entry.createInitialState(players, { activePlayerIndex: 0, random: () => 0 })
+
+    expect(entry.advance(state, { input: { cells: [0, 0, 1] }, playerIndex: 0 }).state).toBe(state)
+    state = entry.advance(state, { input: { cells: [0, 1, 5] }, playerIndex: 0 }).state
+    const completed = entry.advance(state, { input: { cells: [0, 1, 6] }, playerIndex: 1 })
+    const result = entry.resolve(completed.state, players)
+
+    expect(completed.completed).toBe(true)
+    expect(result.payload.overlap).toEqual([0, 1])
+    expect(result.heartBonus).toBe(4)
+    expect(result.text).toContain('2 shared signal(s).')
   })
 
   it('completes a normal two-turn activity and produces journal-ready text', () => {
@@ -23,20 +62,20 @@ describe('activityRegistry', () => {
     let state = entry.createInitialState()
 
     let step = entry.advance(state, {
-      input: { text: 'Tea and quiet.' },
+      input: { choiceId: state.options[0].id },
       playerIndex: 0,
     })
     expect(step.completed).toBe(false)
 
     step = entry.advance(step.state, {
-      input: { text: 'Blanket and forehead rubs.' },
+      input: { choiceId: step.state.options[1].id },
       playerIndex: 1,
     })
     expect(step.completed).toBe(true)
 
     const result = entry.resolve(step.state, players)
     expect(result.heartBonus).toBe(3)
-    expect(result.payload.entries).toHaveLength(2)
+    expect(result.payload.answers).toEqual({ '0': state.options[0].id, '1': state.options[1].id })
     expect(result.text).toContain('Kyle:')
     expect(result.vibe).toBe('tender')
   })
@@ -65,18 +104,20 @@ describe('activityRegistry', () => {
     let state = entry.createInitialState()
 
     state = entry.advance(state, {
-      input: { text: 'Cloudy, but clearing.' },
+      input: { choiceId: state.options[0].id },
       playerIndex: 0,
     }).state
     const completed = entry.advance(state, {
-      input: { text: 'Sunny with a chance of snacks.' },
+      input: { choiceId: state.options[1].id },
       playerIndex: 1,
     })
     const result = entry.resolve(completed.state, players)
 
     expect(result.savesToJournal).toBe(true)
-    expect(result.text).toContain('Cloudy, but clearing.')
-    expect(result.text).toContain('Sunny with a chance of snacks.')
+    expect(result.text).toContain('Kyle:')
+    expect(result.text).toContain('Elaine:')
+    expect(result.text).toContain(state.options[0].label)
+    expect(result.text).toContain(state.options[1].label)
   })
 
   it('keeps all spicy activities skippable', () => {
@@ -368,7 +409,7 @@ describe('activityRegistry', () => {
     expect(step.state.turnIndex).toBe(1)
 
     step = entry.advance(step.state, {
-      input: { answers: ['Titanic', 'The Notebook', 'Moonstruck'] },
+      input: { answers: step.state.proofOptions.slice(0, 3) },
       playerIndex: 1,
     })
     const result = entry.resolve(step.state, players)

@@ -14,17 +14,19 @@ describe("all art — moment cards + activity tiles", () => {
     const base = [{ id: "trash-dead-phone", kind: "trash", title: "x", description: "x", ritual: "x" }];
     expect(mergeMomentCards(base).filter((c) => c.id === "trash-dead-phone")).toHaveLength(1);
   });
-  it("maps 12 activity tiles", () => {
-    expect(Object.keys(NEW_ACTIVITY_TILE_ART)).toHaveLength(12);
+  it("maps the expanded activity tiles", () => {
+    expect(Object.keys(NEW_ACTIVITY_TILE_ART)).toHaveLength(14);
     for (const [id, img] of Object.entries(NEW_ACTIVITY_TILE_ART)) {
-      expect(img).toBe(`/assets/activity-tiles/${id}.webp`);
+      expect(img).toMatch(new RegExp(`^/assets/activity-tiles/${id}\\.(webp|png)$`));
     }
   });
-  it("withActivityArt only touches the 12 new, leaves base alone", () => {
+  it("withActivityArt only touches expanded activities, leaves base alone", () => {
     const base = { id: "some-base-activity", title: "Base" };
     const out = withActivityArt([base, { id: "repair-kit", title: "Repair Kit" }]);
     expect(out[0]).toEqual(base);
     expect(out[1].image).toBe("/assets/activity-tiles/repair-kit.webp");
     expect(out[1].title).toBe("Repair Kit");
+    expect(withActivityArt([{ id: "story-stitch" }])[0].image).toBe("/assets/activity-tiles/story-stitch.png");
+    expect(withActivityArt([{ id: "signal-swap" }])[0].image).toBe("/assets/activity-tiles/signal-swap.png");
   });
 });

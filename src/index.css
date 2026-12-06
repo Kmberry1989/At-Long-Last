@@ -3005,6 +3005,112 @@ body:has(.our-story-screen) .app-shell > .account-toggle { opacity: 0; pointer-e
   font-size: 13px;
 }
 
+.wave-five-card {
+  background:
+    radial-gradient(circle at 86% 6%, rgba(239, 197, 137, 0.2) 0%, transparent 24%),
+    linear-gradient(180deg, rgba(255, 250, 245, 0.98) 0%, rgba(243, 232, 222, 0.97) 100%);
+}
+
+.wave-five-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 92px;
+  resize: vertical;
+  border: 1px solid rgba(122, 79, 65, 0.2);
+  border-radius: 18px;
+  padding: 13px 14px;
+  color: var(--app-ink);
+  background: rgba(255, 252, 249, 0.86);
+  font: inherit;
+  line-height: 1.45;
+}
+
+.wave-five-textarea:focus {
+  outline: 3px solid rgba(65, 109, 136, 0.22);
+  border-color: rgba(65, 109, 136, 0.52);
+}
+
+.story-stitch-lines {
+  display: grid;
+  gap: 8px;
+  min-height: 134px;
+  align-content: start;
+  border: 1px solid rgba(122, 79, 65, 0.12);
+  border-radius: 20px;
+  padding: 14px;
+  background: rgba(255, 252, 249, 0.64);
+}
+
+.story-stitch-lines p {
+  margin: 0;
+  color: var(--app-ink);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.story-stitch-lines p span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--app-ink-soft);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.story-stitch-lines .empty {
+  align-self: center;
+  color: var(--app-ink-soft);
+  font-family: inherit;
+  font-size: 13px;
+  text-align: center;
+}
+
+.signal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid rgba(65, 109, 136, 0.16);
+  border-radius: 22px;
+  background: rgba(255, 252, 249, 0.72);
+}
+
+.signal-cell {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border: 1px solid rgba(65, 109, 136, 0.16);
+  border-radius: 13px;
+  color: #7a4f41;
+  background: linear-gradient(145deg, rgba(240, 250, 255, 0.9), rgba(217, 232, 239, 0.66));
+  font-size: 20px;
+  transition: transform 160ms var(--app-ease), background 160ms var(--app-ease), box-shadow 160ms var(--app-ease);
+}
+
+.signal-cell:hover { transform: translateY(-2px); }
+
+.signal-cell.active {
+  border-color: rgba(198, 84, 102, 0.62);
+  background: linear-gradient(145deg, rgba(255, 237, 230, 0.98), rgba(239, 197, 137, 0.66));
+  box-shadow: 0 0 0 3px rgba(198, 84, 102, 0.12), 0 8px 16px rgba(35, 28, 29, 0.1);
+}
+
+.signal-cell:focus-visible {
+  outline: 3px solid rgba(65, 109, 136, 0.4);
+  outline-offset: 2px;
+}
+
+.signal-count {
+  margin: -5px 0 0;
+  color: var(--app-ink-soft);
+  font-size: 12px;
+  text-align: center;
+}
+
 .vault-card {
   background:
     radial-gradient(circle at 50% 3%, rgba(239, 197, 137, 0.3) 0%, transparent 25%),

@@ -4,6 +4,7 @@ import { createSealedActivityEntry } from './sealedActivityRegistry.jsx'
 import { createWaveTwoGameEntry } from './waveTwoGameRegistry.jsx'
 import { createWaveThreeGameEntry } from './waveThreeGameRegistry.jsx'
 import { createWaveFourGameEntry } from './waveFourGameRegistry.jsx'
+import { createWaveFiveGameEntry } from './waveFiveGameRegistry.jsx'
 import { pickActivityPrompt } from './expandedPromptData.js'
 import { getActivityChoiceConfig, getChoiceLabel } from './activityChoiceData.js'
 import { ActivityCardModal } from '../../components/ActivityCardModal.jsx'
@@ -123,6 +124,7 @@ export const activityRegistry = Object.fromEntries(
       createWaveTwoGameEntry(definition) ||
       createWaveThreeGameEntry(definition) ||
       createWaveFourGameEntry(definition) ||
+      createWaveFiveGameEntry(definition) ||
       createRegistryEntry(definition),
   ]),
 )
