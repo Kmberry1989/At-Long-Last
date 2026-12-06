@@ -446,8 +446,9 @@ export function buildProgressJournalEntries({ coupleId, events, sessionId }) {
     .filter(Boolean)
 }
 
-export function buildFinaleJournalEntry({ coupleId, journalEntries, session, sessionId }) {
+export function buildFinaleJournalEntry({ coupleId, journalEntries, session, sessionId, boardRoute }) {
   const summary = buildFinalSummary(session, journalEntries)
+  if (typeof boardRoute === 'string') summary.boardRoute = boardRoute
   return {
     coupleId,
     payload: summary,

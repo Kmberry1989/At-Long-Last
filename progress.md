@@ -727,4 +727,4 @@ Original prompt: gameplay test and audit and feedback. WITH SUGGESTIONS FOR REPL
 ## 2026-12-05 — Shared journey replay
 
 - Expanded the night replay with two round-by-round player lanes, each turn's destination and dice total, plus the saved scrapbook highlights. The opening player appears first so the visual order follows the shared board turn.
-- Added responsive horizontal scrolling for longer nights and keyboard/screen-reader labels for route stops. The route appears from the current finale; historical scrapbook replays continue to show the saved moments they already have.
+- Added responsive horizontal scrolling for longer nights and keyboard/screen-reader labels for route stops. Each new finale entry now carries a compact route snapshot, so later historical scrapbook replays can pair both players' destinations and dice totals by round. Older finale entries without a snapshot still show their saved moments without a route.

@@ -383,8 +383,23 @@ export function finishIndependentNight(session, steps) {
   const prize = resolveNightPrize(session, steps)
   entries.push({ coupleId: session.coupleId, sessionId: session.id, type: 'trophy', title: "Tonight's Prize", vibe: 'tender', summary: `${session.players[prize.winnerIndex]?.displayName || 'Player'} earns the ${prize.prize}.`, text: prize.method === 'lap' ? `Reached the finish in ${prize.turnsToFinish} turns.` : 'Furthest along the board when the night closed.', payload: prize })
   next = { ...next, phase: 'finale', status: 'completed', round: session.totalRounds, currentDuel: null, actionText: 'Your night is ready to unfold.' }
-  entries.push(buildFinaleJournalEntry({ coupleId: session.coupleId, sessionId: session.id, session: next, journalEntries: entries }))
+  const boardRoute = encodeBoardRoute(session, steps)
+  entries.push(buildFinaleJournalEntry({ coupleId: session.coupleId, sessionId: session.id, session: next, journalEntries: entries, boardRoute }))
   return { session: next, entries }
+}
+
+function encodeBoardRoute(session, steps) {
+  const startingPlayerIndex = session.startingPlayerIndex === 1 ? 1 : 0
+  const turns = steps
+    .filter(step => step.id.startsWith('roll-') && step.state?.move?.spaceId && [0, 1].includes(step.ownerIndex))
+    .sort((left, right) => left.round - right.round
+      || ((left.ownerIndex - startingPlayerIndex + 2) % 2) - ((right.ownerIndex - startingPlayerIndex + 2) % 2))
+    .map(step => {
+      const move = step.state.move
+      const diceTotal = Array.isArray(move.dice) ? move.dice.reduce((sum, die) => sum + die, 0) : move.steps
+      return `${step.round},${step.ownerIndex},${move.spaceId},${diceTotal}`
+    })
+  return `${startingPlayerIndex};${turns.join('|')}`
 }
 
 export function resolveNightPrize(session, steps) {

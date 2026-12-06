@@ -104,7 +104,7 @@ These are the recorded voice notes, not the Kiss Courier mini-game animation:
 
 After the required actions and catches are complete, tap **Open tonight’s reveals**. The game resolves the saved activities and comparisons, writes the scrapbook entries, and animates the shared-heart total into the finale.
 
-From the finale, **Replay this night** pairs the two board routes by round, including each dice total and landing, above the scrapbook moments saved that night.
+From the finale or a saved scrapbook night, **Replay this night** pairs the two board routes by round, including each dice total and landing, above the scrapbook moments saved that night. New finale entries carry a compact route snapshot so the board journey is available in later scrapbook replays.
 
 The individual prize is based on board progress, not response speed or timestamps:
 
