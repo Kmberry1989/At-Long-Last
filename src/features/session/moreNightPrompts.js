@@ -38,6 +38,14 @@ export const EXTRA_CANVAS_PROMPTS = [
   'Our very own carnival ride', 'A rainy-day blanket fortress', 'A trophy for our best inside joke',
   'A food truck with our names on it', 'A lighthouse for lost socks', 'A map of a perfect lazy Sunday',
   'Our secret headquarters', 'A robot that plans dates', 'A tiny train carrying our favorite snacks',
+  'A moonlit greenhouse for two', 'A map where every path leads to a snack break',
+  'A friendly sea monster who runs our favorite café', 'A tiny parade celebrating a finished chore',
+  'A tree that grows notes instead of leaves', 'A cloud shaped like our next day off',
+  'A neighborhood built for rainy afternoons', 'A lighthouse that guides sleepy people home',
+  'A pocket-sized planet with one perfect picnic spot', 'A museum exhibit about our funniest detour',
+  'A train station for people who need a fresh start', 'A garden where each plant represents a shared hope',
+  'A cozy spaceship with room for one more blanket', 'A bridge between two very different snack opinions',
+  'A tiny festival for an achievement nobody else noticed', 'A friendly robot that remembers our best stories',
 ].map((prompt, index) => ({ id: `canvas-extra-${index + 1}`, prompt }))
 
 export const EXTRA_PHOTO_PROMPTS = [
@@ -57,6 +65,22 @@ export const EXTRA_PHOTO_PROMPTS = [
   'Choose a picture of a moment you would happily repeat.',
   'Choose a photo with a detail you never pointed out before.',
   'Choose a picture that deserves a handwritten note on the back.',
+  'Choose a photo from a day that went differently than planned. What made it good anyway?',
+  'Find a picture where someone was paying attention to a small detail.',
+  'Choose a photo that would make a lovely opening frame for a story about us.',
+  'Find a shared picture with an object that has its own backstory.',
+  'Choose a photo that reminds you how we handled a change of plans.',
+  'Pick a picture that captures a kind thing one of us almost forgot to mention.',
+  'Choose a photo that would make a good postcard from an ordinary day.',
+  'Find a photo where the weather became part of the memory.',
+  'Pick a shared picture that feels calmer now than it did when it was taken.',
+  'Choose a photo from a small celebration. What were you proud of?',
+  'Find a picture that holds a sound you can still remember.',
+  'Choose a photo where you can see a favorite way your partner looks at the world.',
+  'Pick a picture of a place that feels different because you went there together.',
+  'Choose a photo that deserves a caption from future-us.',
+  'Find a picture of a simple moment you would happily make room for again.',
+  'Choose a photo that shows a detail you appreciate more now than you did then.',
 ].map((prompt, index) => ({ id: `photo-extra-${index + 1}`, prompt }))
 
 export const EXTRA_BLUFF_TOPICS = [
@@ -67,4 +91,14 @@ export const EXTRA_BLUFF_TOPICS = [
   'Reasons to celebrate an ordinary Tuesday', 'Things to spot on a neighborhood walk', 'Ideas for a tiny adventure',
   'Things to bring on a road trip', 'Jobs on our imaginary spaceship', 'Desserts worth sharing',
   'Things that would ruin a romantic movie scene', 'Objects in our imaginary couple museum',
+  'Things we would put in a tiny emergency comfort kit', 'Jobs for a very polite dragon',
+  'Reasons a neighborhood walk might become legendary', 'Things we would name a boat that never leaves the lake',
+  'Invented holidays worth celebrating in the kitchen', 'Objects that could be a surprisingly good date planner',
+  'Things we would bring to a picnic on another planet', 'Awards for ordinary acts of teamwork',
+  'Places to hide from a very boring robot', 'Things that make a room feel welcoming',
+  'Tiny problems that deserve an unnecessarily grand solution', 'Names for a café run by our future selves',
+  'Things a time traveler would misunderstand about our home', 'Reasons to take the scenic route',
+  'Items for a museum dedicated to good timing', 'Things to do during a five-minute surprise holiday',
+  'Objects that belong in a pocket-sized adventure', 'Things we could teach a friendly alien about comfort',
+  'Ideas for celebrating a plan that changed for the better',
 ].map((prompt, index) => ({ id: `bluff-extra-${index + 1}`, prompt }))

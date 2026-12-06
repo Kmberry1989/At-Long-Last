@@ -34,6 +34,7 @@ export function DuelArena({
         {DUEL_ART[duel?.id] && <img alt="" aria-hidden="true" className="duel-arena-art" src={DUEL_ART[duel.id]} />}
         {DuelComponent && <DuelComponent
           disabled={disabled || Boolean(myDuelResult)}
+          duel={duel}
           prompts={wavelengthPrompts}
           duelState={duelState}
           drawingStorageKey={`${session?.id || 'night'}:${duel?.id || 'duel'}:${session?.round || 0}:${players[playerIndex]?.uid || playerIndex}`}
@@ -42,6 +43,7 @@ export function DuelArena({
           playerIndex={playerIndex}
           players={players}
           promptSeed={session?.id || ''}
+          title={duel?.label || ''}
         />}
       </div>
     </div>

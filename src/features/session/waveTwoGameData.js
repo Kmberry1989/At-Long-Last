@@ -46,6 +46,18 @@ export const VIBE_CHECK_PROMPTS = [
     prompt: 'What kind of conversation sounds best tonight?',
     rightLabel: 'Silly and chaotic',
   },
+  { id: 'rest-style', leftLabel: 'A quiet pause', prompt: 'What kind of rest would help most?', rightLabel: 'A change of scene' },
+  { id: 'date-planning', leftLabel: 'Keep it simple', prompt: 'How much planning feels good for our next outing?', rightLabel: 'Add a few details' },
+  { id: 'celebration-size', leftLabel: 'A private little moment', prompt: 'How should we celebrate a small win?', rightLabel: 'Make an occasion of it' },
+  { id: 'new-tradition', leftLabel: 'One easy repeat', prompt: 'A new tradition should begin with…', rightLabel: 'A memorable first try' },
+  { id: 'together-time', leftLabel: 'Doing something side by side', prompt: 'The best shared time today might be…', rightLabel: 'Talking face to face' },
+  { id: 'weeknight-mood', leftLabel: 'Soft and familiar', prompt: 'A good weeknight feels…', rightLabel: 'A little unexpected' },
+  { id: 'comfort-choice', leftLabel: 'Something cozy', prompt: 'For a reset, I would pick…', rightLabel: 'Something energizing' },
+  { id: 'travel-pace', leftLabel: 'Settle into one place', prompt: 'On a trip, I like to…', rightLabel: 'See what is around the corner' },
+  { id: 'music-mood', leftLabel: 'Calm and steady', prompt: 'Our shared soundtrack should be…', rightLabel: 'Bright and bouncy' },
+  { id: 'memory-keeper', leftLabel: 'A photo or object', prompt: 'A memory is easiest to keep with…', rightLabel: 'A story we retell' },
+  { id: 'home-atmosphere', leftLabel: 'Quiet and tucked in', prompt: 'Tonight, home should feel…', rightLabel: 'Open and lively' },
+  { id: 'small-adventure', leftLabel: 'Close to home', prompt: 'A small adventure sounds best…', rightLabel: 'Somewhere new' },
 ]
 
 export const TEMPO_TAP_ROUNDS = [

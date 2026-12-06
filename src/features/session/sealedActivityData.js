@@ -34,6 +34,18 @@ export const MUTUAL_YES_PROMPTS = [
   'Making a playlist for our next trip?',
   'Looking through a few old photos together?',
   'A slow, comfortable hug before the night ends?',
+  'A shared playlist for an ordinary walk or drive?',
+  'A short outing where we choose the destination after we leave?',
+  'A quiet check-in where listening is enough?',
+  'Trying a new recipe with permission to order takeout instead?',
+  'Taking a photo together somewhere familiar?',
+  'A small surprise that can change if the day gets busy?',
+  'Setting aside ten minutes for a topic you choose?',
+  'A no-pressure cuddle or a nearby seat, whichever feels right?',
+  'Revisiting a place that matters to us, even briefly?',
+  'Making a tiny plan for a future day off?',
+  'Sharing a favorite story from when we were younger?',
+  'Choosing a restful activity together and leaving early if needed?',
 ]
 
 export function pickSealedPrompt(prompts, random = Math.random, history = []) {

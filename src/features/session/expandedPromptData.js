@@ -1,4 +1,5 @@
 import { ACTIVITY_PROMPT_EXPANSION } from './activityPromptExpansion.js'
+import { ACTIVITY_PROMPT_EXPANSION_NEXT } from './activityPromptExpansionNext.js'
 import { MORE_NIGHT_PROMPTS } from './moreNightPrompts.js'
 import { pickFreshPrompt } from './promptRotation.js'
 
@@ -127,10 +128,20 @@ const ORIGINAL_PROMPT_VARIANTS = {
   ],
 }
 
+const activityPromptIds = new Set([
+  ...Object.keys(ACTIVITY_PROMPT_EXPANSION),
+  ...Object.keys(ACTIVITY_PROMPT_EXPANSION_NEXT),
+])
+
 export const ACTIVITY_PROMPT_VARIANTS = Object.fromEntries(
-  Object.entries(ACTIVITY_PROMPT_EXPANSION).map(([id, prompts]) => [
+  [...activityPromptIds].map((id) => [
     id,
-    [...(ORIGINAL_PROMPT_VARIANTS[id] || []), ...(MORE_NIGHT_PROMPTS[id] || []), ...prompts],
+    [
+      ...(ORIGINAL_PROMPT_VARIANTS[id] || []),
+      ...(MORE_NIGHT_PROMPTS[id] || []),
+      ...(ACTIVITY_PROMPT_EXPANSION[id] || []),
+      ...(ACTIVITY_PROMPT_EXPANSION_NEXT[id] || []),
+    ],
   ]),
 )
 

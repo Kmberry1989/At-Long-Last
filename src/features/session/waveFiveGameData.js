@@ -21,6 +21,18 @@ export const STORY_STITCH_PROMPTS = [
     id: 'future-kitchen',
     prompt: 'Years from now, you are cooking together when a familiar object begins to tell its story.',
   },
+  { id: 'moon-market', prompt: 'A market appears only at moonrise, and every stall is selling something one of you forgot.' },
+  { id: 'borrowed-shadow', prompt: 'One of your shadows starts acting out a scene from a day you have not lived yet.' },
+  { id: 'pocket-weather', prompt: 'A tiny weather system is found in a coat pocket, complete with a forecast for two.' },
+  { id: 'quiet-planet', prompt: 'You land on a quiet planet where the only footprints lead toward a welcoming light.' },
+  { id: 'library-of-later', prompt: 'A library lends books from possible futures, but you may only read one page together.' },
+  { id: 'midnight-postbox', prompt: 'A postbox appears at midnight and accepts letters addressed to tomorrow morning.' },
+  { id: 'kindness-clock', prompt: 'A clock begins counting the small kind things people did but never mentioned.' },
+  { id: 'traveling-window', prompt: 'A window in your room opens onto a different gentle place each time you blink.' },
+  { id: 'lost-and-found', prompt: 'You find a lost-and-found box containing an object that belongs to your next adventure.' },
+  { id: 'tiny-orchestra', prompt: 'The sounds of your home assemble into an orchestra that needs one final instrument.' },
+  { id: 'borrowed-umbrella', prompt: 'An umbrella invites you to follow it through a rainstorm to a place that is not on any map.' },
+  { id: 'message-in-a-mug', prompt: 'A message appears at the bottom of a mug, written by the two of you from a future morning.' },
 ]
 
 export const SIGNAL_SWAP_PROMPTS = [
@@ -40,6 +52,18 @@ export const SIGNAL_SWAP_PROMPTS = [
     id: 'picnic-blanket',
     prompt: 'Lay three warm spots on the blanket where the best part of the evening might happen.',
   },
+  { id: 'comet-trail', prompt: 'Place three bright markers along a comet trail that should lead you back to each other.' },
+  { id: 'harbor-lights', prompt: 'Set three harbor lights for a small boat bringing a very good story home.' },
+  { id: 'tea-garden', prompt: 'Plant three signs for a quiet garden where the kettle is always nearly ready.' },
+  { id: 'secret-staircase', prompt: 'Mark three steps on a hidden staircase that leads to an excellent view.' },
+  { id: 'cozy-constellation', prompt: 'Connect three stars that would help a tired traveler find a cozy place to rest.' },
+  { id: 'weekend-map', prompt: 'Choose three stops for a weekend map with plenty of room to change your mind.' },
+  { id: 'lantern-festival', prompt: 'Place three lanterns where a tiny celebration should begin, wander, and end.' },
+  { id: 'kindness-trail', prompt: 'Mark three places where a kind surprise could make an ordinary day lighter.' },
+  { id: 'rainy-day-route', prompt: 'Lay out three sheltered spots on a route through a wonderfully rainy afternoon.' },
+  { id: 'shared-orbit', prompt: 'Choose three points in an orbit that keeps two curious travelers in easy reach.' },
+  { id: 'little-bookshop', prompt: 'Place three bookmarks in a tiny bookshop to point toward a story you would share.' },
+  { id: 'homeward-glow', prompt: 'Set three lights along a path that makes coming home feel like an arrival.' },
 ]
 
 export const WAVE_FIVE_ACTIVITY_DEFINITIONS = [
