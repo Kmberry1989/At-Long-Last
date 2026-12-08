@@ -90,6 +90,9 @@ export function LobbyScreen() {
         </> : <PairingHome avatar={avatar} onAvatarChange={setAvatar} />}
         {(authError || error) && <p className="error-copy" role="alert">{authError || error}</p>}
       </div>
+      <div className="developer-mode-launch">
+        <a href="/developer"><BrandIcon name="sparkle" /> Developer Mode · test both players</a>
+      </div>
     </div>
   </section>
 }

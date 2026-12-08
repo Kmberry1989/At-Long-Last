@@ -436,11 +436,11 @@ function createVibeCheckEntry(definition) {
       const selected = pickItem(getBankEntriesForActivity('vibe-check', VIBE_CHECK_PROMPTS), options.random, options.history)
       return {
         activityId: definition.id,
-        leftLabel: selected.leftLabel,
+        leftLabel: selected.leftLabel ?? selected.scale?.low ?? 'Take a little space',
         mode: 'vibe-check',
         prompt: selected.prompt,
         promptId: selected.id,
-        rightLabel: selected.rightLabel,
+        rightLabel: selected.rightLabel ?? selected.scale?.high ?? 'Move closer together',
         turnIndex: options.activePlayerIndex ?? 0,
         values: {},
       }
@@ -536,8 +536,15 @@ function createTempoTapEntry(definition) {
         prompt: selected.prompt,
         promptId: selected.id,
         results: {},
-        roundLabel: selected.label,
-        targetIntervalMs: selected.targetIntervalMs,
+        roundLabel: selected.label ?? selected.round ?? 'Gentle pulse',
+        targetIntervalMs: selected.targetIntervalMs ?? ({
+          'Evening porch': 860,
+          'Morning coffee': 960,
+          'Rain on a window': 760,
+          'Quiet kitchen': 900,
+          'Goodnight breath': 1150,
+          'Happy surprise': 680,
+        }[selected.round] ?? 800),
         turnIndex: options.activePlayerIndex ?? 0,
       }
     },
@@ -617,7 +624,13 @@ function createWordWeaverEntry(definition) {
   return {
     ...definition,
     createInitialState(_players, options = {}) {
-      const selected = pickItem(getBankEntriesForActivity('word-weaver', WORD_WEAVER_PUZZLES), options.random, options.history)
+      const puzzles = getBankEntriesForActivity('word-weaver', WORD_WEAVER_PUZZLES)
+        .filter((puzzle) => Array.isArray(puzzle.allowedWords) && puzzle.allowedWords.length)
+        .map((puzzle) => ({
+          ...puzzle,
+          letters: Array.isArray(puzzle.letters) ? puzzle.letters : String(puzzle.letters || '').toUpperCase().split(''),
+        }))
+      const selected = pickItem(puzzles, options.random, options.history)
       return {
         activityId: definition.id,
         allowedWords: selected.allowedWords,

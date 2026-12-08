@@ -10,6 +10,7 @@ import { CoupleProvider } from './features/couple/CoupleProvider.jsx'
 import { MilestonesProvider } from './components/Milestones.jsx'
 import { SessionProvider } from './features/session/SessionProvider.jsx'
 import { OpeningSplash } from './components/OpeningSplash.jsx'
+import { DeveloperMode } from './components/DeveloperMode.jsx'
 
 const LobbyScreen = lazy(() =>
   import('./components/LobbyScreen.jsx').then((module) => ({ default: module.LobbyScreen })),
@@ -48,6 +49,10 @@ function AppContent() {
 }
 
 export default function App() {
+  if (window.location.pathname === '/developer') {
+    return <AudioProvider><DeveloperMode /></AudioProvider>
+  }
+
   return (
     <AudioProvider>
       <FirebaseAppProvider>

@@ -728,3 +728,18 @@ Original prompt: gameplay test and audit and feedback. WITH SUGGESTIONS FOR REPL
 
 - Expanded the night replay with two round-by-round player lanes, each turn's destination and dice total, plus the saved scrapbook highlights. The opening player appears first so the visual order follows the shared board turn.
 - Added responsive horizontal scrolling for longer nights and keyboard/screen-reader labels for route stops. Each new finale entry now carries a compact route snapshot, so later historical scrapbook replays can pair both players' destinations and dice totals by round. Older finale entries without a snapshot still show their saved moments without a route.
+
+## 2026-12-08 — Mini-game prompt bank integrity and library refresh
+
+- Found several appended prompt-bank entries with partial schemas. Choice banks carried string `choices` instead of the UI's `options`, scale prompts carried nested endpoints, and the tempo, word, maze, and resonance banks lacked fields consumed by their game state builders.
+- Added normalization/fallbacks for those banks so added content remains playable. Word Weaver now has six additional fully defined letter trays, and the four existing expanded trays now include valid letter arrays and allowed-word lists.
+- Re-exported the complete activity and duel prompt library from the app's live source, regenerated the detailed manual and prompt archive, then refreshed the combined player-materials archive in `docs/`.
+- Production Vite build passed. No test suite or browser playtest was run in this continuation.
+- TODO: Play through both-player turns for Mind Meld, Prediction Box, Vibe Check, Tempo Tap, Word Weaver, Dual-Axis Maze, and Harmonic Lock before another broad content addition.
+
+## 2026-12-08 — Solo Developer Mode
+
+- Added a separate `/developer` playground with a lobby launch link. It uses the production activity definitions, registries, renderers, prompt banks, and duel arena while keeping simulated players and results local to the browser.
+- Added selectors for active and archived activities and all duel modes, editable test-player names, player-side switching, restart controls, activity state inspection, and per-player duel result capture.
+- The shared board and regular couple session flow are unchanged. The developer route does not create or update a shared session.
+- Validation: production build and `git diff --check` passed. Browser review confirmed the isolated route, completed one two-player Mind Meld reveal, and submitted a Star Map duel for both players. Registry audit found renderers for all 90 activities and 21 duels; a full interaction pass across every mode remains future work.

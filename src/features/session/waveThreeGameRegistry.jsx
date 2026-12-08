@@ -436,7 +436,21 @@ function createMazeEntry(definition) {
   return {
     ...definition,
     createInitialState(_players, options = {}) {
-      const selected = pickItem(getBankEntriesForActivity('dual-axis-maze', DUAL_AXIS_MAZES), options.random, options.history)
+      const routes = getBankEntriesForActivity('dual-axis-maze', DUAL_AXIS_MAZES).map((route, index) => {
+        const fallback = DUAL_AXIS_MAZES[index % DUAL_AXIS_MAZES.length]
+        return {
+          ...fallback,
+          ...route,
+          goal: route.goal ?? fallback.goal,
+          height: route.height ?? fallback.height,
+          id: route.id ?? `expanded-route-${index + 1}`,
+          label: route.label ?? route.round ?? fallback.label,
+          obstacles: route.obstacles ?? fallback.obstacles,
+          start: route.start ?? fallback.start,
+          width: route.width ?? fallback.width,
+        }
+      })
+      const selected = pickItem(routes, options.random, options.history)
       const horizontalPlayerIndex = options.activePlayerIndex ?? 0
       return {
         activityId: definition.id,
@@ -612,8 +626,15 @@ function createHarmonicEntry(definition) {
         mode: 'harmonic-lock',
         prompt: selected.prompt,
         promptId: selected.id,
-        roundLabel: selected.label,
-        target: selected.target,
+        roundLabel: selected.label ?? selected.round ?? 'Shared resonance',
+        target: selected.target ?? ({
+          'Morning light': 38,
+          'Rainy window': 62,
+          'Warm kitchen': 44,
+          'Sleepy hum': 52,
+          'Garden evening': 67,
+          'First snow': 76,
+        }[selected.round] ?? 50),
         turnIndex: options.activePlayerIndex ?? 0,
         values: {},
       }

@@ -17,6 +17,15 @@ function getPlayerName(players, playerIndex) {
   return players[playerIndex]?.displayName || `Player ${playerIndex + 1}`
 }
 
+function getChoiceOptions(selected) {
+  const options = selected.options || selected.choices || []
+  return options.map((option, index) => (
+    typeof option === 'string'
+      ? { id: `choice-${index + 1}`, label: option }
+      : option
+  )).filter((option) => option?.id && option?.label)
+}
+
 function ChoiceGameCard({
   activity,
   definition,
@@ -277,7 +286,7 @@ function createChoiceState(prompts, activePlayerIndex, random, history) {
   return {
     activityId: null,
     answers: {},
-    options: selected.options,
+    options: getChoiceOptions(selected),
     prompt: selected.prompt,
     promptId: selected.id,
     turnIndex: activePlayerIndex,
@@ -414,7 +423,7 @@ function createPredictionBoxEntry(definition) {
         answers: {},
         commitments: {},
         mode: 'prediction-box',
-        options: selected.options,
+        options: getChoiceOptions(selected),
         phase: 'prediction',
         predictionId: null,
         predictorIndex: activePlayerIndex,

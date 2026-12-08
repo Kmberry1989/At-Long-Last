@@ -553,50 +553,60 @@ export const EXPANDED_BANKS = {
 ],
   "tempo-tap": [
     {
-        "prompt": "Follow this pulse for five unhurried taps.",
-        "round": "Evening porch"
+        "prompt": "Keep a soft, steady five-tap pulse like an evening porch swing.",
+        "round": "Evening porch",
+        "targetIntervalMs": 860
     },
     {
-        "prompt": "Follow this pulse for five unhurried taps.",
-        "round": "Morning coffee"
+        "prompt": "Find a relaxed five-tap rhythm, as if the morning is just beginning.",
+        "round": "Morning coffee",
+        "targetIntervalMs": 960
     },
     {
-        "prompt": "Follow this pulse for five unhurried taps.",
-        "round": "Rain on a window"
+        "prompt": "Let rain set a light five-tap pulse, steady rather than quick.",
+        "round": "Rain on a window",
+        "targetIntervalMs": 760
     },
     {
-        "prompt": "Find the calm beat and keep it steady for five taps.",
-        "round": "Quiet kitchen"
+        "prompt": "Follow a quiet kitchen beat for five unhurried taps.",
+        "round": "Quiet kitchen",
+        "targetIntervalMs": 900
     },
     {
-        "prompt": "Hold a slow, close rhythm for five taps.",
-        "round": "Goodnight breath"
+        "prompt": "Breathe gently between five slow taps, like settling in at bedtime.",
+        "round": "Goodnight breath",
+        "targetIntervalMs": 1150
     },
     {
-        "prompt": "Catch the quick pulse without rushing it.",
-        "round": "Happy surprise"
+        "prompt": "Catch a bright five-tap rhythm without rushing the final beat.",
+        "round": "Happy surprise",
+        "targetIntervalMs": 680
     }
 ],
   "word-weaver": [
     {
         "prompt": "Weave as many words as you can from the same six letters.",
         "letters": "TOGETHER",
-        "note": "(use 8 letters for a longer round)"
+        "note": "(use 8 letters for a longer round)",
+        "allowedWords": ["together", "there", "other", "three", "ether", "greet", "tether", "here", "hero", "tree", "tore", "thee", "get", "got", "her", "hot", "toe", "ore", "ego"]
     },
     {
         "prompt": "Turn this shared tray into a tiny love-letter dictionary.",
         "letters": "TENDER",
-        "note": ""
+        "note": "",
+        "allowedWords": ["tender", "enter", "deter", "trend", "nerd", "rend", "rent", "tern", "tend", "teen", "deer", "need", "den", "end", "red", "net", "ten", "tee"]
     },
     {
         "prompt": "Find the words tucked inside HOLDING.",
         "letters": "HOLDING",
-        "note": ""
+        "note": "",
+        "allowedWords": ["holding", "doing", "dingo", "login", "gold", "hold", "hind", "long", "lion", "loin", "ling", "ding", "dig", "dog", "god", "log", "lid", "oil", "old", "hog", "ion", "hid", "gin", "din", "don", "nod"]
     },
     {
         "prompt": "Grow a few words from this little SUNDAY.",
         "letters": "SUNDAY",
-        "note": ""
+        "note": "",
+        "allowedWords": ["sunday", "unsay", "sandy", "days", "sand", "duns", "nays", "ands", "sad", "say", "sun", "any", "and", "day", "nay", "dun", "ads"]
     }
 ],
   "dual-axis-maze": [
@@ -651,28 +661,34 @@ export const EXPANDED_BANKS = {
 ],
   "harmonic-lock": [
     {
-        "prompt": "Let the glow guide you toward a steady shared resonance.",
-        "round": "Morning light"
+        "prompt": "Tune toward a clear, gentle ring, like first light through a window.",
+        "round": "Morning light",
+        "target": 38
     },
     {
-        "prompt": "Let the glow guide you toward a steady shared resonance.",
-        "round": "Rainy window"
+        "prompt": "Let the soft glow settle as rain passes outside.",
+        "round": "Rainy window",
+        "target": 62
     },
     {
-        "prompt": "Find the frequency where the two rings feel calmest.",
-        "round": "Warm kitchen"
+        "prompt": "Find a warm, grounded resonance, like a familiar kitchen at dusk.",
+        "round": "Warm kitchen",
+        "target": 44
     },
     {
-        "prompt": "Settle into the softest shared hum.",
-        "round": "Sleepy hum"
+        "prompt": "Settle into a low, calm hum that feels easy to hold.",
+        "round": "Sleepy hum",
+        "target": 52
     },
     {
-        "prompt": "Let the glow guide you toward a steady shared resonance.",
-        "round": "Garden evening"
+        "prompt": "Look for a bright, balanced tone, like the last sun in a garden.",
+        "round": "Garden evening",
+        "target": 67
     },
     {
-        "prompt": "Tune toward the point where the glass seems to glow.",
-        "round": "First snow"
+        "prompt": "Tune toward a crisp, quiet resonance that feels like fresh snow.",
+        "round": "First snow",
+        "target": 76
     }
 ],
   "bluff-bidding": [
