@@ -49,7 +49,8 @@ export const MUTUAL_YES_PROMPTS = [
 ]
 
 export function pickSealedPrompt(prompts, random = Math.random, history = []) {
-  return pickFreshPrompt(prompts, random, history)
+  const selected = pickFreshPrompt(prompts, random, history)
+  return typeof selected === 'string' ? selected : selected.prompt
 }
 
 export const SEALED_ACTIVITY_DEFINITIONS = [
