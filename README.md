@@ -1,5 +1,7 @@
 # At Long Last
 
+Live app: https://at-long-last.netlify.app
+
 A remote two-player board game for couples: shared nights, prompts, cooperative activities, duels, and a scrapbook that grows with your relationship. Built with Vite, React, Three.js, Firebase Authentication, and Firestore.
 
 For the current player-facing sequence—including when to roll, what each die does, and how end-of-night comparisons work—see the [Player Game Flow Manual](docs/PLAYER_GAME_FLOW_MANUAL.md).

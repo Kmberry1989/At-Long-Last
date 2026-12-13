@@ -1,6 +1,6 @@
 import { Disclosure } from './Disclosure.jsx'
 import { LoginSky } from './LoginSky.jsx'
-import { BrandText } from './BrandIcon.jsx'
+import { BrandIcon, BrandText } from './BrandIcon.jsx'
 import { useEffect, useState } from 'react'
 import { useAudio } from '../audio/AudioProvider.jsx'
 import { useCouple } from '../features/couple/CoupleProvider.jsx'
