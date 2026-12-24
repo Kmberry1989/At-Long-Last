@@ -204,6 +204,76 @@ export function collectBloom(progress) {
   }
 }
 
+// Our Bridge is one shared build made of sections. Each section needs a
+// plank from one partner and a rope from the other, added whenever each
+// checks in — no shared session. A section completes only when both pieces
+// are in, and the same partner can never supply both.
+export const BRIDGE_SECTIONS = 6
+export const BRIDGE_HEARTS = 10
+
+export function buildDefaultBridge() {
+  return { bridgesBuilt: 0, completed: 0, plankBy: null, ropeBy: null }
+}
+
+export function resolveBridge(progress) {
+  return { ...buildDefaultBridge(), ...progress?.bridge }
+}
+
+/**
+ * Pure bridge reducer. Adding a piece that is already in, or adding the
+ * second piece yourself, is a no-op — the section honestly waits for the
+ * other partner. Completing the last section banks a pinky swear and
+ * hearts, then a fresh bridge starts.
+ */
+export function applyBridgePiece(progress, { piece, random = Math.random, uid }) {
+  const bridge = resolveBridge(progress)
+  if (piece !== 'plank' && piece !== 'rope') {
+    return { events: [{ type: 'bridge-unknown-piece' }], progress: { ...progress, bridge } }
+  }
+  const mineKey = piece === 'plank' ? 'plankBy' : 'ropeBy'
+  const otherKey = piece === 'plank' ? 'ropeBy' : 'plankBy'
+  if (bridge[mineKey]) {
+    return { events: [{ type: 'bridge-piece-in' }], progress: { ...progress, bridge } }
+  }
+  if (bridge[otherKey] === uid) {
+    return { events: [{ type: 'bridge-waiting-partner' }], progress: { ...progress, bridge } }
+  }
+  bridge[mineKey] = uid
+  if (!bridge[otherKey]) {
+    return { events: [{ piece, type: 'bridge-piece-added' }], progress: { ...progress, bridge } }
+  }
+  bridge.completed += 1
+  bridge.plankBy = null
+  bridge.ropeBy = null
+  if (bridge.completed < BRIDGE_SECTIONS) {
+    return {
+      events: [{ completed: bridge.completed, type: 'bridge-section-complete' }],
+      progress: { ...progress, bridge },
+    }
+  }
+  bridge.completed = 0
+  bridge.bridgesBuilt += 1
+  const next = {
+    ...progress,
+    bridge,
+    companion: { ...progress.companion },
+    koupons: [...(progress.koupons || [])],
+    lifetimeHearts: (progress.lifetimeHearts || 0) + BRIDGE_HEARTS,
+  }
+  next.companion.heartsFed = (next.companion.heartsFed || 0) + BRIDGE_HEARTS
+  next.companion.stage = companionStageForHearts(next.companion.heartsFed)
+  const pick = next.koupons.length < 20 ? pickKouponForGrant(next, random) : null
+  let granted = null
+  if (pick) {
+    granted = buildKouponRecord(pick, random)
+    next.koupons = [...next.koupons, granted]
+  }
+  return {
+    events: [{ bridgesBuilt: bridge.bridgesBuilt, granted, hearts: BRIDGE_HEARTS, type: 'bridge-complete' }],
+    progress: next,
+  }
+}
+
 export const NUDGE_COOLDOWN_MS = 12 * 60 * 60 * 1000
 
 export const MILESTONE_NIGHTS = [1, 10, 25, 50, 100]
@@ -726,6 +796,15 @@ export async function waterFlower(db, coupleId, { dateStr, uid }) {
 
 export async function pickFlower(db, coupleId) {
   const { events, progress } = await transactProgress(db, coupleId, collectBloom)
+  return { events, progress }
+}
+
+export async function addBridgePiece(db, coupleId, { piece, uid }) {
+  const { events, progress } = await transactProgress(db, coupleId, (current) => {
+    const { events: localEvents, progress: next } = applyBridgePiece(current, { piece, uid })
+    return { events: localEvents, progress: next }
+  })
+
   return { events, progress }
 }
 

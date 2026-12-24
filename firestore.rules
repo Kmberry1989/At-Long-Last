@@ -1860,6 +1860,20 @@ service cloud.firestore {
           && (data.wateredDate == null || isDateString(data.wateredDate));
       }
 
+      function isValidBridge(data) {
+        let players = get(/databases/$(database)/documents/couples/$(coupleId)).data.playerIds;
+        return data is map
+          && data.keys().hasAll(['completed', 'plankBy', 'ropeBy', 'bridgesBuilt'])
+          && data.keys().hasOnly(['completed', 'plankBy', 'ropeBy', 'bridgesBuilt'])
+          && isBoundedInt(data.completed, 0, 5)
+          && data.bridgesBuilt is int
+          && data.bridgesBuilt >= 0
+          && data.bridgesBuilt <= 1000000
+          && (data.plankBy == null || data.plankBy in players)
+          && (data.ropeBy == null || data.ropeBy in players)
+          && (data.plankBy == null || data.ropeBy == null || data.plankBy != data.ropeBy);
+      }
+
       function isValidNudge(data) {
         return data is map
           && data.keys().hasAll(['byUid', 'byName', 'at'])
@@ -1922,7 +1936,7 @@ service cloud.firestore {
           && data.keys().hasOnly([
             'coupleId', 'lifetimeHearts', 'heartsSpent', 'lifetimeNights',
             'unlockedThemes', 'streakCount', 'streakLastDate', 'freezeTokens',
-            'trophies', 'koupons', 'companion', 'flower', 'anniversary', 'nudge',
+            'trophies', 'koupons', 'companion', 'flower', 'bridge', 'anniversary', 'nudge',
             'selectedTheme', 'lastBankedSessionId', 'connectFour', 'connectFourTokenPreferences',
             'createdAt', 'updatedAt'
           ])
@@ -1963,6 +1977,10 @@ service cloud.firestore {
           && (
             !('flower' in data)
             || isValidFlower(data.flower)
+          )
+          && (
+            !('bridge' in data)
+            || isValidBridge(data.bridge)
           )
           && data.createdAt is timestamp
           && data.updatedAt == request.time;

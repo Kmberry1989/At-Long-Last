@@ -40,7 +40,7 @@ import { applyCoupleArcadeAction, createCoupleArcadeState, prepareCoupleArcade, 
 import { ensureProfileDocument } from '../src/features/couple/profileService.js'
 import { resolveKeepsakeDecision } from '../src/features/session/sessionLogic.js'
 import { KEEPSAKES } from '../src/features/session/boardConfig.js'
-import { dropConnectFourMove, pickFlower, waterFlower } from '../src/features/couple/progressService.js'
+import { addBridgePiece, dropConnectFourMove, pickFlower, waterFlower } from '../src/features/couple/progressService.js'
 
 const PROJECT_ID = process.env.RULES_TEST_PROJECT || 'demo-at-long-last'
 const HOST_UID = 'host-account'
@@ -251,6 +251,26 @@ describe('Our Bloom collection rules', () => {
     const picked = await pickFlower(hostDb, couple.id)
     expect(picked.events).toEqual([{ type: 'flower-picked', speciesId: 'daisy' }])
     expect((await getDoc(ref)).data().flower).toMatchObject({ collected: ['daisy'], growth: 0, speciesIndex: 1, stage: 0 })
+  })
+})
+
+describe('Our Bridge rules', () => {
+  it('lets each partner add a different piece async and rejects a forged solo bridge', async () => {
+    const { couple, guestDb, hostDb } = await createAndJoinRoom()
+    const ref = doc(hostDb, 'coupleProgress', couple.id)
+
+    const first = await addBridgePiece(hostDb, couple.id, { piece: 'plank', uid: HOST_UID })
+    expect(first.events).toEqual([{ piece: 'plank', type: 'bridge-piece-added' }])
+    expect((await getDoc(ref)).data().bridge).toEqual({ bridgesBuilt: 0, completed: 0, plankBy: HOST_UID, ropeBy: null })
+
+    // Forged: same partner on both pieces, outsider piece, out-of-range count.
+    await assertFails(updateDoc(ref, { bridge: { bridgesBuilt: 0, completed: 0, plankBy: HOST_UID, ropeBy: HOST_UID }, updatedAt: serverTimestamp() }))
+    await assertFails(updateDoc(ref, { bridge: { bridgesBuilt: 0, completed: 0, plankBy: OUTSIDER_UID, ropeBy: null }, updatedAt: serverTimestamp() }))
+    await assertFails(updateDoc(ref, { bridge: { bridgesBuilt: 0, completed: 6, plankBy: null, ropeBy: null }, updatedAt: serverTimestamp() }))
+
+    const second = await addBridgePiece(guestDb, couple.id, { piece: 'rope', uid: GUEST_UID })
+    expect(second.events).toEqual([{ completed: 1, type: 'bridge-section-complete' }])
+    expect((await getDoc(ref)).data().bridge).toEqual({ bridgesBuilt: 0, completed: 1, plankBy: null, ropeBy: null })
   })
 })
 

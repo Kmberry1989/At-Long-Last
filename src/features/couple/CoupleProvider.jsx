@@ -14,6 +14,7 @@ import {
   updateCoupleSessionPreset as updateCoupleSessionPresetDocument,
 } from './coupleService.js'
 import {
+  addBridgePiece as addBridgePieceDocument,
   clearNudge as clearNudgeDocument,
   ensureCoupleProgress,
   fulfillKoupon as fulfillKouponDocument,
@@ -606,6 +607,10 @@ export function CoupleProvider({ children }) {
     return runProgressAction(pickFlowerDocument)
   }
 
+  function addBridgePiece(piece) {
+    return runProgressAction(addBridgePieceDocument, { piece, uid: userId })
+  }
+
   function setAnniversary(dateStr) {
     return runProgressAction(setAnniversaryDocument, dateStr)
   }
@@ -656,6 +661,7 @@ export function CoupleProvider({ children }) {
       unlockTheme,
       waterFlower,
       pickFlower,
+      addBridgePiece,
       publicLobbyMessages,
       publicLobbies,
       sessionPreset: couple?.sessionPreset || 'quick',

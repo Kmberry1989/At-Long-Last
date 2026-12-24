@@ -65,6 +65,7 @@ import {
   KOUPON_DECK,
   resolveKouponLabel,
   UNLOCKABLE_THEMES,
+  applyBridgePiece,
   applyNightComplete,
   applyWater,
   collectBloom,
@@ -623,5 +624,53 @@ describe('progressService shared flower', () => {
     expect(first.events).toEqual([{ type: 'flower-picked', speciesId: 'daisy' }])
     expect(second.events).toEqual([{ type: 'flower-not-ready' }])
     expect(second.progress.flower.collected).toEqual(['daisy'])
+  })
+})
+
+describe('progressService shared bridge', () => {
+  it('waits for both partners: one piece alone never completes a section', () => {
+    const first = applyBridgePiece(progressFixture(), { piece: 'plank', uid: 'u1' })
+    expect(first.events).toEqual([{ piece: 'plank', type: 'bridge-piece-added' }])
+    expect(first.progress.bridge).toEqual({ bridgesBuilt: 0, completed: 0, plankBy: 'u1', ropeBy: null })
+
+    // Same partner cannot supply the rope too.
+    const solo = applyBridgePiece(first.progress, { piece: 'rope', uid: 'u1' })
+    expect(solo.events).toEqual([{ type: 'bridge-waiting-partner' }])
+    expect(solo.progress.bridge.completed).toBe(0)
+
+    // Piece already in is a no-op for the partner as well.
+    const dupe = applyBridgePiece(first.progress, { piece: 'plank', uid: 'u2' })
+    expect(dupe.events).toEqual([{ type: 'bridge-piece-in' }])
+
+    const second = applyBridgePiece(first.progress, { piece: 'rope', uid: 'u2' })
+    expect(second.events).toEqual([{ completed: 1, type: 'bridge-section-complete' }])
+    expect(second.progress.bridge).toEqual({ bridgesBuilt: 0, completed: 1, plankBy: null, ropeBy: null })
+  })
+
+  it('either partner can bring either piece, section after section', () => {
+    let progress = progressFixture()
+    progress = applyBridgePiece(progress, { piece: 'rope', uid: 'u2' }).progress
+    const done = applyBridgePiece(progress, { piece: 'plank', uid: 'u1' })
+    expect(done.events).toEqual([{ completed: 1, type: 'bridge-section-complete' }])
+  })
+
+  it('finishing the bridge banks a pinky swear and hearts, then starts fresh', () => {
+    const nearly = progressFixture({
+      bridge: { bridgesBuilt: 0, completed: 5, plankBy: 'u1', ropeBy: null },
+      lifetimeHearts: 20,
+    })
+    const done = applyBridgePiece(nearly, { piece: 'rope', random: () => 0, uid: 'u2' })
+    expect(done.events[0].type).toBe('bridge-complete')
+    expect(done.events[0].bridgesBuilt).toBe(1)
+    expect(done.events[0].granted.status).toBe('active')
+    expect(done.progress.bridge).toEqual({ bridgesBuilt: 1, completed: 0, plankBy: null, ropeBy: null })
+    expect(done.progress.koupons).toHaveLength(1)
+    expect(done.progress.lifetimeHearts).toBe(30)
+    expect(done.progress.companion.heartsFed).toBe(10)
+  })
+
+  it('defaults a missing bridge for old progress docs', () => {
+    const first = applyBridgePiece(progressFixture(), { piece: 'rope', uid: 'u2' })
+    expect(first.progress.bridge.ropeBy).toBe('u2')
   })
 })

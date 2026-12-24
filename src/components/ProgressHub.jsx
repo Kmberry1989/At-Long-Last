@@ -6,6 +6,7 @@ import { useFirebaseApp } from '../features/couple/FirebaseAppContext.jsx'
 import { YearInReview } from './YearInReview.jsx'
 import {
   BASE_THEME_CARDS,
+  BRIDGE_SECTIONS,
   FLOWER_STAGES,
   NUDGE_COOLDOWN_MS,
   TROPHIES,
@@ -14,6 +15,7 @@ import {
   localDateStr,
   nextAnniversaryCountdown,
   activeFlowerSpecies,
+  resolveBridge,
   resolveFlower,
   spendableHearts,
   resolveKouponLabel,
@@ -353,6 +355,101 @@ function FlowerCard() {
   )
 }
 
+function BridgeArt({ bridge }) {
+  const width = 300
+  const shore = 34
+  const span = (width - shore * 2) / BRIDGE_SECTIONS
+  const deckY = 62
+  return (
+    <svg aria-hidden="true" className="bridge-art" viewBox={`0 0 ${width} 96`}>
+      <path d={`M0 96 L0 ${deckY + 6} Q ${shore / 2} ${deckY - 8} ${shore} ${deckY + 6} L ${shore} 96 Z`} fill="#b7d3a8" />
+      <path d={`M${width} 96 L${width} ${deckY + 6} Q ${width - shore / 2} ${deckY - 8} ${width - shore} ${deckY + 6} L ${width - shore} 96 Z`} fill="#b7d3a8" />
+      <path d={`M${shore} 88 Q ${width / 2} 76 ${width - shore} 88 L ${width - shore} 96 L ${shore} 96 Z`} fill="#a8cfe0" opacity="0.7" />
+      {Array.from({ length: BRIDGE_SECTIONS }, (_, index) => {
+        const x = shore + index * span
+        const done = index < bridge.completed
+        const current = index === bridge.completed
+        const plankIn = done || (current && bridge.plankBy)
+        const ropeIn = done || (current && bridge.ropeBy)
+        return (
+          <g key={index}>
+            <line stroke={ropeIn ? '#8a6a45' : '#cbb9a6'} strokeDasharray={ropeIn ? undefined : '3 4'} strokeWidth="2.5" x1={x + 2} x2={x + span - 2} y1={deckY - 16} y2={deckY - 16} />
+            <line stroke={ropeIn ? '#8a6a45' : '#cbb9a6'} strokeDasharray={ropeIn ? undefined : '3 4'} strokeWidth="2" x1={x + span / 2} x2={x + span / 2} y1={deckY - 16} y2={deckY} />
+            <rect fill={plankIn ? '#a9713f' : 'none'} height="7" rx="2" stroke={plankIn ? '#7d4f27' : '#cbb9a6'} strokeDasharray={plankIn ? undefined : '3 4'} width={span - 4} x={x + 2} y={deckY} />
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
+
+export function BridgeCard() {
+  const { addBridgePiece, couple, progress } = useCouple()
+  const { userId } = useFirebaseApp()
+  const { playAction, playSuccess } = useAudio()
+  const [adding, setAdding] = useState(null)
+  const [note, setNote] = useState('')
+  const bridge = resolveBridge(progress)
+  const iContributed = bridge.plankBy === userId || bridge.ropeBy === userId
+  const partnerName =
+    couple?.players?.find((player) => player.uid !== userId)?.displayName || 'Your partner'
+
+  async function handleAdd(piece) {
+    if (adding || iContributed) return
+    setAdding(piece)
+    setNote('')
+    try {
+      playAction?.()
+      const result = await addBridgePiece(piece)
+      const event = result?.events?.[0]
+      if (event?.type === 'bridge-complete') {
+        playSuccess?.()
+        setNote(event.granted
+          ? `Bridge built together. A pinky swear — ${resolveKouponLabel(event.granted.label)} — is in your wallet.`
+          : 'Bridge built together.')
+      } else if (event?.type === 'bridge-section-complete') {
+        playSuccess?.()
+        setNote('Section complete. The bridge grows.')
+      } else if (event?.type === 'bridge-piece-added') {
+        setNote(`Your ${piece} is in. It waits for ${partnerName}.`)
+      }
+    } finally {
+      setAdding(null)
+    }
+  }
+
+  return (
+    <div className="progress-section">
+      <h3>Our Bridge</h3>
+      <div className="bridge-card">
+        <BridgeArt bridge={bridge} />
+        <div className="bridge-copy">
+          <strong>{bridge.completed}/{BRIDGE_SECTIONS} sections</strong>
+          <span>
+            {iContributed
+              ? `Waiting on ${partnerName}`
+              : bridge.plankBy
+                ? `${partnerName} added the plank`
+                : bridge.ropeBy
+                  ? `${partnerName} added the rope`
+                  : 'A plank from one of you, a rope from the other'}
+          </span>
+          {bridge.bridgesBuilt > 0 && <span>{bridge.bridgesBuilt} built together</span>}
+        </div>
+        <div className="bridge-buttons">
+          <button className="primary-btn alt" disabled={Boolean(bridge.plankBy) || iContributed || adding !== null} onClick={() => handleAdd('plank')} type="button">
+            {bridge.plankBy ? '✓ Plank' : adding === 'plank' ? 'Adding…' : 'Add plank'}
+          </button>
+          <button className="primary-btn alt" disabled={Boolean(bridge.ropeBy) || iContributed || adding !== null} onClick={() => handleAdd('rope')} type="button">
+            {bridge.ropeBy ? '✓ Rope' : adding === 'rope' ? 'Adding…' : 'Add rope'}
+          </button>
+        </div>
+      </div>
+      {note && <p className="support-copy" role="status">{note}</p>}
+    </div>
+  )
+}
+
 function TrophyCase() {
   const { progress } = useCouple()
   const earned = new Set(progress?.trophies || [])
@@ -554,6 +651,7 @@ export function ProgressHub({ themeLocked = false }) {
       <HeartsRow />
       <ThemePicker locked={themeLocked} />
       <FlowerCard />
+      <BridgeCard />
       <TrophyCase />
       <PromiseWallet />
       <AnniversaryRow />
