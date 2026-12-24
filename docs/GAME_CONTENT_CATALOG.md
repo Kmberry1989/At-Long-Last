@@ -1,6 +1,6 @@
 # At Long Last — Game Content Catalog
 
-Generated from the current game data on 2026-11-06.
+Generated from the current game data on 2026-12-24.
 
 This is the complete catalog of authored, data-driven game content and player-facing choice pools: prompts, drawing ideas, Pinky Swear promises, activities, duels, board themes, keepsakes, progression rewards, and visual selections. It includes the stable IDs and the stored copy/options so each entry can be traced back to its source.
 
@@ -33,7 +33,7 @@ Regenerate after changing these data tables with `node scripts/generate-game-con
 
 Source: `src/features/session/contentPackData.js`.
 
-### `activityDefinitions` (76 entries)
+### `activityDefinitions` (90 entries)
 
 ```json
 [
@@ -53,7 +53,22 @@ Source: `src/features/session/contentPackData.js`.
       "needs",
       "cozy"
     ],
-    "label": "Comfort Menu"
+    "label": "Comfort Menu",
+    "prompts": [
+      "When I'm overstimulated by noise, people, or screens, the most helpful reset is…",
+      "What does comfort look like when you're sick — not sad, just physically wiped out?",
+      "If I could only remember one sentence from your comfort menu on a bad day, what should it be?",
+      "Design a comfort menu for *us* as a team on a day when we're both running on empty."
+    ],
+    "design": {
+      "title": "Comfort Menu",
+      "whatItDoes": "Turns “support me” from mind-reading into a usable menu. Couples fail at comfort not from lack of care but from guessing wrong — offering advice when the partner wanted company, or company when they wanted space. This activity externalizes preferences *before* a crisis.",
+      "whyPromptsWork": "They move from crisis (“overwhelmed,” “go quiet”) → low-energy logistics (“three-item menu,” “ten-minute reset”) → anticipation (“difficult morning,” “waiting for news,” “plans fall through”). Each prompt forces a verb: say / do / bring. That verb is the gift.",
+      "playWhen": "Early in a night, or after a hard week. Pair with Gentle Signal — Comfort Menu is *what* helps, Gentle Signal is *how* to ask for it.",
+      "makeItLand": "Answer with one concrete thing, not a philosophy. “Bring tea, sit nearby, don't ask questions” beats “just be there.” **Watch out:** Don't debate each other's menus. If one partner wants space and the other wants closeness, both menus are true.",
+      "watchOut": "Don't debate each other's menus. If one partner wants space and the other wants closeness, both menus are true.",
+      "twist": "Each partner writes the *other's* comfort menu from memory, then compares. The gaps are the real conversation."
+    }
   },
   {
     "id": "small-mercies",
@@ -70,7 +85,22 @@ Source: `src/features/session/contentPackData.js`.
       "gratitude",
       "noticing"
     ],
-    "label": "Small Mercies"
+    "label": "Small Mercies",
+    "prompts": [
+      "What is a tiny thing I did today that made your day 2% easier?",
+      "Which of my boring, invisible tasks do you secretly appreciate?",
+      "Name a kindness I offered that I didn't even realize was kind.",
+      "What small mercy do you want to offer *yourself* this week, and how can I help?"
+    ],
+    "design": {
+      "title": "Small Mercies",
+      "whatItDoes": "Attention training. It fights negativity bias by forcing the brain to scan the week for tiny kindnesses that would otherwise evaporate. The key is “probably thought you did not notice” — it rewards *unseen* labor.",
+      "whyPromptsWork": "Every prompt is small, recent, and specific. “This week,” “lately,” “this month.” No grand lifetime praise. The last two prompts widen the lens — differences that helped, kindness to others — so it doesn't become transactional scorekeeping.",
+      "playWhen": "When things feel fine but flat. Pair with Gratitude Snapshot — Mercies is spoken, Snapshot is photographed.",
+      "makeItLand": "Name the action, not the trait. “You remembered I had that call and texted after” > “You're thoughtful.” **Watch out:** Don't turn it into “you never…” This is not a correction tool.",
+      "watchOut": "Don't turn it into “you never…” This is not a correction tool.",
+      "twist": "After sharing, each partner writes the mercy on a slip (or in chat) to keep. The physical receipt makes it last."
+    }
   },
   {
     "id": "weather-report",
@@ -87,7 +117,22 @@ Source: `src/features/session/contentPackData.js`.
       "check-in",
       "emotional"
     ],
-    "label": "Weather Report"
+    "label": "Weather Report",
+    "prompts": [
+      "If your weather had a wind speed today, what is pushing you around?",
+      "What is one small thing that would be like sun breaking through for an hour?",
+      "Describe our *shared* weather today — are we in the same system or different ones?",
+      "What forecast do you want for us tomorrow, even if today was overcast?"
+    ],
+    "design": {
+      "title": "Weather Report",
+      "whatItDoes": "Externalizes inner state via metaphor so you can disclose without diagnosing. “I'm stormy” is easier and safer than “I'm angry at work and also at you and I don't know why.” The “no fixing, just reporting” rule is the whole mechanic.",
+      "whyPromptsWork": "They stay in the metaphor — season, temperature, sky, umbrella, forecast, advisory. That distance makes honesty possible. Later prompts add care without fixing: “sit beside a cloud,” “shelter us,” “gentle change of pace.”",
+      "playWhen": "As an opener, especially when one partner is quiet. Pair with Rose, Thorn, Seed for a fuller check-in — Weather is *how I feel*, Rose/Thorn/Seed is *what happened*.",
+      "makeItLand": "Mirror, don't solve. “Stormy with a chance of clearing” → “Got it, stormy. I'm here.” **Watch out:** Don't translate the metaphor back into a problem to solve.",
+      "watchOut": "Don't translate the metaphor back into a problem to solve.",
+      "twist": "Each partner gives their own weather, then gives a forecast *for the other*. Compare — did you read each other right?"
+    }
   },
   {
     "id": "receipts",
@@ -104,7 +149,22 @@ Source: `src/features/session/contentPackData.js`.
       "memory",
       "photo"
     ],
-    "label": "Receipts"
+    "label": "Receipts",
+    "prompts": [
+      "Find a photo where we both look tired but happy. What were we tired *from*?",
+      "Find the most boring photo that still makes you smile. Why is it still on your phone?",
+      "Find a photo you took *for* me but never sent. What stopped you?",
+      "Choose a photo from before we met that explains something about you now."
+    ],
+    "design": {
+      "title": "Receipts",
+      "whatItDoes": "Uses photos as memory anchors, then forces co-narration. The race to find a photo is play; the story swap is intimacy. Photos bypass “what did we do?” and get to “what did it *mean*?”",
+      "whyPromptsWork": "Every prompt asks for what the photo *doesn't* show — sound, off-camera story, background detail, what happened on the way there. That gap is where the real memory lives. “Nearly deleted” and “ordinary day” prompts are the strongest — they sacralize the unremarkable.",
+      "playWhen": "Long-distance or after time apart. Pair with Photo Flashback — Receipts is race + story, Flashback is dual captions.",
+      "makeItLand": "Let the photo-finder tell first. Don't correct their version — add yours. **Watch out:** Skip photos tied to a painful memory unless both partners want to go there.",
+      "watchOut": "Skip photos tied to a painful memory unless both partners want to go there.",
+      "twist": "Each partner picks a photo *of the other* for the tiny museum, writes the exhibit card, then reveals."
+    }
   },
   {
     "id": "future-artifact",
@@ -121,7 +181,22 @@ Source: `src/features/session/contentPackData.js`.
       "future",
       "legacy"
     ],
-    "label": "Future Artifact"
+    "label": "Future Artifact",
+    "prompts": [
+      "What object from *this week* deserves to go in the box, even though it seems too small?",
+      "If future-us opened the box on a hard day, which object should be on top?",
+      "Design an artifact for a milestone we haven't named yet — what would it celebrate?",
+      "What object would you *remove* from the box because we've outgrown what it meant?"
+    ],
+    "design": {
+      "title": "Future Artifact",
+      "whatItDoes": "Materializes values. Choosing 3 objects for a box 50 years from now forces you to say what this relationship *is* — not in abstract values, but in things. Objects are easier to be honest about than feelings.",
+      "whyPromptsWork": "They alternate scales — 50 years, 1 year, next adventure, a shelf, a receipt, a drawer. “Prove we were a good team” and “worn-out object to repair” are the emotional core: they frame love as maintenance, not just magic.",
+      "playWhen": "Anniversary-adjacent, or when planning a next chapter. Pair with Museum of Us — Future Artifact looks forward, Museum looks back.",
+      "makeItLand": "Describe the object *and* why it matters. A mug is not a mug if it was the first morning mug. **Watch out:** Don't make it a shopping list. “Make rather than buy” is there to keep it handmade.",
+      "watchOut": "Don't make it a shopping list. “Make rather than buy” is there to keep it handmade.",
+      "twist": "Each partner picks one worn-out object (real or metaphorical) and describes how they'd repair it together."
+    }
   },
   {
     "id": "postcard-next-year",
@@ -138,7 +213,22 @@ Source: `src/features/session/contentPackData.js`.
       "future",
       "time-capsule"
     ],
-    "label": "Postcard From Next Year"
+    "label": "Postcard From Next Year",
+    "prompts": [
+      "Write a postcard from a version of us who handled a hard thing well. What did we learn?",
+      "Leave future-us one permission slip: what are we allowed to stop doing?",
+      "What ordinary Tuesday do you hope still exists in a year?",
+      "Write a 2-sentence toast for the *ordinary* version of us a year from now, not the milestone version."
+    ],
+    "design": {
+      "title": "Postcard From Next Year",
+      "whatItDoes": "Creates delayed intimacy. Writing to future selves is low-risk because the audience is *us later*, not a judge now. The +12 month open date turns a small note into a ritual.",
+      "whyPromptsWork": "The 2-sentence constraint is the mechanic — brevity forces choice. Prompts cycle through memory (“Remember when we…”), hope, learning, pace, and pleasure. “Gentle reminder about taking life at our own pace” is the game's thesis in one line.",
+      "playWhen": "End of a night, or start of a season. Pair with Growth Ring — Postcard writes forward, Growth Ring reads backward.",
+      "makeItLand": "Write it *together* out loud, then seal it. Reading it aloud makes it a promise, not homework. **Watch out:** Don't make predictions that become pressure. Keep it to hopes, not contracts.",
+      "watchOut": "Don't make predictions that become pressure. Keep it to hopes, not contracts.",
+      "twist": "When you open last year's postcard, each partner writes a 2-sentence reply: “You were right about…” / “You didn't know yet that…”"
+    }
   },
   {
     "id": "translation",
@@ -154,7 +244,22 @@ Source: `src/features/session/contentPackData.js`.
     "tags": [
       "love-language"
     ],
-    "label": "Translation"
+    "label": "Translation",
+    "prompts": [
+      "How do you say “I'm proud of you” without using those words?",
+      "What does “I need a minute” mean in your language — 5 minutes, an hour, or just a breath?",
+      "Translate this for me: when I say “whatever you want,” what am I actually hoping you'll do?",
+      "What is one phrase of mine you wish I would retire because it lands wrong?"
+    ],
+    "design": {
+      "title": "Translation",
+      "whatItDoes": "Decodes implicit communication. Every couple has a private dialect — “I need company” might sound like “I'm fine.” This activity makes the dialect explicit so you don't have to decode under stress.",
+      "whyPromptsWork": "They are all translations: “How I say I love you without saying it is…”, “When I ask for a quiet evening, I'm really hoping for…” The prompts name the gap between words and meaning and invite a glossary.",
+      "playWhen": "After a misunderstanding, or when one partner says “you should just know.” Pair with Gentle Signal — Translation is the dictionary, Signal is the phrasebook.",
+      "makeItLand": "Offer your own translation first. “When I go quiet, I mean…” is more useful than “You never…” **Watch out:** Don't use this to litigate past misreads. It's for future clarity.",
+      "watchOut": "Don't use this to litigate past misreads. It's for future clarity.",
+      "twist": "For the next 10 minutes, one partner narrates their inner translation out loud: “When I said X, I meant Y.”"
+    }
   },
   {
     "id": "map-pin-wish",
@@ -171,7 +276,22 @@ Source: `src/features/session/contentPackData.js`.
       "longing",
       "future-date"
     ],
-    "label": "Map Pin"
+    "label": "Map Pin",
+    "prompts": [
+      "Drop a pin where you'd go if you had one hour, no phone, and each other.",
+      "Place a pin for a place that *only* makes sense to us — no tourist would go there.",
+      "Where would you put a pin for “the place we argue best and repair fastest”?",
+      "Choose a pin for a place you want to *return* to, but as different people than last time."
+    ],
+    "design": {
+      "title": "Map Pin",
+      "whatItDoes": "Maps desire spatially. “Where would you go?” is easier than “What do you want?” Places carry memory, fantasy, and values without needing to name them. Guessing *why* is the intimacy move.",
+      "whyPromptsWork": "They move from wish → hometown tour → tiny walk → childhood place → picnic → sunrise → ordinary-become-special. The “halfway between dream destinations” prompt is negotiation disguised as geography.",
+      "playWhen": "When planning feels heavy. Pair with Date That Never Ends (Spicy) — Map Pin is the pin, Date That Never Ends is the itinerary.",
+      "makeItLand": "Describe what you'd *see* from the blanket, not just the city name. Sensory detail makes a pin feel real. **Watch out:** Don't turn it into a real trip plan with budget and logistics. Keep it wishful.",
+      "watchOut": "Don't turn it into a real trip plan with budget and logistics. Keep it wishful.",
+      "twist": "One partner describes a place with 3 clues, the other has to guess the city before the reveal."
+    }
   },
   {
     "id": "director-commentary",
@@ -188,7 +308,22 @@ Source: `src/features/session/contentPackData.js`.
       "story",
       "origin"
     ],
-    "label": "Director's Commentary"
+    "label": "Director's Commentary",
+    "prompts": [
+      "Give the blooper reel from our week a title and one scene that must stay in.",
+      "If our relationship had a soundtrack cue for “they finally get it,” when would it play?",
+      "Describe the scene where we *almost* missed each other. What saved it?",
+      "What would the director's commentary say about a moment we thought was boring at the time?"
+    ],
+    "design": {
+      "title": "Director's Commentary",
+      "whatItDoes": "Re-authors shared history as story. Telling “the day we met like a movie trailer” lets you choose what mattered, what was funny, and what the camera lingers on. Narrative control is agency.",
+      "whyPromptsWork": "Film language gives you distance and drama at once — trailer, slow-motion, deleted scene, costume designer, opening shot. “Narrate our first errand as if it secretly changed the whole film” turns the ordinary into the pivotal.",
+      "playWhen": "When you want laughter + meaning without heaviness. Pair with Lore Drop — Director's is film, Lore is myth.",
+      "makeItLand": "Commit to the bit. Do the trailer voice. The silliness is what lets the sincere line land. **Watch out:** Don't let one partner's version erase the other's. Add a second commentary track.",
+      "watchOut": "Don't let one partner's version erase the other's. Add a second commentary track.",
+      "twist": "Tell the same memory twice — once as a rom-com, once as a thriller. Which version is truer?"
+    }
   },
   {
     "id": "house-rules",
@@ -205,7 +340,22 @@ Source: `src/features/session/contentPackData.js`.
       "future",
       "playful-tender"
     ],
-    "label": "House Rules"
+    "label": "House Rules",
+    "prompts": [
+      "Invent a house rule for what happens when one of us is grumpy and the other is not.",
+      "What is the official policy for the “good” snack that is secretly for both of us?",
+      "Write a house rule for phones at the table that we'd actually keep.",
+      "Our house has a room that doesn't exist yet. What is its one rule?"
+    ],
+    "design": {
+      "title": "House Rules",
+      "whatItDoes": "World-builds for two. Inventing ridiculous rules (“blanket constitution”) is a safe way to negotiate real preferences — who gets the blanket, how Sundays work, what counts as a celebration — without a serious talk.",
+      "whyPromptsWork": "Absurdity lowers stakes. A rule about the last snack or emergency treats is really about fairness, generosity, and ritual. “Guests would find baffling but we would understand” is in-group identity in one prompt.",
+      "playWhen": "Moving in, cohabiting, or just dreaming. Pair with Five-Minute Tradition — House Rules are the laws, Traditions are the rituals.",
+      "makeItLand": "Write the rule down. A house rule that stays spoken evaporates. **Watch out:** Don't smuggle a real complaint into a joke rule. If it's real, say it real later.",
+      "watchOut": "Don't smuggle a real complaint into a joke rule. If it's real, say it real later.",
+      "twist": "After inventing 3 rules, each partner can veto one and amend one. The amended rule becomes canon."
+    }
   },
   {
     "id": "growth-ring",
@@ -222,7 +372,22 @@ Source: `src/features/session/contentPackData.js`.
       "growth",
       "resilience"
     ],
-    "label": "Growth Ring"
+    "label": "Growth Ring",
+    "prompts": [
+      "What is something we used to argue about that we now handle with a shorthand?",
+      "Name a small habit we built that future-us will thank us for.",
+      "What would earlier-us be surprised to learn we can do now?",
+      "Which growth are you proudest of that no one outside us would notice?"
+    ],
+    "design": {
+      "title": "Growth Ring",
+      "whatItDoes": "Creates longitudinal perspective. Couples forget progress because they live inside it. “Hard from 6 months ago that feels lighter now” makes growth visible without toxic positivity.",
+      "whyPromptsWork": "They are comparative, not absolute — better than *we used to*, not perfect. “Mistake that taught us something without becoming our whole story” and “difference understood with more kindness” are repair narratives.",
+      "playWhen": "After a hard patch, or at a season change. Pair with Future Artifact — Growth Ring is what we survived, Artifact is what we keep.",
+      "makeItLand": "Be specific about the *before* and *after*. “We used to shut down, now we pause and return” is growth. “We've grown” is not. **Watch out:** Don't use growth to minimize a current hurt. Growth and still-hurting can both be true.",
+      "watchOut": "Don't use growth to minimize a current hurt. Growth and still-hurting can both be true.",
+      "twist": "Draw concentric rings — one per chapter — and label each ring with one thing you learned. The center is now."
+    }
   },
   {
     "id": "anchor-memory",
@@ -239,7 +404,22 @@ Source: `src/features/session/contentPackData.js`.
       "memory",
       "grounding"
     ],
-    "label": "Anchor Memory"
+    "label": "Anchor Memory",
+    "prompts": [
+      "What is an anchor memory that is only 10 seconds long but still steadies you?",
+      "Describe an anchor memory from *this month* — not years ago — that already feels safe.",
+      "What anchor memory would you lend me on a day when I need one?",
+      "If we could bottle one anchor memory as a scent or sound, which one?"
+    ],
+    "design": {
+      "title": "Anchor Memory",
+      "whatItDoes": "Co-regulation via memory. Replaying a safe memory slowly — sounds, smells, where each person sat — can calm the nervous system. It's not nostalgia; it's a portable safe room.",
+      "whyPromptsWork": "Sensory prompts (“only sounds and smells,” “where each sat”) slow the telling down. Slowness is the regulation. “We didn't have a plan but still felt okay” is the core anchor: safety without control.",
+      "playWhen": "Anxious, overstimulated, or before sleep. Pair with Quiet Moment duel — Anchor is memory, Quiet Moment is breath.",
+      "makeItLand": "Tell it in present tense, slowly. “We are sitting…” not “We were sitting…” **Watch out:** Don't pick an anchor tied to a person/place that is now painful. Choose one that still feels safe.",
+      "watchOut": "Don't pick an anchor tied to a person/place that is now painful. Choose one that still feels safe.",
+      "twist": "Each partner tells the *other's* anchor memory as best they remember it. The corrections are tender."
+    }
   },
   {
     "id": "unsent-draft",
@@ -255,7 +435,22 @@ Source: `src/features/session/contentPackData.js`.
     "tags": [
       "vulnerability"
     ],
-    "label": "Unsent Draft"
+    "label": "Unsent Draft",
+    "prompts": [
+      "What is a draft you wrote in your head while falling asleep last night?",
+      "Share a draft that is just an emoji + 3 words. What did it mean?",
+      "What is a message you *did* send that you wish you'd worded more gently?",
+      "Write the draft you'd send if you knew I'd reply “tell me more.”"
+    ],
+    "design": {
+      "title": "Unsent Draft",
+      "whatItDoes": "Lowers the threshold for disclosure. The unsent text is the most honest text — it was written without performance. Giving it a home says: imperfect, unpolished messages count.",
+      "whyPromptsWork": "“Almost sent and deleted,” “thought about giving but didn't find the moment,” “if you didn't have to phrase it perfectly” — all remove the perfection filter. The prompts are small (a compliment, a funny observation, a queue text) so the risk is small.",
+      "playWhen": "When communication feels formal or careful. Pair with Whisper Line — Unsent is the draft, Whisper is the delivery.",
+      "makeItLand": "Read it as written, typos and all. Don't polish it in the retelling. **Watch out:** Don't use this to deliver a delayed criticism. Keep it to the tender/funny/inviting drafts.",
+      "watchOut": "Don't use this to deliver a delayed criticism. Keep it to the tender/funny/inviting drafts.",
+      "twist": "After sharing, actually send one unsent draft (or a cleaned-up version) before the night ends."
+    }
   },
   {
     "id": "gratitude-snapshot",
@@ -272,7 +467,22 @@ Source: `src/features/session/contentPackData.js`.
       "photo",
       "gratitude"
     ],
-    "label": "Gratitude Snapshot"
+    "label": "Gratitude Snapshot",
+    "prompts": [
+      "Photograph the thing you're about to do next and caption it with why it made you think of me.",
+      "Show me the view you wish I could see *right now*, not a beautiful view — your real one.",
+      "Photograph something you touched today that reminded you of us.",
+      "Take a photo of an empty chair and tell me who should be in it."
+    ],
+    "design": {
+      "title": "Gratitude Snapshot",
+      "whatItDoes": "Present-moment attention, photographed. “Take a photo of your current view and caption it ‘this is where I love you from today’” turns a mundane view into a love letter. Async-friendly for distance.",
+      "whyPromptsWork": "They force you to look around — light, color, empty space, unnoticed corner — and connect it to your partner. “Before-and-after picture of a day your partner made better” is gratitude with a time-lapse.",
+      "playWhen": "Apart, or in different rooms. Pair with Small Mercies — Snapshot is visual, Mercies is verbal.",
+      "makeItLand": "Actually take the photo. Don't just describe it. The photo is the ritual. **Watch out:** Don't curate for Instagram. The blurry, boring photo is more honest.",
+      "watchOut": "Don't curate for Instagram. The blurry, boring photo is more honest.",
+      "twist": "Each partner captions the *other's* photo. Whose caption is more accurate?"
+    }
   },
   {
     "id": "shared-seed",
@@ -289,7 +499,22 @@ Source: `src/features/session/contentPackData.js`.
       "daily",
       "co-care"
     ],
-    "label": "Shared Seed"
+    "label": "Shared Seed",
+    "prompts": [
+      "What is one seed we planted that is already sprouting, even if it's tiny?",
+      "Name our plant. What does it need this week — more sun, more water, or just to be left alone?",
+      "What would our garden look like if we only grew things that make us laugh?",
+      "Design a seed for a habit we want to grow *for someone else*, not just us."
+    ],
+    "design": {
+      "title": "Shared Seed",
+      "whatItDoes": "Co-care without shame. The plant grows only if *both* water it. “No death, just droop” is the design ethic: missing a day doesn't punish you, it just asks you to return. That's habit design for real couples.",
+      "whyPromptsWork": "Gardening metaphors make patience speakable — watering, naming, harvesting, sign beside the seed. “What is already growing that we forget to notice?” reframes progress as existing, not missing.",
+      "playWhen": "Daily, as a tiny check-in. Pair with Landing Lights — Seed is daytime care, Landing is nighttime arrival.",
+      "makeItLand": "Water it *together* in the app, then say one sentence about the intention. The tap + sentence is the ritual. **Watch out:** Don't weaponize droop. “You forgot to water” defeats the point.",
+      "watchOut": "Don't weaponize droop. “You forgot to water” defeats the point.",
+      "twist": "On a day the plant droops, each partner names one thing that drooped for them too, and one small watering they need."
+    }
   },
   {
     "id": "cursed-date-12",
@@ -306,7 +531,22 @@ Source: `src/features/session/contentPackData.js`.
       "funny",
       "creativity"
     ],
-    "label": "Cursed Date"
+    "label": "Cursed Date",
+    "prompts": [
+      "Plan a date using only things you can carry in one tote bag.",
+      "You have $5, a library card, and a sunset. Plan the date.",
+      "Plan a date where every activity must start with the same letter.",
+      "Our date is in a waiting room. Make it the best waiting room date ever."
+    ],
+    "design": {
+      "title": "Cursed Date",
+      "whatItDoes": "Forced creativity under constraint. $12 + a gas station should be a terrible date. The constraint forces invention, and invention is funny — and funny is how you learn how your partner thinks.",
+      "whyPromptsWork": "Every prompt is a constraint: money, time, weather, color, place, objects. “Elegant anniversary using only clearance shelf items” is the thesis: love is not the budget, it's the inventiveness. The laundromat / garden center / bench prompts all force you to make a bad setting good.",
+      "playWhen": "When you need laughter fast. Pair with Tiny Shark Tank — Cursed Date is the date, Shark Tank is the pitch.",
+      "makeItLand": "Commit to details. Price the gas-station date. Name the snacks. **Watch out:** Don't let it become “we can't afford a real date.” The joke is that the cursed date *is* the real date.",
+      "watchOut": "Don't let it become “we can't afford a real date.” The joke is that the cursed date *is* the real date.",
+      "twist": "Pick one cursed-date idea and actually do a 20-minute version of it this week."
+    }
   },
   {
     "id": "yelp-review",
@@ -323,7 +563,22 @@ Source: `src/features/session/contentPackData.js`.
       "funny",
       "compliment"
     ],
-    "label": "Yelp Review"
+    "label": "Yelp Review",
+    "prompts": [
+      "Write a 5-star review for your partner as a weather system.",
+      "Review our couch as a vacation destination.",
+      "Give our group chat a Yelp review (if we had one).",
+      "Write a 1-star review for a tiny annoyance that you secretly love."
+    ],
+    "design": {
+      "title": "Yelp Review",
+      "whatItDoes": "Overly specific praise. A 5-star review forces you to be concrete — “breakfast service,” “one wonderfully specific amenity” — and specificity is what makes praise feel true. It's also safe: you're praising a “restaurant,” not performing a compliment.",
+      "whyPromptsWork": "The restaurant / hotel / tour guide / moving company metaphors give you a structure for praise: rating, detail, recommendation. “Review our ability to choose something to watch” turns a tiny friction into a joke and a compliment at once.",
+      "playWhen": "Light, early-night energy. Pair with Flirt Resume (Spicy) — Yelp is praise as review, Flirt Resume is praise as application.",
+      "makeItLand": "Use the review voice: “5 stars, would return, the blanket service was…” **Watch out:** Don't slip into a real complaint review. Keep it glowing.",
+      "watchOut": "Don't slip into a real complaint review. Keep it glowing.",
+      "twist": "After the review, the “owner” (your partner) writes a reply: “Thank you for visiting, we…”"
+    }
   },
   {
     "id": "build-a-cult",
@@ -340,7 +595,22 @@ Source: `src/features/session/contentPackData.js`.
       "lore",
       "funny"
     ],
-    "label": "Build-A-Cult"
+    "label": "Build-A-Cult",
+    "prompts": [
+      "What is our cult's official snack, and what happens if someone eats the last one?",
+      "Invent a cult holiday that we celebrate with no explanation to outsiders.",
+      "What is the cult's secret password, and when do we use it?",
+      "Design a cult merit badge for a tiny achievement (e.g. “Chose dinner without a 20-minute debate”)."
+    ],
+    "design": {
+      "title": "Build-A-Cult",
+      "whatItDoes": "Lore-building for two. A cult/society/club of exactly two is in-group identity at its silliest — uniform, motto, greeting, hat. Belonging doesn't have to be serious to be real.",
+      "whyPromptsWork": "Every prompt asks for *artifacts* of belonging: uniform, motto, handshake, crest, beverage, vow, festival. You learn what your partner finds sacred by what they make silly.",
+      "playWhen": "When you want inside jokes, fast. Pair with Couple Mascot — Cult is the society, Mascot is the creature.",
+      "makeItLand": "Actually invent the handshake or greeting and do it. **Watch out:** Keep it clearly unserious — “very unserious society” is in the prompts for a reason.",
+      "watchOut": "Keep it clearly unserious — “very unserious society” is in the prompts for a reason.",
+      "twist": "Invent a 10-second initiation for new members (there are no new members, it's just you two)."
+    }
   },
   {
     "id": "lore-drop",
@@ -357,7 +627,22 @@ Source: `src/features/session/contentPackData.js`.
       "inside-joke",
       "story"
     ],
-    "label": "Lore Drop"
+    "label": "Lore Drop",
+    "prompts": [
+      "What is the origin story of our most-used emoji or phrase?",
+      "Tell the legend of the time we *almost* had a perfect plan.",
+      "Invent a prophecy about a future version of us that we haven't met yet.",
+      "What ancient artifact in our home holds our most powerful lore?"
+    ],
+    "design": {
+      "title": "Lore Drop",
+      "whatItDoes": "Canonizes the joke. Taking a dumb inside joke and giving it an epic origin story says: our jokes matter. Our history is worth mythologizing. It's how couples build a shared mythology.",
+      "whyPromptsWork": "“Ancient prophecy,” “historian from 1000 years in the future,” “secret mythology behind an everyday object” — all reframe the ordinary as legendary. The missing-socks legend and snack-as-tradition prompts are the purest form.",
+      "playWhen": "After Build-A-Cult, or when retelling old jokes. Pair with Director's Commentary — Lore is myth, Director's is film.",
+      "makeItLand": "Go epic. The more serious the delivery, the funnier and more tender it is. **Watch out:** Don't explain the joke. Mythologize it.",
+      "watchOut": "Don't explain the joke. Mythologize it.",
+      "twist": "Keep a running “Lore” note. Each Lore Drop adds one entry. Reread it on anniversaries."
+    }
   },
   {
     "id": "two-truths-one-dream",
@@ -374,7 +659,22 @@ Source: `src/features/session/contentPackData.js`.
       "game",
       "memory"
     ],
-    "label": "Two Truths and a Dream"
+    "label": "Two Truths and a Dream",
+    "prompts": [
+      "Two true things about our first month, one dream detail you wish had happened.",
+      "Two real compliments, one dream compliment you wish I'd give you.",
+      "Two true fears, one dream superpower that would fix them.",
+      "Two places we've been, one place we *will* go — guess which is the promise."
+    ],
+    "design": {
+      "title": "Two Truths and a Dream",
+      "whatItDoes": "Disclosure disguised as a guessing game. Two true memories + one dream memory lets you reveal a wish (“I wish we had…”) without admitting it's a wish. The guess is the safe way to ask: *did you catch what I want?*",
+      "whyPromptsWork": "Every prompt is a pair of truths + a dream — future plans, talents, childhood favorites, ideal days, gifts, places. The dream is always the most revealing line, because it's what you *want* to be true.",
+      "playWhen": "When you want to learn desires without direct asking. Pair with Plot Twist — both are memory + fake, but Two Truths is wish, Plot Twist is story.",
+      "makeItLand": "Make the dream *plausible*. If it's obviously fake, there's no game. **Watch out:** Don't make the dream a complaint (“I wish you would…”). Keep it to shared dreams.",
+      "watchOut": "Don't make the dream a complaint (“I wish you would…”). Keep it to shared dreams.",
+      "twist": "If your partner guesses the dream, you have to plan one tiny step toward it this week."
+    }
   },
   {
     "id": "alternate-job",
@@ -390,7 +690,22 @@ Source: `src/features/session/contentPackData.js`.
     "tags": [
       "imagination"
     ],
-    "label": "Alternate Universe Job"
+    "label": "Alternate Universe Job",
+    "prompts": [
+      "What job would your partner have in a cozy video game about our lives?",
+      "Give your partner a job at a lighthouse, a bakery, and a time-travel agency. Which fits best?",
+      "What would your partner's business card say in a world where kindness is currency?",
+      "Assign your partner a job they would *hate* but be hilariously good at."
+    ],
+    "design": {
+      "title": "Alternate Universe Job",
+      "whatItDoes": "Lets you see your partner fresh. Casting them as a dragon-school teacher or museum curator for escaped exhibits forces you to name their real strengths in a new costume. It's admiration via imagination.",
+      "whyPromptsWork": "Specific jobs — spaceship, hotel for mythical creatures, tiny shop, radio station — each reveal a different strength: care, competence, humor, creativity. “Award only your partner could win” is direct praise in a costume.",
+      "playWhen": "When you want to compliment without sounding formal. Pair with Wikipedia: Us — Job is casting, Wikipedia is legacy.",
+      "makeItLand": "Defend the appointment. “You'd be amazing because…” is the required sentence. **Watch out:** Don't cast your partner in a job that's a dig. Keep it admiring.",
+      "watchOut": "Don't cast your partner in a job that's a dig. Keep it admiring.",
+      "twist": "Each partner takes the job the other assigned them for the next 5 minutes and acts it out."
+    }
   },
   {
     "id": "apocalypse-role",
@@ -407,7 +722,22 @@ Source: `src/features/session/contentPackData.js`.
       "funny",
       "role"
     ],
-    "label": "Apocalypse Role"
+    "label": "Apocalypse Role",
+    "prompts": [
+      "The internet is out for a month. Who is in charge of entertainment, and who is in charge of snacks?",
+      "We're stuck in an elevator with a stranger. Who talks, who comforts, who finds the snacks?",
+      "Our town is overrun by very polite ghosts. Divide the jobs.",
+      "We have to run a tiny shop during a snowstorm. Who does what?"
+    ],
+    "design": {
+      "title": "Apocalypse Role",
+      "whatItDoes": "Assigns survival roles to reveal values under stress. Who negotiates, who serves snacks, who organizes, who starts the book club — those are real roles, in a silly apocalypse costume.",
+      "whyPromptsWork": "The “you cannot both be the chef” rule forces negotiation. Puppies, snowed-in library, dramatic cats, abandoned cinema — each scenario tests a different skill: logistics, morale, care, humor.",
+      "playWhen": "Playful, low-stakes. Pair with Villain Origin — Apocalypse is survival, Villain is power.",
+      "makeItLand": "Assign *both* a useful and a deeply unnecessary role. The unnecessary one is the joke. **Watch out:** Don't make it about real disaster anxiety. Keep it absurd.",
+      "watchOut": "Don't make it about real disaster anxiety. Keep it absurd.",
+      "twist": "Swap roles halfway through. Can you do your partner's apocalypse job?"
+    }
   },
   {
     "id": "pet-peeve-love-letter",
@@ -424,7 +754,22 @@ Source: `src/features/session/contentPackData.js`.
       "roast",
       "affection"
     ],
-    "label": "Pet Peeve Love Letter"
+    "label": "Pet Peeve Love Letter",
+    "prompts": [
+      "Write a love letter to the way we *both* leave things unfinished.",
+      "Give our most recurring tiny debate a trophy and a ceremony.",
+      "Turn a habit of yours that annoys *you* into a luxury feature.",
+      "Write a thank-you note to a pet peeve that taught us something."
+    ],
+    "design": {
+      "title": "Pet Peeve Love Letter",
+      "whatItDoes": "Roasts with love. It takes a tiny friction — a habit, a mess, a recurring debate — and reframes it as a feature, a ceremony, a luxury brochure. The reframe says: even the annoying parts are *ours*.",
+      "whyPromptsWork": "The prompts are all reframes: love letter to an annoying habit, product description for a quirk, royal ceremony for a messy routine, lifetime achievement award for a harmless habit. “Apology to an object caught in the middle” is the most Tender version — it acknowledges that even objects get caught in our stuff.",
+      "playWhen": "When a tiny annoyance is becoming a big story. Pair with Bad Advice — Peeve Letter is loving reframe, Bad Advice is absurd reframe.",
+      "makeItLand": "Pick a *harmless* peeve. Not a real hurt. **Watch out:** Don't pick a peeve your partner is sensitive about. If it lands wrong, stop and switch to a compliment.",
+      "watchOut": "Don't pick a peeve your partner is sensitive about. If it lands wrong, stop and switch to a compliment.",
+      "twist": "After the letters, each partner can retire one peeve — “I forgive this one, forever.”"
+    }
   },
   {
     "id": "conspiracy-us",
@@ -440,7 +785,22 @@ Source: `src/features/session/contentPackData.js`.
     "tags": [
       "romantic-funny"
     ],
-    "label": "Conspiracy: Us"
+    "label": "Conspiracy: Us",
+    "prompts": [
+      "Prove that our first meeting was arranged by a very specific animal, object, or weather event.",
+      "What conspiracy connects our best three ordinary evenings?",
+      "Our houseplants are spies. What are they reporting, and to whom?",
+      "Invent a conspiracy about why we always pick the same side of the couch."
+    ],
+    "design": {
+      "title": "Conspiracy: Us",
+      "whatItDoes": "Romantic conspiracies. It takes coincidence — matching snack cravings, a travel delay, a favorite song — and treats it as evidence of a plot. Pattern-finding is intimacy: *we were meant to meet*.",
+      "whyPromptsWork": "“Terrible logic,” “romantic pigeons,” “detective board,” “coded message from future-us” — all invite you to build a case for fate. The least believable explanation is the most romantic one.",
+      "playWhen": "Dreamy, late-night. Pair with Wikipedia: Us — Conspiracy is fate, Wikipedia is history.",
+      "makeItLand": "Use “evidence.” List three unrelated details and connect them. **Watch out:** Keep it to harmless conspiracies. No real-world conspiracies.",
+      "watchOut": "Keep it to harmless conspiracies. No real-world conspiracies.",
+      "twist": "Draw a quick “board” (on paper or in chat) with string connecting 3 clues. The sillier the string, the better."
+    }
   },
   {
     "id": "wikipedia-us",
@@ -457,7 +817,22 @@ Source: `src/features/session/contentPackData.js`.
       "legacy",
       "funny"
     ],
-    "label": "Wikipedia: Us"
+    "label": "Wikipedia: Us",
+    "prompts": [
+      "Write the “Controversies” section (harmless only — e.g. “The Great Blanket Debate of 2024”).",
+      "What would our Wikipedia page say in the “See Also” section?",
+      "Write a one-sentence “Legacy” for a couple who only existed for one perfect weekend.",
+      "Invent a fake citation for a fact only we know is true."
+    ],
+    "design": {
+      "title": "Wikipedia: Us",
+      "whatItDoes": "Legacy but funny. Writing your Wikipedia page forces you to decide what your story *is* — intro, chaotic era, legacy, cultural impact. It's history-writing for two, with jokes.",
+      "whyPromptsWork": "Encyclopedia grammar — Early History, Legacy, Cultural Impact, References, Footnote — makes you step back and see the arc. “References: evidence we make a good team” is the emotional core: cite your proof.",
+      "playWhen": "Reflective + playful. Pair with Museum of Us — Wikipedia is the entry, Museum is the exhibit.",
+      "makeItLand": "Write it in Wikipedia voice: neutral, serious, footnoted. The deadpan is the joke. **Watch out:** Don't make the “chaotic era” a real painful chapter unless both want to.",
+      "watchOut": "Don't make the “chaotic era” a real painful chapter unless both want to.",
+      "twist": "Each partner edits the other's Wikipedia entry. The edits must be *more* generous, not less."
+    }
   },
   {
     "id": "theme-song",
@@ -473,7 +848,22 @@ Source: `src/features/session/contentPackData.js`.
     "tags": [
       "music"
     ],
-    "label": "Theme Song"
+    "label": "Theme Song",
+    "prompts": [
+      "What is our theme song for *today*, not for all time?",
+      "Choose a theme song for our future selves in 10 years.",
+      "What song would play if we were the villains in a movie?",
+      "Pick a song that sounds like our *quiet* moments, not our loud ones."
+    ],
+    "design": {
+      "title": "Theme Song",
+      "whatItDoes": "Quick music share. A theme song is shorthand for a mood, a chapter, a version of us. Choosing it is low-effort disclosure: “This is how I feel about us this week, in a song.”",
+      "whyPromptsWork": "Prompts are all situational — entering a room, grocery trip, breakfast, dinner debate, walk home, cooking show, small victory. Each situation needs a different song, so you learn how your partner hears the same week differently.",
+      "playWhen": "Anytime, as a palette cleanser. Pair with Soundtrack Shuffle — Theme Song is one song, Shuffle is three.",
+      "makeItLand": "Play 10 seconds of it if you can. Hearing it together is the point. **Watch out:** Don't judge taste. The “wrong” song is still the right answer.",
+      "watchOut": "Don't judge taste. The “wrong” song is still the right answer.",
+      "twist": "After choosing, each partner demonstrates the 5-second choreography for the entrance song."
+    }
   },
   {
     "id": "bad-advice",
@@ -490,7 +880,22 @@ Source: `src/features/session/contentPackData.js`.
       "funny",
       "support"
     ],
-    "label": "Bad Advice"
+    "label": "Bad Advice",
+    "prompts": [
+      "Give terrible advice for falling asleep when you're both wide awake.",
+      "What is the worst possible way to apologize for a tiny mistake?",
+      "Advise a couple who can't agree on a movie using only snacks as arguments.",
+      "Give terrible advice for keeping a secret surprise from your partner."
+    ],
+    "design": {
+      "title": "Bad Advice",
+      "whatItDoes": "Reverse support. Giving terrible advice for a real problem lets you laugh at the problem without minimizing it. The worse the advice, the clearer the *good* advice becomes by contrast.",
+      "whyPromptsWork": "“Spectacularly unhelpful,” “obviously ridiculous,” “confused raccoon” — the prompts license absurdity. Choosing dinner, packing, morning-person-ness, plant-care — all real tiny frictions — become jokes.",
+      "playWhen": "When a problem feels heavy and you need lightness first. Pair with Pet Peeve Love Letter — Bad Advice is absurd, Peeve Letter is loving.",
+      "makeItLand": "Go all in on the terrible advice. The more committed, the funnier. **Watch out:** Don't give bad advice for a serious problem. Keep it to low-stakes problems.",
+      "watchOut": "Don't give bad advice for a serious problem. Keep it to low-stakes problems.",
+      "twist": "After the terrible advice, each partner gives *one* line of genuinely good advice. The contrast is the payoff."
+    }
   },
   {
     "id": "villain-origin",
@@ -507,7 +912,22 @@ Source: `src/features/session/contentPackData.js`.
       "funny",
       "story"
     ],
-    "label": "Villain Origin"
+    "label": "Villain Origin",
+    "prompts": [
+      "What would our villain duo's theme song be, and what would it play during?",
+      "Invent a villain whose power is making everyone take a nap.",
+      "What is our villain lair's snack policy?",
+      "Write the villain duo's breakup-and-makeup scene (they always make up)."
+    ],
+    "design": {
+      "title": "Villain Origin",
+      "whatItDoes": "Dramatic backstory. A mundane event turning you into a supervillain — disappointing sandwich, missing teaspoons — is power fantasy + domestic comedy. You get to be powerful *and* cozy.",
+      "whyPromptsWork": "Villain grammar — lair, uniform, decree, getaway vehicle, weakness, apology after accidentally improving the town — all keep the villain *benevolent*. “Wholesome hobby our villains refuse to give up” is the Tender line: even villains have soft spots.",
+      "playWhen": "Playful, imaginative. Pair with Apocalypse Role — Villain is power, Apocalypse is survival.",
+      "makeItLand": "Design the lair with one domestic feature you won't compromise on. That's the joke and the truth. **Watch out:** Keep it benevolent. No real harm, no real villains.",
+      "watchOut": "Keep it benevolent. No real harm, no real villains.",
+      "twist": "Invent the hero who defeats you — and make them *also* kind. The hero is your partner in a different costume."
+    }
   },
   {
     "id": "nudge-wars",
@@ -524,7 +944,22 @@ Source: `src/features/session/contentPackData.js`.
       "ritual",
       "async"
     ],
-    "label": "Nudge Wars"
+    "label": "Nudge Wars",
+    "prompts": [
+      "Leave an imaginary tiny umbrella on my board for a rainy day. What does the note say?",
+      "Design a nudge that is just a color + one word.",
+      "Leave a pretend key on my board. What does it unlock?",
+      "Invent a nudge for a day when I have *no* energy to play."
+    ],
+    "design": {
+      "title": "Nudge Wars",
+      "whatItDoes": "Async board decoration ritual. Leaving a rubber duck, disco ball, cactus, or love note on your partner's board is low-effort, high-signal care. It says: I was here, I thought of you, I left a trace.",
+      "whyPromptsWork": "The prompts are all tiny surprises with a message — duck with encouragement, disco ball for a celebration, cactus with affection, clue for a tiny treasure. The board becomes a living space, not just a game board.",
+      "playWhen": "Between sessions, or when apart. Pair with Sound Capsule — Nudge is visual, Sound is audio.",
+      "makeItLand": "Leave the nudge *before* your partner's next roll, so they find it. **Watch out:** Don't make nudges a chore. One nudge is enough.",
+      "watchOut": "Don't make nudges a chore. One nudge is enough.",
+      "twist": "Each partner leaves a nudge. Whose nudge is more specific wins the round — but both stay on the board."
+    }
   },
   {
     "id": "sound-capsule",
@@ -541,7 +976,22 @@ Source: `src/features/session/contentPackData.js`.
       "audio",
       "async"
     ],
-    "label": "Sound Capsule"
+    "label": "Sound Capsule",
+    "prompts": [
+      "Describe the sound of us cooking together — not music, just the kitchen.",
+      "What 7-second sound would you leave for me on a morning when I'm already gone?",
+      "Describe a sound from your childhood that you want me to hear.",
+      "What would our “goodnight sound” be if we had one?"
+    ],
+    "design": {
+      "title": "Sound Capsule",
+      "whatItDoes": "Voice, laugh, weird noise as intimacy. A 7-second sound is more vulnerable than a text — it carries tone, breath, laughter. Leaving it on a tile is an audio gift.",
+      "whyPromptsWork": "“Describe seven seconds,” “soundtrack to our shared laugh without music,” “seven-second audio postcard from a trip we haven't taken” — all force you to think in sound, not words. Sound is memory in a different channel.",
+      "playWhen": "Apart, or when text feels flat. Pair with Nudge Wars — Sound is audio, Nudge is visual.",
+      "makeItLand": "Actually record it if the game allows, or describe it so vividly your partner can hear it. **Watch out:** Don't make it a performance. A sigh, a laugh, a kitchen sound counts.",
+      "watchOut": "Don't make it a performance. A sigh, a laugh, a kitchen sound counts.",
+      "twist": "One partner describes a sound, the other guesses what it is. The guesses are the game."
+    }
   },
   {
     "id": "replay-favorite-kiss",
@@ -558,7 +1008,22 @@ Source: `src/features/session/contentPackData.js`.
       "romantic",
       "memory"
     ],
-    "label": "Replay"
+    "label": "Replay",
+    "prompts": [
+      "Describe a kiss that was funny — we laughed before, during, or after.",
+      "What is a kiss you *wish* you could replay, but the moment is gone?",
+      "Describe a kiss from a version of us that no longer exists — what would you tell them?",
+      "What would a replay of *today's* kiss look like if we filmed it in slow motion?"
+    ],
+    "design": {
+      "title": "Replay",
+      "whatItDoes": "Memory that is intimate without being explicit. Replaying a kiss via memory — what happened before/after, the place, the song, the weather — lets you savor without performing. It's nostalgia as intimacy.",
+      "whyPromptsWork": "“Not the most romantic one, but the one when…”, “almost-kiss,” “goodbye that felt sweet,” “ordinary hello turned into unhurried reunion” — all reward *specific* kisses, not generic ones. The prompts ask for context (place, anticipation, song) because context is what makes a memory feel real.",
+      "playWhen": "Tender + a little flirty. Pair with Rewind — Replay is kisses, Rewind is touches.",
+      "makeItLand": "Tell it slowly, in present tense. Let the memory arrive. **Watch out:** Don't compare kisses. Each replay is its own moment.",
+      "watchOut": "Don't compare kisses. Each replay is its own moment.",
+      "twist": "After telling, your partner directs a 10-second “replay” (a look, a hand squeeze, a hug) — not a kiss, just the feeling."
+    }
   },
   {
     "id": "wanted-list",
@@ -575,7 +1040,22 @@ Source: `src/features/session/contentPackData.js`.
       "desire",
       "emotional"
     ],
-    "label": "Wanted List"
+    "label": "Wanted List",
+    "prompts": [
+      "What is a tiny thing I do that makes you feel like I *chose* you today?",
+      "When do you feel most wanted — in a crowd, alone, or in between?",
+      "What is a question I ask that makes you feel wanted?",
+      "Describe a moment when you felt wanted *without* me saying anything."
+    ],
+    "design": {
+      "title": "Wanted List",
+      "whatItDoes": "Focuses on emotional desire. “One non-physical thing you do that makes me feel wanted” reframes desire as *being chosen*, not just being desired. Feeling wanted is about attention, not just attraction.",
+      "whyPromptsWork": "Every prompt is non-physical: a sentence, an invitation, a welcome, a celebration, a detail remembered, room for interests. That constraint is the point — desire lives in attention.",
+      "playWhen": "When you want to feel chosen without pressure. Pair with Secret Admiration — Wanted is feeling chosen, Admiration is noticing.",
+      "makeItLand": "Name the sentence/action that made you feel wanted. Specificity is the compliment. **Watch out:** Don't turn it into “you don't make me feel wanted.” Keep it to what *does* work.",
+      "watchOut": "Don't turn it into “you don't make me feel wanted.” Keep it to what *does* work.",
+      "twist": "Write a one-line “wanted” note for your partner to find tomorrow: “You are wanted because…”"
+    }
   },
   {
     "id": "slow-morning",
@@ -592,7 +1072,22 @@ Source: `src/features/session/contentPackData.js`.
       "intimacy",
       "future"
     ],
-    "label": "Slow Morning"
+    "label": "Slow Morning",
+    "prompts": [
+      "Design a slow morning for a day when one of us has to leave early.",
+      "What would our slow morning look like if we had a pet, a kid, or a very loud neighbor?",
+      "Describe a slow morning in a place we've never been — what do we eat, what do we see?",
+      "What is one thing we'd *remove* from our mornings to make them slower?"
+    ],
+    "design": {
+      "title": "Slow Morning",
+      "whatItDoes": "Cozy intimacy visualization. Designing an ideal slow morning — hour by hour, from waking to coffee — is a shared fantasy that is also a plan. It's intimate because it's *ordinary*: no alarm, no rush, just us.",
+      "whyPromptsWork": "Prompts move from hour-by-hour → 5 details → soundtrack/breakfast/view → two cities → unfamiliar place → quiet vs chat → winter morning → preparation tonight → postcard from 10 years from now. The range lets you imagine slow mornings in every context.",
+      "playWhen": "Weekend planning, or when life feels rushed. Pair with Date That Never Ends — Slow Morning is morning, Date is all day.",
+      "makeItLand": "Pick *one* detail to actually do tomorrow morning. A fantasy that becomes a plan is more intimate than a fantasy alone. **Watch out:** Don't make it a perfect morning. Imperfect is more real.",
+      "watchOut": "Don't make it a perfect morning. Imperfect is more real.",
+      "twist": "Pick one slow-morning detail and do it tomorrow. Report back."
+    }
   },
   {
     "id": "confidence-fit",
@@ -609,7 +1104,22 @@ Source: `src/features/session/contentPackData.js`.
       "confidence",
       "flirty"
     ],
-    "label": "Confidence Fit"
+    "label": "Confidence Fit",
+    "prompts": [
+      "What is an outfit you *used* to wear that made you feel amazing, and do you still have it?",
+      "Describe the version of me who feels most like myself — what am I wearing?",
+      "What is a tiny styling detail that instantly makes you feel more *you*?",
+      "If we each picked a “confidence accessory” for the other, what would it be?"
+    ],
+    "design": {
+      "title": "Confidence Fit",
+      "whatItDoes": "Celebrates confidence. Describing an outfit that makes *you* feel amazing, or the version of your partner who walks in knowing they look incredible, is admiration that is about *self-perception*, not just appearance.",
+      "whyPromptsWork": "“Describe it so I can picture you,” “color/texture/detail that brings out confidence,” “getting-ready ritual,” “accessory for the other” — all ask for *specific* confidence cues. The prompts stay on feeling, not body.",
+      "playWhen": "Before a date, or when one partner needs a boost. Pair with Favorite Detail — Confidence is style, Detail is noticing.",
+      "makeItLand": "Compliment the *feeling*, not just the look. “You look confident” > “You look hot.” **Watch out:** Don't critique. This is not a styling session.",
+      "watchOut": "Don't critique. This is not a styling session.",
+      "twist": "Each partner describes the other's confidence outfit. How close were you?"
+    }
   },
   {
     "id": "whisper-line",
@@ -626,7 +1136,22 @@ Source: `src/features/session/contentPackData.js`.
       "flirty",
       "longing"
     ],
-    "label": "Whisper Line"
+    "label": "Whisper Line",
+    "prompts": [
+      "What would you whisper if we were in a library and everyone was watching?",
+      "Write a whisper that is just a question — one that makes me smile.",
+      "What would you whisper to me on a very ordinary Tuesday to make it less ordinary?",
+      "Leave a whisper for me to find when I wake up tomorrow."
+    ],
+    "design": {
+      "title": "Whisper Line",
+      "whatItDoes": "Short and sweet. A whisper is proximity — you have to be close to hear it. The 6-word / one-sentence constraint makes it intense: you have to choose *exactly* the right words.",
+      "whyPromptsWork": "Teleport for 10 seconds, sentence before a crowded room goes quiet, 6-word blush note, coat-pocket note, strangers-at-a-party line, sneak-away line — all are *moments* of whispering, not just lines. The moment is the intimacy.",
+      "playWhen": "Late-night, or when you want a spark without a big conversation. Pair with Unsent Draft — Whisper is delivery, Unsent is draft.",
+      "makeItLand": "Actually whisper it if you're together. If you're apart, send it as a voice note. **Watch out:** Keep it sweet. Whisper is not the place for a hard conversation.",
+      "watchOut": "Keep it sweet. Whisper is not the place for a hard conversation.",
+      "twist": "Your partner has to reply in *fewer* words than you used. The compression is the game."
+    }
   },
   {
     "id": "scent-memory",
@@ -643,7 +1168,22 @@ Source: `src/features/session/contentPackData.js`.
       "sensory",
       "memory"
     ],
-    "label": "Scent Memory"
+    "label": "Scent Memory",
+    "prompts": [
+      "What does *home* smell like to you, in 3 notes?",
+      "If our relationship had a scent, what would it be called, and what would it smell like?",
+      "What scent would you *remove* from our lives if you could?",
+      "Describe the scent of a future memory we haven't made yet."
+    ],
+    "design": {
+      "title": "Scent Memory",
+      "whatItDoes": "Sensory memory. Scent is the sense most tied to memory — a smell can bring back a whole scene. Building a scent from 3 notes (warm, fresh, unexpected) is a way of bottling a memory.",
+      "whyPromptsWork": "“Build the scent from 3 notes,” “candle named after our weekend,” “fragrance of the first chapter,” “scent-based postcard” — all treat scent as a *language* for memory. “Describe a place we love without naming it” forces you to use scent as the clue.",
+      "playWhen": "Sensory, reflective. Pair with Anchor Memory — Scent is smell, Anchor is sight/sound.",
+      "makeItLand": "Name the 3 notes. “Warm vanilla, fresh rain, unexpected coffee” is a scent. **Watch out:** Don't pick a scent tied to a painful memory unless both want to.",
+      "watchOut": "Don't pick a scent tied to a painful memory unless both want to.",
+      "twist": "Each partner guesses the other's scent memory. How close were you?"
+    }
   },
   {
     "id": "favorite-way-held",
@@ -660,7 +1200,22 @@ Source: `src/features/session/contentPackData.js`.
       "touch",
       "comfort"
     ],
-    "label": "How I Like To Be Held"
+    "label": "How I Like To Be Held",
+    "prompts": [
+      "How do you like to be held when you're *not* sad, just tired?",
+      "What is a touch that feels like “I'm proud of you” without words?",
+      "How do you ask for closeness when you don't have words?",
+      "What is a touch you'd like to *receive* more, and a touch you'd like to *give* more?"
+    ],
+    "design": {
+      "title": "How I Like To Be Held",
+      "whatItDoes": "Non-explicit touch preferences. “My favorite way to be held when tired vs happy” treats touch as *communication* — different holds mean different things. It's consent + preference, not just desire.",
+      "whyPromptsWork": "Tired vs happy, courage vs celebration, welcome hug, grounded gesture, company without touch, hug as a question — all distinguish *kinds* of touch. “How could we make a hug feel like a question you are free to answer?” is consent design in one line.",
+      "playWhen": "When touch feels routine or mismatched. Pair with Rewind — Held is preference, Rewind is memory.",
+      "makeItLand": "Be specific: “Hand squeeze, shoulder lean, or cuddle position that says ‘stay here a minute’” — name it. **Watch out:** Don't use this to correct your partner's touch. Use it to *ask* for what you want.",
+      "watchOut": "Don't use this to correct your partner's touch. Use it to *ask* for what you want.",
+      "twist": "If you're together, demonstrate the hold. If apart, describe it so vividly your partner can feel it."
+    }
   },
   {
     "id": "look-you-love",
@@ -677,7 +1232,22 @@ Source: `src/features/session/contentPackData.js`.
       "noticing",
       "romantic"
     ],
-    "label": "That Look"
+    "label": "That Look",
+    "prompts": [
+      "What look do I give when I'm about to say something I think is funny?",
+      "Describe the look you make when you're trying not to cry (happy or sad).",
+      "What does my face look like when I feel completely safe?",
+      "If you could photograph one look of mine forever, which one?"
+    ],
+    "design": {
+      "title": "That Look",
+      "whatItDoes": "Noticing details. Describing “a look on my face that you love and when you usually see it” is micro-attention — you've *watched* your partner enough to know their expressions. Being watched with love is intimacy.",
+      "whyPromptsWork": "“Expression right before they laugh for real,” “look when we share a thought nobody else caught,” “face when concentrating,” “look when a favorite meal arrives” — all are *micro-moments* that only someone who pays attention would notice.",
+      "playWhen": "Tender, observant. Pair with Favorite Detail — Look is expression, Detail is habit.",
+      "makeItLand": "Describe the look *and* when you see it. The context makes it real. **Watch out:** Don't describe a look your partner hates. Keep it to looks they love (or would love to know you love).",
+      "watchOut": "Don't describe a look your partner hates. Keep it to looks they love (or would love to know you love).",
+      "twist": "Try to make the look your partner described. Can you do it? Can they recognize it?"
+    }
   },
   {
     "id": "flirt-resume",
@@ -694,7 +1264,22 @@ Source: `src/features/session/contentPackData.js`.
       "flirty",
       "playful-spicy"
     ],
-    "label": "Flirt Resume"
+    "label": "Flirt Resume",
+    "prompts": [
+      "What is one flirting skill you want to *learn* from your partner?",
+      "Write a reference letter from our best date for your flirting.",
+      "What would your flirt resume say under “Weaknesses” (harmless only)?",
+      "Pitch yourself as a companion for a very boring errand that you will make fun."
+    ],
+    "design": {
+      "title": "Flirt Resume",
+      "whatItDoes": "Playful self-awareness. Writing a resume for “My Favorite Distraction” lets you talk about flirting *as* a skill — with qualifications, references, cover letters — which makes it safer to be direct about desire.",
+      "whyPromptsWork": "Resume grammar — opening line, qualifications, reference, cover letter, strengths, personal statement — gives flirting a formal, funny structure. “Signature move as a professional skill” is the key: it lets you name your move without bragging.",
+      "playWhen": "Flirty, playful. Pair with Yelp Review — Flirt Resume is application, Yelp is review.",
+      "makeItLand": "Commit to the resume voice. Formal + flirty is the joke. **Watch out:** Keep it consensual and kind. Flirting is not teasing about insecurities.",
+      "watchOut": "Keep it consensual and kind. Flirting is not teasing about insecurities.",
+      "twist": "After the resumes, interview each other for the position: “Why should I hire you?”"
+    }
   },
   {
     "id": "what-miss-today",
@@ -711,7 +1296,22 @@ Source: `src/features/session/contentPackData.js`.
       "longing",
       "daily"
     ],
-    "label": "What I Miss Today"
+    "label": "What I Miss Today",
+    "prompts": [
+      "What is one thing you *didn't* miss today, and why is that okay?",
+      "If you could have one 10-minute missing moment back, which one?",
+      "What do you miss about *us* that you didn't know you'd miss?",
+      "Describe a missing moment that is funny, not sad."
+    ],
+    "design": {
+      "title": "What I Miss Today",
+      "whatItDoes": "Daily longing prompt. “The specific thing I miss about being next to you today is…” makes longing *specific* and *daily*, not grand and abstract. It's for couples who are apart, or who feel apart even when together.",
+      "whyPromptsWork": "“Ordinary sound,” “shared errand,” “ten minutes you'd choose,” “place you'd save for me,” “routine that feels different” — all are tiny, daily missing. The prompts don't ask for grand missing; they ask for *today's* missing.",
+      "playWhen": "Apart, or after a busy day. Pair with Landing Lights — Miss is longing, Landing is arrival.",
+      "makeItLand": "Name *today's* missing, not lifetime missing. Today is more tender. **Watch out:** Don't let it become sadness. Missing is also a sign of love.",
+      "watchOut": "Don't let it become sadness. Missing is also a sign of love.",
+      "twist": "Send a “miss” note tomorrow morning: “Today I already miss…”"
+    }
   },
   {
     "id": "date-that-never-ends",
@@ -727,7 +1327,22 @@ Source: `src/features/session/contentPackData.js`.
     "tags": [
       "fantasy-date"
     ],
-    "label": "Date That Never Ends"
+    "label": "Date That Never Ends",
+    "prompts": [
+      "Design a date that never ends but stays in *one* room. What happens there?",
+      "What would make us decide to keep an ordinary afternoon going into the night?",
+      "Imagine a date where we *only* do things we've never done before.",
+      "Write the *middle* of a date that never ends — not the start, not the end, just the middle."
+    ],
+    "design": {
+      "title": "Date That Never Ends",
+      "whatItDoes": "Fantasy date building. A date with no end time, no phones, no plans is a fantasy of *timelessness* — the luxury is not the place, it's the lack of rushing. It's intimate because it imagines a world without constraints.",
+      "whyPromptsWork": "“No schedule, first three turns,” “stay until truly ready to leave,” “forget to check time,” “guided by smells,” “no purchases, no appointments” — all remove a constraint. Removing constraints is what makes the fantasy feel free.",
+      "playWhen": "Dreamy, planning. Pair with Map Pin — Date is itinerary, Pin is place.",
+      "makeItLand": "Start with the first turn, not the destination. The journey is the date. **Watch out:** Don't plan a real date with logistics. Keep it fantasy.",
+      "watchOut": "Don't plan a real date with logistics. Keep it fantasy.",
+      "twist": "Pick one detail from your fantasy date and do a 30-minute version of it this week."
+    }
   },
   {
     "id": "secret-admiration",
@@ -743,7 +1358,22 @@ Source: `src/features/session/contentPackData.js`.
     "tags": [
       "admiration"
     ],
-    "label": "Secret Admiration"
+    "label": "Secret Admiration",
+    "prompts": [
+      "What is something you admire about me that I *don't* admire about myself?",
+      "Name a moment when you thought, “I chose the right person,” and you didn't say it.",
+      "What do you admire about how I handle something *hard*?",
+      "What is a small, unglamorous thing I do that you find attractive?"
+    ],
+    "design": {
+      "title": "Secret Admiration",
+      "whatItDoes": "Low-pressure compliment. “Something I find attractive about you that I have never said out loud” is a compliment with a *secret* — the secrecy makes it feel more honest, because you chose to tell it now.",
+      "whyPromptsWork": "“Quality that became more attractive over time,” “ordinary moment when you looked beautiful,” “effort you wish I noticed,” “strength they underestimate,” “small act of courage” — all are admiration for *character*, not just appearance. The last prompt (“I hope you know how much I admire the way you…”) is the direct line.",
+      "playWhen": "Tender, low-pressure. Pair with Wanted List — Admiration is noticing, Wanted is feeling chosen.",
+      "makeItLand": "Say the thing you've *never* said. That's the prompt. **Watch out:** Don't make it a backhanded compliment. Keep it pure.",
+      "watchOut": "Don't make it a backhanded compliment. Keep it pure.",
+      "twist": "Write the admiration on a slip and keep it. Reread it on a hard day."
+    }
   },
   {
     "id": "after-hours-tile",
@@ -761,7 +1391,22 @@ Source: `src/features/session/contentPackData.js`.
       "time-gated",
       "photo"
     ],
-    "label": "After Hours"
+    "label": "After Hours",
+    "prompts": [
+      "What is a thought you only have after 9pm?",
+      "Describe the kind of quiet you'd want if we were the last two awake in the world.",
+      "What would you tell me at midnight that you wouldn't tell me at noon?",
+      "Design a 9pm ritual that is just one sentence + one photo."
+    ],
+    "design": {
+      "title": "After Hours",
+      "whatItDoes": "Time-gated intimacy ritual. The tile only glows after 9pm for both of you. The time gate creates privacy — night is a container for softer, slower, more honest talk. The photo of eyes/smile/hand is a tiny, safe intimacy.",
+      "whyPromptsWork": "“Last two people awake in a sleepy house,” “last 10 minutes before sleep,” “late-evening light,” “midnight kitchen visit,” “quiet invitation to sit beside you” — all are *night* prompts. Night changes the tone: slower, quieter, more honest.",
+      "playWhen": "After 9pm, obviously. Pair with Landing Lights — After Hours is late-night, Landing is end-of-day.",
+      "makeItLand": "Actually wait until after 9pm. The gate is the ritual. **Watch out:** Don't use After Hours for a hard conversation. It's for softness.",
+      "watchOut": "Don't use After Hours for a hard conversation. It's for softness.",
+      "twist": "Leave an After Hours note for your partner to find in the morning. Night words, morning reading."
+    }
   },
   {
     "id": "landing-lights",
@@ -778,7 +1423,22 @@ Source: `src/features/session/contentPackData.js`.
       "ritual",
       "nightly"
     ],
-    "label": "Landing Lights"
+    "label": "Landing Lights",
+    "prompts": [
+      "What is one thing you want to *leave* outside the door tonight, and one thing you want to *bring* in?",
+      "Design a landing ritual for a night when one of us is traveling.",
+      "What would our home beacon say on a night when we're both exhausted?",
+      "Write a goodnight message that is just 5 words."
+    ],
+    "design": {
+      "title": "Landing Lights",
+      "whatItDoes": "Co-sleep ritual for remote couples. “Land on the home tile together. 3 nights in a row unlocks a love note.” The landing is a transition — from day to night, from apart to together, from busy to soft. The streak rewards *returning*, not perfection.",
+      "whyPromptsWork": "“Set down one thing from today,” “welcome that helps mind arrive,” “2-minute landing for no-energy evenings,” “home beacon,” “all-clear message,” “leave outside the door,” “goodnight ritual even when schedules don't match” — all are *arrival* prompts. Arrival is the intimacy.",
+      "playWhen": "End of day, especially apart. Pair with Shared Seed — Landing is night arrival, Seed is day care.",
+      "makeItLand": "Land *together* — same time, same tile. The togetherness is the ritual. **Watch out:** Don't punish a missed landing. The streak is a gift, not a test.",
+      "watchOut": "Don't punish a missed landing. The streak is a gift, not a test.",
+      "twist": "If you land 3 nights in a row, write the love note *together* — one sentence each."
+    }
   },
   {
     "id": "rewind-touch",
@@ -795,7 +1455,22 @@ Source: `src/features/session/contentPackData.js`.
       "touch",
       "memory"
     ],
-    "label": "Rewind"
+    "label": "Rewind",
+    "prompts": [
+      "What is a touch you *wish* we had a ritual for, but we don't yet?",
+      "Describe a touch that helped you feel brave.",
+      "What is a touch you'd like to receive when you're *happy*, not just sad?",
+      "If we had a “touch” for “I'm here, no words needed,” what would it be?"
+    ],
+    "design": {
+      "title": "Rewind",
+      "whatItDoes": "Celebrates small touch. A tiny, non-sexual touch — forehead kiss, hand squeeze, knee bump — that “lives rent-free in your head” is a memory of *safety*, not just affection. Replaying it is savoring.",
+      "whyPromptsWork": "“Tiny touch that made a public moment feel private,” “habit you'd never want to lose,” “goodbye ritual,” “hand squeeze said enough,” “sitting close more comforting than words,” “quiet reunion at a station” — all are *small* touches with *big* meaning. The prompts insist: small is enough.",
+      "playWhen": "Tender, touch-focused. Pair with Replay — Rewind is touch, Replay is kiss.",
+      "makeItLand": "Describe the touch *and* what it meant. “Hand squeeze” + “I felt less alone” is the full memory. **Watch out:** Don't make it explicit. The power is in the *smallness*.",
+      "watchOut": "Don't make it explicit. The power is in the *smallness*.",
+      "twist": "If together, replay the touch. If apart, describe it so your partner can imagine it."
+    }
   },
   {
     "id": "rose-thorn-seed",
@@ -813,7 +1488,22 @@ Source: `src/features/session/contentPackData.js`.
       "hope",
       "growth"
     ],
-    "label": "Rose, Thorn, Seed"
+    "label": "Rose, Thorn, Seed",
+    "prompts": [
+      "Rose: one thing you did for us. Thorn: one thing that felt heavy. Seed: one thing you want to try.",
+      "What is our *shared* rose, thorn, and seed — not yours or mine, but ours?",
+      "Give this *day* a rose, thorn, and seed in 9 words total.",
+      "What seed from last time actually grew? Name it before planting a new one."
+    ],
+    "design": {
+      "title": "Rose, Thorn, Seed",
+      "whatItDoes": "Compact check-in with somewhere hopeful to land. Rose (bright) + Thorn (hard) + Seed (hope) prevents the check-in from becoming pure venting *or* pure positivity. The Seed forces a forward look.",
+      "whyPromptsWork": "Every prompt keeps the same 3-part grammar but changes the nouns — win/worry/intention, warm/tangled/grow, celebrate/care/make time for. That repetition makes it easy to do when tired. You don't have to invent a format, just fill it.",
+      "playWhen": "Nightly, or as a weekly review. Pair with Weather Report — Rose/Thorn/Seed is events, Weather is feelings.",
+      "makeItLand": "One sentence each. Don't expand the Thorn into a full debrief unless both want to. **Watch out:** Don't fix the Thorn in the moment. Name it, then let the Seed be the next step.",
+      "watchOut": "Don't fix the Thorn in the moment. Name it, then let the Seed be the next step.",
+      "twist": "On a really hard day, skip Rose and Thorn. Just plant one Seed each. That's enough."
+    }
   },
   {
     "id": "ordinary-treasure",
@@ -831,7 +1521,22 @@ Source: `src/features/session/contentPackData.js`.
       "noticing",
       "everyday"
     ],
-    "label": "Ordinary Treasure"
+    "label": "Ordinary Treasure",
+    "prompts": [
+      "Which ordinary Tuesday from this month would you put in a treasure box?",
+      "What is a treasured sound from our home that a stranger would ignore?",
+      "Name a treasured *smell* from an ordinary day together.",
+      "What ordinary treasure do you think *I* would pick? Were you right?"
+    ],
+    "design": {
+      "title": "Ordinary Treasure",
+      "whatItDoes": "Sacralizes the ordinary. It fights the bias that only milestones matter by asking: which meal, sound, route, 5-minute memory would you freeze? The treasure is not the event — it's the attention.",
+      "whyPromptsWork": "“No special occasion,” “doing almost nothing together felt like exactly enough,” “ordinary object that carries more story than anyone would guess” — all reward noticing. The prompts are an argument: your life together is already full of treasure.",
+      "playWhen": "When life feels boring or routine. Pair with Museum of Us — Treasure is the moment, Museum is the label.",
+      "makeItLand": "Pick one moment and stay there. Don't list five. Depth > breadth. **Watch out:** Don't compare to “real” adventures. The ordinary *is* the point.",
+      "watchOut": "Don't compare to “real” adventures. The ordinary *is* the point.",
+      "twist": "Each partner hides a “treasure” (a note, a snack, a photo) in an ordinary place for the other to find tomorrow."
+    }
   },
   {
     "id": "invisible-backpack",
@@ -849,7 +1554,22 @@ Source: `src/features/session/contentPackData.js`.
       "needs",
       "vulnerability"
     ],
-    "label": "Invisible Backpack"
+    "label": "Invisible Backpack",
+    "prompts": [
+      "What is one thing in your backpack that you didn't choose to carry?",
+      "If we could set down one backpack item together for a week, which one?",
+      "What is a small, invisible task I do that you don't realize I carry?",
+      "Describe what your backpack feels like today — heavy, lopsided, zipped shut, overflowing?"
+    ],
+    "design": {
+      "title": "Invisible Backpack",
+      "whatItDoes": "Makes mental load visible without demanding a fix. “What have you been carrying quietly?” invites context, not a to-do list. The care offered is *one notch lighter*, not “let me solve your life.”",
+      "whyPromptsWork": "Backpack metaphors — carrying, shelf, checklist, weight, 10% less stretched — make invisible labor tangible. “Responsibility you'd like me to understand better without needing me to fix it” is the key distinction: understanding *is* the care.",
+      "playWhen": "Busy, overwhelmed, or when one partner seems distant. Pair with Comfort Menu — Backpack names the load, Menu names the help.",
+      "makeItLand": "Ask “Do you want company, help, or just to be heard?” before offering a solution. **Watch out:** Don't turn it into a competition over who carries more. Both backpacks are real.",
+      "watchOut": "Don't turn it into a competition over who carries more. Both backpacks are real.",
+      "twist": "Each partner picks one item to unpack out loud, and the other can only say: “Thank you for telling me. What would make it lighter?”"
+    }
   },
   {
     "id": "gentle-signal",
@@ -867,7 +1587,22 @@ Source: `src/features/session/contentPackData.js`.
       "communication",
       "ritual"
     ],
-    "label": "Gentle Signal"
+    "label": "Gentle Signal",
+    "prompts": [
+      "Invent a signal for “I'm not upset with you, I'm just tired.”",
+      "What signal means “I need a hug but I can't ask for one out loud”?",
+      "Create a signal for “This conversation matters, can we finish it tomorrow?”",
+      "What is a signal *I* use that you wish I'd explain better?"
+    ],
+    "design": {
+      "title": "Gentle Signal",
+      "whatItDoes": "Pre-negotiates repair language. The hardest moment to find words is *during* disconnection. Inventing a phrase/gesture *now* — “I want to reconnect but don't have perfect words” — gives you a tool for later.",
+      "whyPromptsWork": "Every prompt is a signal for a hard moment: pause, overwhelm, need for company, return to unfinished conversation, yes/later/not today. The “yes, later, or not today” prompt is consent design: a check-in that allows a no.",
+      "playWhen": "Calm, not mid-conflict. Pair with Invisible Backpack — Signal is the phrase, Backpack is the load.",
+      "makeItLand": "Actually agree on one signal and use it this week. A signal you never use is just a nice idea. **Watch out:** Don't invent a signal that is actually a shutdown (“Leave me alone” with no return time). Signals need a return.",
+      "watchOut": "Don't invent a signal that is actually a shutdown (“Leave me alone” with no return time). Signals need a return.",
+      "twist": "Use your new signal once this week in a low-stakes moment, just to practice."
+    }
   },
   {
     "id": "five-minute-tradition",
@@ -885,7 +1620,22 @@ Source: `src/features/session/contentPackData.js`.
       "co-care",
       "future"
     ],
-    "label": "Five-Minute Tradition"
+    "label": "Five-Minute Tradition",
+    "prompts": [
+      "Design a 5-minute tradition for the moment we both walk in the door.",
+      "Invent a tradition that is just a sentence we say to each other every night.",
+      "What 5-minute tradition would our future selves thank us for starting now?",
+      "Create a tradition that involves *doing nothing* together for 5 minutes."
+    ],
+    "design": {
+      "title": "Five-Minute Tradition",
+      "whatItDoes": "Turns affection into a repeatable ritual. Five minutes is small enough to actually do. Naming it + one rule makes it *yours* — a tradition is just a repeated moment with a name.",
+      "whyPromptsWork": "They cover every context — reunion, chore, rainy day, message, Sunday, song, doorway, 1-minute version. The “smaller version for days when we have only one minute” prompt is habit-design wisdom: a tradition that can't shrink will die.",
+      "playWhen": "When you want closeness but have no time. Pair with House Rules — Traditions are rituals, Rules are laws.",
+      "makeItLand": "Pick *one* tradition and do it tomorrow. Don't design five and do none. **Watch out:** Don't make it a performance. If it feels like homework, shrink it.",
+      "watchOut": "Don't make it a performance. If it feels like homework, shrink it.",
+      "twist": "Try your new tradition for 3 days. On day 3, keep it, shrink it, or retire it — no guilt."
+    }
   },
   {
     "id": "museum-of-us",
@@ -903,7 +1653,22 @@ Source: `src/features/session/contentPackData.js`.
       "memory",
       "story"
     ],
-    "label": "Museum of Us"
+    "label": "Museum of Us",
+    "prompts": [
+      "What belongs in the museum's “We Almost Gave Up But Didn't” wing?",
+      "Write a label for a *sound* in our museum — how would visitors hear it?",
+      "Design an exhibit about a meal we shared that no one else would understand.",
+      "What would the museum's closing exhibit be called, and what would it contain?"
+    ],
+    "design": {
+      "title": "Museum of Us",
+      "whatItDoes": "Gives an ordinary artifact the importance it deserves. Writing a museum label — title, year, why it mattered — forces you to argue for a moment's significance. Curating is meaning-making.",
+      "whyPromptsWork": "Museum grammar — exhibit, audio guide, curator note, gift shop, visiting exhibition — makes the ordinary feel historic. “Room for plans that went wrong” and “object used until it nearly fell apart” honor imperfection and repair.",
+      "playWhen": "Reflective nights. Pair with Future Artifact — Museum is past, Artifact is future.",
+      "makeItLand": "Write the label as if a stranger will read it in 50 years. What would they need to know? **Watch out:** Don't only curate big moments. The museum's best room is the ordinary one.",
+      "watchOut": "Don't only curate big moments. The museum's best room is the ordinary one.",
+      "twist": "Each partner designs one gift-shop item that visitors would find puzzling but you would love. That's the real exhibit."
+    }
   },
   {
     "id": "wrong-answers-only",
@@ -921,7 +1686,22 @@ Source: `src/features/session/contentPackData.js`.
       "funny",
       "story"
     ],
-    "label": "Wrong Answers Only"
+    "label": "Wrong Answers Only",
+    "prompts": [
+      "Why are we so good at *not* doing chores? Wrong answers only.",
+      "What is our couple superpower? It must be completely useless.",
+      "Why did we *really* meet? Wrong answers only, and it must involve an animal.",
+      "What do we do when we say “we're going to bed early”? Wrong answers only."
+    ],
+    "design": {
+      "title": "Wrong Answers Only",
+      "whatItDoes": "Builds a ridiculous shared alibi. “Why do we take so long to choose dinner? Wrong answers only” licenses you to lie creatively together. Shared lying (about silly things) is bonding — you're co-conspirators.",
+      "whyPromptsWork": "Every prompt is a real question with a banned correct answer. You have to be confidently wrong. “Least plausible scientific theory,” “spectacularly wrong,” “least useful superpower” — the worse the answer, the better the game.",
+      "playWhen": "When you need silliness fast. Pair with Bad Advice — Wrong Answers is lying, Bad Advice is advising.",
+      "makeItLand": "Answer with total confidence. The delivery is the joke. **Watch out:** Don't accidentally answer correctly. Wrong is the rule.",
+      "watchOut": "Don't accidentally answer correctly. Wrong is the rule.",
+      "twist": "After 3 wrong answers, one partner has to give the *real* answer in one sentence. The contrast is tender."
+    }
   },
   {
     "id": "couple-mascot",
@@ -939,7 +1719,22 @@ Source: `src/features/session/contentPackData.js`.
       "character",
       "creativity"
     ],
-    "label": "Couple Mascot"
+    "label": "Couple Mascot",
+    "prompts": [
+      "What does our mascot do on a day when we're both tired?",
+      "Design a mascot for our *arguments* — what does it look like, and what does it say?",
+      "Our mascot is going on vacation. Where does it go, and what postcard does it send?",
+      "What is our mascot's favorite snack, and why is it *our* snack?"
+    ],
+    "design": {
+      "title": "Couple Mascot",
+      "whatItDoes": "Creates a recurring character for your shared lore. A mascot externalizes your relationship — you can talk about “what would our mascot do?” instead of “what should we do?” It's a tiny, funny third member.",
+      "whyPromptsWork": "Creature + outfit + chaotic advice + useless magical power + biography + rival + job application — the mascot gets a full life. That fullness makes it feel real enough to return to. “Advice from a mascot based on our best habit” is care in a costume.",
+      "playWhen": "When you want continuity across nights. Pair with Build-A-Cult — Mascot is the creature, Cult is the society.",
+      "makeItLand": "Give it a name and draw it (badly). A named mascot lives. **Watch out:** Don't let the mascot become a joke *about* one partner. It should represent *both*.",
+      "watchOut": "Don't let the mascot become a joke *about* one partner. It should represent *both*.",
+      "twist": "When you're stuck on a decision, ask: “What would [Mascot Name] say?” Answer in the mascot's voice."
+    }
   },
   {
     "id": "tiny-shark-tank",
@@ -957,7 +1752,22 @@ Source: `src/features/session/contentPackData.js`.
       "invention",
       "funny"
     ],
-    "label": "Tiny Shark Tank"
+    "label": "Tiny Shark Tank",
+    "prompts": [
+      "Pitch an invention that helps us remember each other's tiny preferences.",
+      "Sell us a subscription box for “a better Tuesday.”",
+      "Pitch a gadget that makes saying goodbye 3% less sad.",
+      "Invent a product for couples who are both tired and both hungry."
+    ],
+    "design": {
+      "title": "Tiny Shark Tank",
+      "whatItDoes": "One-minute pitch for a gloriously minor solution. Pitching an unnecessary invention that improves your relationship by *exactly 3%* lets you name a tiny need (blanket disputes, dinner choosing, note-leaving) without making it a big talk.",
+      "whyPromptsWork": "Pitch grammar — name it, sell it, name the flaw, convince your partner to invest — makes a small need feel like a big idea. “Why would exactly two people buy it?” is the key: the product is for *us*, not the world.",
+      "playWhen": "Playful + a little practical. Pair with Cursed Date — Shark Tank is the pitch, Cursed Date is the date.",
+      "makeItLand": "Pitch it like you're on TV. The performance is the point. **Watch out:** Don't pitch a real fix for a real problem as a joke. If it's real, say it real.",
+      "watchOut": "Don't pitch a real fix for a real problem as a joke. If it's real, say it real.",
+      "twist": "After the pitch, your partner has to “invest” — not money, but one action: “I'll try it this week.”"
+    }
   },
   {
     "id": "plot-twist",
@@ -975,7 +1785,22 @@ Source: `src/features/session/contentPackData.js`.
       "memory",
       "guessing"
     ],
-    "label": "Plot Twist"
+    "label": "Plot Twist",
+    "prompts": [
+      "Retell our first meeting but change one *sound*. Can I spot it?",
+      "Tell a real story but swap one person for a celebrity. Who did you swap?",
+      "Retell a shared meal but change what we *ordered*. Can I guess?",
+      "Give a memory a different *weather*. How does the story change?"
+    ],
+    "design": {
+      "title": "Plot Twist",
+      "whatItDoes": "Turns shared history into a guessing game. Retelling a real memory with one fake detail tests shared memory *and* storytelling. The fake detail is the play; the real memory is the tenderness.",
+      "whyPromptsWork": "Every prompt is “real + one fake” — invented passenger, changed detail, absurdly expensive object, impossible coincidence, fake witness, different ending. Your partner has to listen closely to spot the lie, which means they have to listen closely to the memory.",
+      "playWhen": "When you want to retell old stories with a twist. Pair with Two Truths and a Dream — Plot Twist is story + lie, Two Truths is truth + dream.",
+      "makeItLand": "Make the fake *plausible*. If it's obviously fake, there's no game. **Watch out:** Don't fake a detail that changes the emotional truth of the memory.",
+      "watchOut": "Don't fake a detail that changes the emotional truth of the memory.",
+      "twist": "After your partner guesses (right or wrong), they retell the *same* memory with a different twist."
+    }
   },
   {
     "id": "soundtrack-shuffle",
@@ -993,7 +1818,22 @@ Source: `src/features/session/contentPackData.js`.
       "ritual",
       "story"
     ],
-    "label": "Soundtrack Shuffle"
+    "label": "Soundtrack Shuffle",
+    "prompts": [
+      "Build a 3-song soundtrack for a day when we're both working from home.",
+      "Pick a song for our morning, a song for our evening, and a song for our dreams.",
+      "Make a playlist for a version of us in a different city.",
+      "Choose a song that sounds like *you*, a song that sounds like *me*, and a song that sounds like *us*."
+    ],
+    "design": {
+      "title": "Soundtrack Shuffle",
+      "whatItDoes": "Builds a tiny soundtrack for this chapter. Choosing 3 songs — opening credits, montage, bloopers — is curation as care. You're saying: this is how I hear us right now.",
+      "whyPromptsWork": "Three-song structure (past/present/future, getting ready/journey/ride home, rainy afternoon getting cozier) forces a narrative arc. Music carries emotion that words can't, so the playlist *is* the message.",
+      "playWhen": "Anytime, especially in the car or while cooking. Pair with Theme Song — Shuffle is 3 songs, Theme is 1.",
+      "makeItLand": "Actually make the playlist. Don't just name songs. **Watch out:** Don't judge taste. The playlist is a gift, not a test.",
+      "watchOut": "Don't judge taste. The playlist is a gift, not a test.",
+      "twist": "Play the 3 songs in order, no skipping. What does the sequence feel like?"
+    }
   },
   {
     "id": "emoji-forecast",
@@ -1011,7 +1851,22 @@ Source: `src/features/session/contentPackData.js`.
       "future",
       "quick"
     ],
-    "label": "Emoji Forecast"
+    "label": "Emoji Forecast",
+    "prompts": [
+      "Describe our *last* week in 5 emoji, then decode the one I'd least expect.",
+      "Give tomorrow a 5-emoji forecast with one emoji that is a *wish*.",
+      "Describe our dream home in 5 emoji. No words.",
+      "Send a 5-emoji forecast for a day when we *both* need cheering up."
+    ],
+    "design": {
+      "title": "Emoji Forecast",
+      "whatItDoes": "Tiny prediction + interpretation gap. Describing next week in exactly 5 emoji forces compression — you have to choose what matters. Explaining the weirdest one is where the meaning lives.",
+      "whyPromptsWork": "5-emoji constraint is the mechanic. No words until your partner guesses. The guess reveals how well you read each other *in symbols*, not sentences. “Evening that starts badly and ends sweetly” is a tiny story arc in 5 symbols.",
+      "playWhen": "Light, text-friendly. Pair with Translation — Emoji is symbols, Translation is words.",
+      "makeItLand": "Don't explain until your partner guesses. The guess is the game. **Watch out:** Don't use emoji that are actually words (e.g. spelling it out). Keep it symbolic.",
+      "watchOut": "Don't use emoji that are actually words (e.g. spelling it out). Keep it symbolic.",
+      "twist": "Your partner has to reply *only* in emoji — 5 max — to your forecast."
+    }
   },
   {
     "id": "closer-than-words",
@@ -1029,7 +1884,22 @@ Source: `src/features/session/contentPackData.js`.
       "noticing",
       "affection"
     ],
-    "label": "Closer Than Words"
+    "label": "Closer Than Words",
+    "prompts": [
+      "What is a closeness invitation that *only* works from you, not from anyone else?",
+      "Describe a moment when we were close without touching or talking.",
+      "What is a tiny thing I do that makes distance feel smaller, even when we're apart?",
+      "If closeness had a sound, what would ours be?"
+    ],
+    "design": {
+      "title": "Closer Than Words",
+      "whatItDoes": "Names an easy invitation to closeness. “What small thing makes you feel instantly closer: a look, a phrase, a touch, or something else?” gives you a menu of *easy* closeness — you don't need a big gesture, just a small invitation.",
+      "whyPromptsWork": "“Quiet company that feels understood,” “routine that makes distance feel less,” “gentle way to reconnect when distracted,” “minute together when neither has words,” “silence that felt comfortable” — all are *low-effort* closeness. The prompts say: closeness doesn't have to be hard.",
+      "playWhen": "When you feel distant but don't know why. Pair with Gentle Signal — Closer is invitation, Signal is phrase.",
+      "makeItLand": "Pick *one* small thing and do it tonight. **Watch out:** Don't make closeness a performance. Small is enough.",
+      "watchOut": "Don't make closeness a performance. Small is enough.",
+      "twist": "Try your partner's closeness invitation tonight. Did it work?"
+    }
   },
   {
     "id": "date-trailer",
@@ -1047,7 +1917,22 @@ Source: `src/features/session/contentPackData.js`.
       "anticipation",
       "story"
     ],
-    "label": "Date Trailer"
+    "label": "Date Trailer",
+    "prompts": [
+      "Write a trailer for a date that is just “us, a blanket, and a sunset.”",
+      "Give our next date a movie poster tagline (one line).",
+      "Write a trailer for a date that goes *wrong* in the best way.",
+      "Tease a date using only sounds — no words about where or what."
+    ],
+    "design": {
+      "title": "Date Trailer",
+      "whatItDoes": "Builds anticipation with a cinematic invitation. Writing a 20-second trailer for your next ideal date — voice-over, title card, review quote — turns planning into *teasing*. Anticipation is a form of desire.",
+      "whyPromptsWork": "Trailer grammar — voice-over, closing title card, review quote, wrong genre, spectacular promise that costs nothing, sequel — all make a date feel like a *film* you want to see. “Tease without naming location/food/activity” forces you to sell the *feeling*, not the plan.",
+      "playWhen": "Planning a date, or when you want anticipation. Pair with Fever Dream Date duel — Trailer is tease, Fever is build.",
+      "makeItLand": "Do the voice-over voice. The performance is the trailer. **Watch out:** Don't reveal the ending. The tease is the point.",
+      "watchOut": "Don't reveal the ending. The tease is the point.",
+      "twist": "Watch a real movie trailer together, then write yours in the same style."
+    }
   },
   {
     "id": "favorite-detail",
@@ -1065,7 +1950,22 @@ Source: `src/features/session/contentPackData.js`.
       "noticing",
       "romantic"
     ],
-    "label": "Favorite Detail"
+    "label": "Favorite Detail",
+    "prompts": [
+      "What is a detail about me that *I* don't notice but you do?",
+      "Describe a detail about my *voice* that you could recognize anywhere.",
+      "What is a tiny habit of mine that makes a room feel like *us*?",
+      "If you had to describe me to a stranger using only 3 details, which 3?"
+    ],
+    "design": {
+      "title": "Favorite Detail",
+      "whatItDoes": "Trades specific, grounded admiration. “Name one tiny detail about me you could recognize anywhere” is *being known* in detail. It's not “you're beautiful” — it's “I know the way you speak, the way you move, the way you write.”",
+      "whyPromptsWork": "Handwriting, messages, word choices, movement through a familiar place, concentrating face, first-overlooked-now-endearing detail, portrait detail — all are *tiny* details that only a close observer would notice. Specificity is the proof of attention.",
+      "playWhen": "Tender, observant. Pair with That Look — Detail is habit, Look is expression.",
+      "makeItLand": "Name the detail *and* why you notice it. **Watch out:** Don't pick a detail your partner is insecure about.",
+      "watchOut": "Don't pick a detail your partner is insecure about.",
+      "twist": "Each partner draws (or describes) a tiny portrait of the other using only the details they named."
+    }
   },
   {
     "id": "green-light-tonight",
@@ -1083,7 +1983,22 @@ Source: `src/features/session/contentPackData.js`.
       "affection",
       "communication"
     ],
-    "label": "Green Light Tonight"
+    "label": "Green Light Tonight",
+    "prompts": [
+      "What kind of affection would feel welcome *tomorrow*, not tonight?",
+      "If you could set a “green light” for a kind of care (not just affection), what would it be?",
+      "What is a low-pressure invitation you *wish* I'd offer more?",
+      "How do you want me to respond when you say “not tonight”?"
+    ],
+    "design": {
+      "title": "Green Light Tonight",
+      "whatItDoes": "Makes room for a clear, low-pressure invitation *and* an equally easy pass. “Not tonight is always a complete answer” is the design. When “no” is truly safe, “yes” becomes truly meaningful.",
+      "whyPromptsWork": "Every prompt offers options *and* a pass: sweet message / flirting / quiet company / space / none; listened to / made to laugh / left to rest; playful / tender / change of subject. The prompts model consent as *choice*, not pressure. “What would help an invitation feel easy to accept or decline?” is meta-consent.",
+      "playWhen": "When you want closeness but don't want pressure. Pair with Mutual Yes — Green Light is tonight's invitation, Mutual Yes is double-blind desire.",
+      "makeItLand": "Offer *one* option, not five. One clear invitation is easier to answer than a menu. **Watch out:** Don't ask again after a pass. A pass is a complete answer.",
+      "watchOut": "Don't ask again after a pass. A pass is a complete answer.",
+      "twist": "Each partner writes a “green light” card for tonight (one option) and a “red light” card (one pass). Swap cards."
+    }
   },
   {
     "id": "chemistry-recipe",
@@ -1101,7 +2016,22 @@ Source: `src/features/session/contentPackData.js`.
       "funny",
       "flirty"
     ],
-    "label": "Chemistry Recipe"
+    "label": "Chemistry Recipe",
+    "prompts": [
+      "Write a recipe for a *bad* date between us (so we know what to avoid).",
+      "What ingredient would you *remove* from our chemistry, and what would you *add*?",
+      "Invent a cocktail named after our first date. What is in it?",
+      "What is the “secret seasoning” in our laughter?"
+    ],
+    "design": {
+      "title": "Chemistry Recipe",
+      "whatItDoes": "Describes your spark without taking it too seriously. “Our chemistry is two parts ___, one part ___, plus a dangerous amount of ___” lets you talk about attraction *as* a recipe — playful, metaphorical, not clinical.",
+      "whyPromptsWork": "Recipe grammar — ingredients, instructions, warning label, secret seasoning, drink named after chemistry — makes chemistry *mixable*. “What happens if you mix our two strongest qualities with one tiny shared flaw?” is the most honest prompt: chemistry includes flaws.",
+      "playWhen": "Playful + flirty. Pair with Date Trailer — Recipe is chemistry, Trailer is date.",
+      "makeItLand": "Fill in the blanks with *specific* ingredients, not generic ones. **Watch out:** Don't make the recipe a critique. Keep it playful.",
+      "watchOut": "Don't make the recipe a critique. Keep it playful.",
+      "twist": "Actually make the “drink” or “recipe” you invented (a real drink, a snack, a meal). Taste your chemistry."
+    }
   },
   {
     "id": "doorstep-scene",
@@ -1119,7 +2049,22 @@ Source: `src/features/session/contentPackData.js`.
       "longing",
       "story"
     ],
-    "label": "Doorstep Scene"
+    "label": "Doorstep Scene",
+    "prompts": [
+      "Write a doorstep scene where the first thing we do is laugh.",
+      "Imagine a reunion after *one* day apart, not a month. What changes?",
+      "Write a doorstep scene in a place we've never been — what is familiar?",
+      "What would the doorstep scene look like if we were both *exhausted*?"
+    ],
+    "design": {
+      "title": "Doorstep Scene",
+      "whatItDoes": "Captures anticipation and reunion without scripting beyond your comfort. Writing the first 3 lines of a reunion scene — door opens, station, airport, rainy evening — lets you imagine *arriving* together. Arrival is the fantasy.",
+      "whyPromptsWork": "3-line constraint is the mechanic. You can't write a whole scene, just the *opening*. “First meaningful thing is a small gesture rather than a speech,” “too tired to tell whole story,” “everything goes wrong and we laugh” — all keep the reunion *human*, not perfect.",
+      "playWhen": "Apart, or anticipating a reunion. Pair with What I Miss Today — Doorstep is arrival, Miss is longing.",
+      "makeItLand": "Write only 3 lines. Don't go longer. The brevity is the intensity. **Watch out:** Don't script beyond your comfort. The prompt says it: “without scripting beyond your comfort.”",
+      "watchOut": "Don't script beyond your comfort. The prompt says it: “without scripting beyond your comfort.”",
+      "twist": "Read your 3 lines out loud, as if you're acting them. The performance is the reunion."
+    }
   },
   {
     "description": "Choose secretly, then reveal whether your instincts landed together.",
@@ -1137,7 +2082,17 @@ Source: `src/features/session/contentPackData.js`.
     ],
     "title": "Mind Meld",
     "type": "match",
-    "vibe": "playful"
+    "vibe": "playful",
+    "prompts": [],
+    "design": {
+      "title": "Mind Meld",
+      "whatItDoes": "Choose secretly, then reveal whether your instincts landed together. It's the lowest-stakes synchrony test: no right answer, just “did we pick the same?” The match (or mismatch) is a conversation starter, not a score.",
+      "whyPromptsWork": "The 56-question bank is all *shared* choices — mascot, tiny luxury, rainy afternoon, dream home — so a match feels like “we're on the same wavelength” and a mismatch feels like “oh, I didn't know you liked that.” Both are useful.",
+      "playWhen": "As a warm-up. Pair with Same Wavelength — Mind Meld is match, Same Wavelength is sealed comparison.",
+      "makeItLand": "Don't defend your pick. Ask “Why did you pick that?” **Watch out:** Don't keep score across nights. One match is not compatibility.",
+      "watchOut": "Don't keep score across nights. One match is not compatibility.",
+      "twist": "Before revealing, each partner bets: “I think we matched / didn't match.” The bet is the fun."
+    }
   },
   {
     "description": "One player predicts the answer before the other chooses honestly.",
@@ -1155,7 +2110,17 @@ Source: `src/features/session/contentPackData.js`.
     ],
     "title": "The Prediction Box",
     "type": "prediction",
-    "vibe": "playful"
+    "vibe": "playful",
+    "prompts": [],
+    "design": {
+      "title": "The Prediction Box",
+      "whatItDoes": "One player predicts the answer *before* the other chooses honestly. It's theory of mind as a game: do you know your partner well enough to predict them? The prediction is the compliment — “I pay attention to you.”",
+      "whyPromptsWork": "The 58-question bank mixes new prediction prompts (“Which surprise date would your partner choose?”) with the Shared Bank. The first 8 are pure prediction — they ask about your partner, not you — which is the key difference from Mind Meld.",
+      "playWhen": "When you want to feel known. Pair with Wavelength — Prediction is one-way, Wavelength is two-way.",
+      "makeItLand": "Predict *before* your partner answers. The order matters. **Watch out:** Don't be hurt by a miss. A miss is information, not failure.",
+      "watchOut": "Don't be hurt by a miss. A miss is information, not failure.",
+      "twist": "If you miss, write down what you learned: “I thought you'd pick X, you picked Y because…”"
+    }
   },
   {
     "description": "Seal two private notes now and open them together at the finale.",
@@ -1173,7 +2138,17 @@ Source: `src/features/session/contentPackData.js`.
     ],
     "title": "The Vault",
     "type": "vault",
-    "vibe": "tender"
+    "vibe": "tender",
+    "prompts": [],
+    "design": {
+      "title": "The Vault",
+      "whatItDoes": "Sealed anticipation. You write a compliment/wish now that your partner only discovers at the finale. The delay makes a small note feel bigger — you carried it with you all night.",
+      "whyPromptsWork": "One prompt in the board version (“Seal one compliment…”) is enough because the *mechanic* is the content. The full Vault bank (20 + 16 additional) expands it: wishes, memories, thank-yous, promises small enough to keep.",
+      "playWhen": "Early in a night so the finale payoff lands. Pair with Gratitude Duel — Vault is sealed for later, Duel is revealed tonight.",
+      "makeItLand": "Be specific. “You made Tuesday easier by…” > “You're amazing.” **Watch out:** Don't seal a complaint or a test. The Vault is for tenderness.",
+      "watchOut": "Don't seal a complaint or a test. The Vault is for tenderness.",
+      "twist": "At the finale, after reading, each partner writes a one-line reply to seal for *next* time."
+    }
   },
   {
     "description": "Place two secret markers on the same continuum and reveal the distance.",
@@ -1191,7 +2166,17 @@ Source: `src/features/session/contentPackData.js`.
     ],
     "title": "Vibe Check",
     "type": "vibe-sync",
-    "vibe": "playful"
+    "vibe": "playful",
+    "prompts": [],
+    "design": {
+      "title": "Vibe Check",
+      "whatItDoes": "Places two secret markers on the same continuum and reveals the distance. It's not “what do you want?” — it's “*where* on the spectrum do you want it?” That gradient is where real negotiation lives.",
+      "whyPromptsWork": "20 slider prompts — money/splurge, surprise/mystery, cozy/adventurous, stillness/movement — all force you to locate yourself on a spectrum, not pick a side. The reveal shows distance, not disagreement.",
+      "playWhen": "Deciding something together (date, weekend, gift). Pair with Wavelength — Vibe Check is spectrum, Wavelength is choice + scale.",
+      "makeItLand": "Talk about the *distance*, not the position. “We're 2 apart on surprise” is more useful than “You want mystery.” **Watch out:** Don't average your positions. The goal is to understand the gap, not split it.",
+      "watchOut": "Don't average your positions. The goal is to understand the gap, not split it.",
+      "twist": "After revealing, design a plan that honors *both* ends of the spectrum, not the middle."
+    }
   },
   {
     "description": "Tap a five-beat pulse, then compare how steadily you both held the rhythm.",
@@ -1209,7 +2194,17 @@ Source: `src/features/session/contentPackData.js`.
     ],
     "title": "Tempo Tap",
     "type": "tempo",
-    "vibe": "playful"
+    "vibe": "playful",
+    "prompts": [],
+    "design": {
+      "title": "Tempo Tap",
+      "whatItDoes": "Embodied synchrony. Tap a five-beat pulse, compare how steadily you both held the rhythm. It's not about being musical — it's about *feeling* each other's timing. Bodies sync before words do.",
+      "whyPromptsWork": "8 rounds (Porch Swing, Gentle Rain, Walking Home, Kitchen Waltz, Slow Heartbeat, Easy Pulse, Slow Dance, Bright Spark) vary the tempo and mood. The instruction is always the same — 5 unhurried taps — so the variation is in *you*, not the rules.",
+      "playWhen": "When words feel tiring, or as a palette cleanser. Pair with Harmonic Lock — Tempo is rhythm, Harmonic is tone.",
+      "makeItLand": "Close your eyes, breathe, tap slowly. Don't rush. **Watch out:** Don't compete on steadiness. There's no winner.",
+      "watchOut": "Don't compete on steadiness. There's no winner.",
+      "twist": "After tapping separately, try tapping *together* — one pulse, two hands. Can you stay together?"
+    }
   },
   {
     "description": "Race the same letter tray and save the words only each of you found.",
@@ -1227,7 +2222,17 @@ Source: `src/features/session/contentPackData.js`.
     ],
     "title": "Word Weaver",
     "type": "word",
-    "vibe": "playful"
+    "vibe": "playful",
+    "prompts": [],
+    "design": {
+      "title": "Word Weaver",
+      "whatItDoes": "Parallel play under the same constraint. Same 6 letters, same tray, different words. You compare *what you found*, not who won. It's creativity without competition.",
+      "whyPromptsWork": "6 trays (HEARTS, RELATD, OCEANLM, LISTEN, SMILES, GARDEN) are all love-adjacent anagrams. LISTEN contains SILENT, SMILES contains MILES — the trays are chosen for hidden words. “Save the words only each of you found” is the mechanic: uniqueness is the prize.",
+      "playWhen": "Cozy, wordy. Pair with Love in the Blanks — Weaver is words from letters, Blanks is story from words.",
+      "makeItLand": "Save the unique words. Those are the interesting ones. **Watch out:** Don't count words to win. Count unique words to celebrate.",
+      "watchOut": "Don't count words to win. Count unique words to celebrate.",
+      "twist": "Use your unique words to write a 2-sentence love note. The constraint makes it funnier and sweeter."
+    }
   },
   {
     "description": "One player moves sideways and the other moves vertically through a shared maze.",
@@ -1246,7 +2251,17 @@ Source: `src/features/session/contentPackData.js`.
     ],
     "title": "Dual-Axis Maze",
     "type": "maze",
-    "vibe": "playful"
+    "vibe": "playful",
+    "prompts": [],
+    "design": {
+      "title": "Dual-Axis Maze",
+      "whatItDoes": "Interdependence made literal. One player moves sideways, the other moves vertically. You *cannot* succeed alone. The maze forces you to communicate, trust, and move together.",
+      "whyPromptsWork": "2 rounds (Garden Path: pearl from gate to moonlit table; Candle Route: flame through room without touching keepsakes) are both *care* missions — guiding something precious through a space. The goal is not speed, it's care.",
+      "playWhen": "When you want cooperation, not conversation. Pair with Blind Canvas — Maze is movement, Canvas is drawing.",
+      "makeItLand": "Talk out loud. “Left a little, up a little” is the game. **Watch out:** Don't blame your partner for a wrong turn. The maze is the opponent, not each other.",
+      "watchOut": "Don't blame your partner for a wrong turn. The maze is the opponent, not each other.",
+      "twist": "Try one maze with no talking — only taps. How do you communicate without words?"
+    }
   },
   {
     "description": "Draw two unseen halves of one picture, then join them in the scrapbook.",
@@ -1265,7 +2280,17 @@ Source: `src/features/session/contentPackData.js`.
     ],
     "title": "Blind Canvas",
     "type": "canvas",
-    "vibe": "playful"
+    "vibe": "playful",
+    "prompts": [],
+    "design": {
+      "title": "Blind Canvas",
+      "whatItDoes": "Draw two unseen halves of one picture, then join them. You each draw half of “our dream breakfast café” without seeing the other's half. The join is the surprise — did you imagine the same café?",
+      "whyPromptsWork": "22 prompts are all *shared* places/things — café, spaceship, pet home, treehouse, monster, moon garden, bakery, island, carnival, fortress, trophy, food truck, lighthouse, map, headquarters, robot, train, cabin, dream date, mascot, kingdom. Each prompt is a world you have to imagine *together*, separately.",
+      "playWhen": "Creative, silly. Pair with Keepsake Sketch duel — Canvas is halves, Sketch is same prompt.",
+      "makeItLand": "Don't peek. The seal is what makes the join surprising. **Watch out:** Don't judge drawing skill. Bad drawings are the point.",
+      "watchOut": "Don't judge drawing skill. Bad drawings are the point.",
+      "twist": "After joining, each partner adds one detail to the *other's* half. The picture becomes truly shared."
+    }
   },
   {
     "description": "Follow the resonance separately and discover whether both dials found the lock.",
@@ -1284,7 +2309,17 @@ Source: `src/features/session/contentPackData.js`.
     ],
     "title": "Harmonic Lock",
     "type": "harmonic",
-    "vibe": "tender"
+    "vibe": "tender",
+    "prompts": [],
+    "design": {
+      "title": "Harmonic Lock",
+      "whatItDoes": "Non-verbal attunement. You each tune a dial separately, trying to find where “the two rings feel calmest.” There's no talking, no right answer — just listening for resonance together.",
+      "whyPromptsWork": "One core prompt + 8 resonance rounds (Warm, Bright, Quiet, Porcelain, Moon Glass, Copper Light, Evening Hum, Little Lantern) — the variation is in the *sound/feel*, not the words. The game trusts the senses.",
+      "playWhen": "When words feel tiring. Pair with Tempo Tap — Harmonic is tuning, Tempo is rhythm.",
+      "makeItLand": "Close your eyes. Don't rush to match. Let the glow guide you. **Watch out:** Don't turn it into a performance test. There's no “wrong” frequency.",
+      "watchOut": "Don't turn it into a performance test. There's no “wrong” frequency.",
+      "twist": "After the lock, each partner hums the note they settled on. Do they match?"
+    }
   },
   {
     "description": "Raise the promise or call the bluff, then see whether the bidder can prove it.",
@@ -1303,7 +2338,17 @@ Source: `src/features/session/contentPackData.js`.
     ],
     "title": "Bluff Bidding",
     "type": "bluff",
-    "vibe": "playful"
+    "vibe": "playful",
+    "prompts": [],
+    "design": {
+      "title": "Bluff Bidding",
+      "whatItDoes": "Raise the promise or call the bluff. You bid “I can name 7 things we'd pack for a picnic,” your partner can raise or call. The game is social risk — how confident are you, really?",
+      "whyPromptsWork": "25 categories are all *shared* knowledge — picnic, free date, blanket fort, rainy afternoon, garden, road trip, spaceship jobs, museum objects, fictional couples. You have to know *us* to bid high. Bluffing is funny because the proof is immediate.",
+      "playWhen": "Competitive but kind. Pair with Mind Meld — Bluff is bidding, Meld is matching.",
+      "makeItLand": "Bid boldly. The bluff is the fun. **Watch out:** Don't bluff on a category you know nothing about — you'll have to prove it.",
+      "watchOut": "Don't bluff on a category you know nothing about — you'll have to prove it.",
+      "twist": "If you win the bid, you have to *prove* it in 30 seconds. No proof = your partner wins the round."
+    }
   },
   {
     "description": "Choose one shared photo and write two captions without seeing the first.",
@@ -1322,7 +2367,57 @@ Source: `src/features/session/contentPackData.js`.
     ],
     "title": "Photo Flashback",
     "type": "photo",
-    "vibe": "tender"
+    "vibe": "tender",
+    "prompts": [],
+    "design": {
+      "title": "Photo Flashback",
+      "whatItDoes": "Dual perspective on the same photo. You each write two captions without seeing the first. The reveal shows that you can share a memory and remember it differently — and both versions are true.",
+      "whyPromptsWork": "The board prompt (“Choose a photo that makes you laugh. What happened just before it?”) is a starter. The full bank of 20 asks for what the photo leaves out, what it would sound like, what song belongs under it — all ways of saying: a photo is not the memory.",
+      "playWhen": "After Receipts, or when you have photos to share. Pair with Receipts — Receipts is race, Flashback is dual captions.",
+      "makeItLand": "Don't show your caption first. The seal is what makes the comparison honest. **Watch out:** Don't correct each other's captions. Add yours.",
+      "watchOut": "Don't correct each other's captions. Add yours.",
+      "twist": "Write a caption *for your partner's* photo, then compare to what they wrote."
+    }
+  },
+  {
+    "description": "Take turns adding one line to a shared story; the finished scene belongs to both of you.",
+    "durationSec": 120,
+    "id": "story-stitch",
+    "intensity": 1,
+    "label": "Story Stitch",
+    "prompt": "A late train leaves the station with one strange passenger and a very good reason to hurry.",
+    "savesToJournal": true,
+    "skippable": true,
+    "tags": [
+      "creative",
+      "writing",
+      "cooperative",
+      "featured"
+    ],
+    "title": "Story Stitch",
+    "type": "story",
+    "vibe": "tender",
+    "image": "/assets/activity-tiles/story-stitch.png"
+  },
+  {
+    "description": "Place three hidden signals on a shared grid, then see where your paths met.",
+    "durationSec": 75,
+    "id": "signal-swap",
+    "intensity": 1,
+    "label": "Signal Swap",
+    "prompt": "Place three lanterns to light a path your partner will want to follow.",
+    "savesToJournal": true,
+    "skippable": true,
+    "tags": [
+      "tactile",
+      "grid",
+      "cooperative",
+      "featured"
+    ],
+    "title": "Signal Swap",
+    "type": "signal",
+    "vibe": "playful",
+    "image": "/assets/activity-tiles/signal-swap.png"
   },
   {
     "description": "Answer the same question separately — sealed. Then reveal together and call it: did your minds meld?",
@@ -1332,7 +2427,17 @@ Source: `src/features/session/contentPackData.js`.
     "savesToJournal": true,
     "skippable": true,
     "type": "prediction",
-    "vibe": "playful"
+    "vibe": "playful",
+    "prompts": [],
+    "design": {
+      "title": "Same Wavelength",
+      "whatItDoes": "Answer the same question separately — sealed. Then reveal together and call it: did your minds meld? It's Mind Meld with *writing*, not just choosing. Writing forces more honesty than picking.",
+      "whyPromptsWork": "The 58-prompt bank starts with 8 free-write prompts (“If we had a surprise free Saturday…”, “What snack is the other craving?”) then uses the Shared Bank. The free-write prompts are the most revealing — they ask for *your* words, not a choice.",
+      "playWhen": "When you want deeper than a choice. Pair with Mind Meld — Same Wavelength is written, Mind Meld is chosen.",
+      "makeItLand": "Write without overthinking. First thought is the honest one. **Watch out:** Don't write what you think your partner wants to read. Write what *you* think.",
+      "watchOut": "Don't write what you think your partner wants to read. Write what *you* think.",
+      "twist": "After revealing, you have to *call it* together: “Meld” or “No meld.” The call is a tiny ritual."
+    }
   },
   {
     "description": "A double-blind desire card. Both answer sealed — only a mutual yes ever sees the light.",
@@ -1342,12 +2447,442 @@ Source: `src/features/session/contentPackData.js`.
     "savesToJournal": true,
     "skippable": true,
     "type": "mutual-yes",
-    "vibe": "spicy"
+    "vibe": "spicy",
+    "prompts": [],
+    "design": {
+      "title": "Mutual Yes",
+      "whatItDoes": "A double-blind desire card. Both answer sealed — only a mutual yes ever sees the light. This is the gold standard for consent design: no one ever learns about a one-sided yes, so there's no rejection, no pressure, no awkwardness.",
+      "whyPromptsWork": "The 20-card bank is all *low-pressure, high-care* desires — slow dance, breakfast in bed, phone-free evening, surprise date, sleeping in, recreating first date, candlelit bath, adventure, walk, song, dessert, quiet hour, café, picnic, dance, note, no-plan evening, playlist, photos, hug. None are explicit. All are invitations to closeness. The *mechanic* does the work; the cards just give you something to say yes to.",
+      "playWhen": "When you want to propose something without risk. Pair with Green Light Tonight — Mutual Yes is double-blind, Green Light is tonight's invitation.",
+      "makeItLand": "Answer honestly. A “no” is not a rejection of your partner — it's a “not this, not now.” **Watch out:** Don't try to guess your partner's answer from their face. The seal is the safety.",
+      "watchOut": "Don't try to guess your partner's answer from their face. The seal is the safety.",
+      "twist": "Keep a jar of Mutual Yes cards. Draw one at random each week. If it's a mutual yes, do it."
+    }
+  },
+  {
+    "id": "repair-kit",
+    "title": "Repair Kit",
+    "vibe": "tender",
+    "type": "prompt",
+    "intensity": 2,
+    "description": "Gives couples a language for repair *before* they need it. Not “how to avoid fights” but “how do we come back?” The prompts are all about the *return* — the first sentence, the gesture, the pause, the apology — not the rupture.",
+    "prompts": [
+      "What is the first sentence you'd want to hear from me after a tense moment?",
+      "What does a good apology sound like from me — not perfect, just good?",
+      "How do you want me to act when I realize I was wrong, even if I'm embarrassed?",
+      "What is a small gesture that tells you “I want to repair this” without words?",
+      "How much time do you need after a hard moment before you're ready to talk?",
+      "What is one thing I do during a hard moment that actually helps, even if I don't realize it?",
+      "What would a “repair ritual” look like for us — 2 minutes, no fixing, just returning?",
+      "How do you want me to check in the *next day* after a hard conversation?",
+      "What is a phrase that helps you feel safe again, even if the problem isn't solved?",
+      "What is one repair you remember that made us *closer*, not just back to normal?",
+      "If we could have a “repair word” that means “pause, I want to try again,” what would it be?",
+      "What is one thing you want us to *keep* doing when things get hard?"
+    ],
+    "design": {
+      "title": "Repair Kit",
+      "whatItDoes": "Gives couples a language for repair *before* they need it. Not “how to avoid fights” but “how do we come back?” The prompts are all about the *return* — the first sentence, the gesture, the pause, the apology — not the rupture.",
+      "whyPromptsWork": "",
+      "playWhen": "Calm, not mid-conflict. Pair with Gentle Signal — Repair Kit is the plan, Signal is the phrase.\n1. What is the first sentence you'd want to hear from me after a tense moment?\n2. What does a good apology sound like from me — not perfect, just good?\n3. How do you want me to act when I realize I was wrong, even if I'm embarrassed?\n4. What is a small gesture that tells you “I want to repair this” without words?\n5. How much time do you need after a hard moment before you're ready to talk?\n6. What is one thing I do during a hard moment that actually helps, even if I don't realize it?\n7. What would a “repair ritual” look like for us — 2 minutes, no fixing, just returning?\n8. How do you want me to check in the *next day* after a hard conversation?\n9. What is a phrase that helps you feel safe again, even if the problem isn't solved?\n10. What is one repair you remember that made us *closer*, not just back to normal?\n11. If we could have a “repair word” that means “pause, I want to try again,” what would it be?\n12. What is one thing you want us to *keep* doing when things get hard?",
+      "makeItLand": "",
+      "watchOut": "",
+      "twist": ""
+    },
+    "label": "Repair Kit",
+    "savesToJournal": true,
+    "skippable": true,
+    "image": "/assets/activity-tiles/repair-kit.webp"
+  },
+  {
+    "id": "long-distance-window",
+    "title": "Long-Distance Window",
+    "vibe": "tender",
+    "type": "ritual",
+    "intensity": 1,
+    "description": "For couples apart — or just in different rooms — it creates a shared window: same sky, same song, same photo, same minute. Distance is not fixed by grand gestures; it's fixed by tiny simultaneity.",
+    "prompts": [
+      "Look out your window right now. Describe what you see in 2 sentences, as if I'm there.",
+      "Send a photo of the sky above you today. What does it make you think of?",
+      "If we were looking at the same moon tonight, what would you want to say?",
+      "Share a song you're listening to right now. What does it make you miss?",
+      "What is one thing in your current room that you wish I could touch?",
+      "Describe the next meal you'll eat as if you're saving me a bite.",
+      "What time is it for you, and what would you be doing if we were together?",
+      "Send me the sound of where you are — or describe it if you can't.",
+      "What is one small thing you want to do *together* when we're back in the same place?",
+      "Write a 1-line postcard from where you are: “Wish you were here because…”",
+      "What is a ritual we can do *apart* at the same time every day?",
+      "If distance had a color, what color is ours today — and what would make it warmer?"
+    ],
+    "design": {
+      "title": "Long-Distance Window",
+      "whatItDoes": "For couples apart — or just in different rooms — it creates a shared window: same sky, same song, same photo, same minute. Distance is not fixed by grand gestures; it's fixed by tiny simultaneity.",
+      "whyPromptsWork": "",
+      "playWhen": "Apart, traveling, or in different time zones. Pair with Landing Lights — Window is daytime simultaneity, Landing is nighttime arrival.\n1. Look out your window right now. Describe what you see in 2 sentences, as if I'm there.\n2. Send a photo of the sky above you today. What does it make you think of?\n3. If we were looking at the same moon tonight, what would you want to say?\n4. Share a song you're listening to right now. What does it make you miss?\n5. What is one thing in your current room that you wish I could touch?\n6. Describe the next meal you'll eat as if you're saving me a bite.\n7. What time is it for you, and what would you be doing if we were together?\n8. Send me the sound of where you are — or describe it if you can't.\n9. What is one small thing you want to do *together* when we're back in the same place?\n10. Write a 1-line postcard from where you are: “Wish you were here because…”\n11. What is a ritual we can do *apart* at the same time every day?\n12. If distance had a color, what color is ours today — and what would make it warmer?",
+      "makeItLand": "",
+      "watchOut": "",
+      "twist": ""
+    },
+    "label": "Long-Distance Window",
+    "savesToJournal": true,
+    "skippable": true,
+    "image": "/assets/activity-tiles/long-distance-window.webp"
+  },
+  {
+    "id": "kindness-ledger",
+    "title": "The Kindness Ledger",
+    "vibe": "tender",
+    "type": "journal",
+    "intensity": 1,
+    "description": "A running record of kindnesses *given*, not received. Writing what *you* gave — not what you got — fights scorekeeping by flipping the lens. You notice your own generosity, not your partner's debts.",
+    "prompts": [
+      "What is one kind thing you did for me today that I might have missed?",
+      "Write a ledger entry for a kindness you offered that cost you almost nothing but meant a lot.",
+      "What kindness do you want to offer *tomorrow* that you haven't yet?",
+      "Name a kindness you gave that you *didn't* get thanked for — and thank yourself for it.",
+      "What is the smallest kindness in our ledger that still matters?",
+      "If kindness were currency, what would you have “spent” this week?",
+      "Write a ledger entry for a kindness you gave to *someone else* that made you think of us.",
+      "What kindness did you *almost* give but didn't? What stopped you?",
+      "What is a kindness you want to be *known* for in our relationship?",
+      "Look back: what kindness from last month still makes you smile?",
+      "If we kept a ledger for a year, what would the first page say?",
+      "Write one kindness you want to give *yourself* this week, and let me witness it."
+    ],
+    "design": {
+      "title": "The Kindness Ledger",
+      "whatItDoes": "A running record of kindnesses *given*, not received. Writing what *you* gave — not what you got — fights scorekeeping by flipping the lens. You notice your own generosity, not your partner's debts.",
+      "whyPromptsWork": "",
+      "playWhen": "When things feel transactional. Pair with Small Mercies — Ledger is given, Mercies is received.\n1. What is one kind thing you did for me today that I might have missed?\n2. Write a ledger entry for a kindness you offered that cost you almost nothing but meant a lot.\n3. What kindness do you want to offer *tomorrow* that you haven't yet?\n4. Name a kindness you gave that you *didn't* get thanked for — and thank yourself for it.\n5. What is the smallest kindness in our ledger that still matters?\n6. If kindness were currency, what would you have “spent” this week?\n7. Write a ledger entry for a kindness you gave to *someone else* that made you think of us.\n8. What kindness did you *almost* give but didn't? What stopped you?\n9. What is a kindness you want to be *known* for in our relationship?\n10. Look back: what kindness from last month still makes you smile?\n11. If we kept a ledger for a year, what would the first page say?\n12. Write one kindness you want to give *yourself* this week, and let me witness it.",
+      "makeItLand": "",
+      "watchOut": "",
+      "twist": ""
+    },
+    "label": "The Kindness Ledger",
+    "savesToJournal": true,
+    "skippable": true,
+    "image": "/assets/activity-tiles/kindness-ledger.webp"
+  },
+  {
+    "id": "quiet-company",
+    "title": "Quiet Company",
+    "vibe": "tender",
+    "type": "ritual",
+    "intensity": 1,
+    "description": "Formalizes parallel play — doing separate things in the same room, together. Not talking, not performing, just *being* nearby. For many couples, quiet company is more intimate than conversation.",
+    "prompts": [
+      "What are you doing right now that you'd enjoy doing *near* me, not *with* me?",
+      "Describe your ideal quiet company setup: same couch, different rooms, or same room, different chairs?",
+      "What sound do you want in the background when we're quietly together — music, silence, rain, or something else?",
+      "What is a hobby you'd like to do *beside* me, even if I don't do it too?",
+      "How do you know when quiet company is working — what does it feel like?",
+      "What is one thing you'd want me *not* to do during quiet company (e.g. ask questions, talk, check in)?",
+      "Design a quiet company evening: 2 activities, 1 snack, 0 talking required.",
+      "What would make quiet company feel like *connection*, not just being in the same house?",
+      "When is quiet company *better* than talking for you?",
+      "What is a memory of quiet company that felt especially good?",
+      "If quiet company had a rule, what would it be?",
+      "What is one thing you'd like to do quietly together tomorrow?"
+    ],
+    "design": {
+      "title": "Quiet Company",
+      "whatItDoes": "Formalizes parallel play — doing separate things in the same room, together. Not talking, not performing, just *being* nearby. For many couples, quiet company is more intimate than conversation.",
+      "whyPromptsWork": "",
+      "playWhen": "Tired, overstimulated, or after a busy day. Pair with Quiet Moment duel — Quiet Company is together, Quiet Moment is breath.\n1. What are you doing right now that you'd enjoy doing *near* me, not *with* me?\n2. Describe your ideal quiet company setup: same couch, different rooms, or same room, different chairs?\n3. What sound do you want in the background when we're quietly together — music, silence, rain, or something else?\n4. What is a hobby you'd like to do *beside* me, even if I don't do it too?\n5. How do you know when quiet company is working — what does it feel like?\n6. What is one thing you'd want me *not* to do during quiet company (e.g. ask questions, talk, check in)?\n7. Design a quiet company evening: 2 activities, 1 snack, 0 talking required.\n8. What would make quiet company feel like *connection*, not just being in the same house?\n9. When is quiet company *better* than talking for you?\n10. What is a memory of quiet company that felt especially good?\n11. If quiet company had a rule, what would it be?\n12. What is one thing you'd like to do quietly together tomorrow?",
+      "makeItLand": "",
+      "watchOut": "",
+      "twist": ""
+    },
+    "label": "Quiet Company",
+    "savesToJournal": true,
+    "skippable": true,
+    "image": "/assets/activity-tiles/quiet-company.webp"
+  },
+  {
+    "id": "couple-coop",
+    "title": "Couple Co-op",
+    "vibe": "playful",
+    "type": "prompt",
+    "intensity": 1,
+    "description": "Turns a real task into a co-op game. Cooking, cleaning, planning, packing — all become a 2-player game with roles, power-ups, and a boss level. Play makes labor feel shared, not divided.",
+    "prompts": [
+      "If cooking dinner were a video game, what would our roles be — and what is the boss level?",
+      "Design a power-up for our least favorite chore. What does it do?",
+      "What is the final boss of our week, and how do we beat it together?",
+      "If tidying were a co-op game, what would the “combo move” be?",
+      "Assign us co-op roles for a grocery run: who is the scout, who is the carrier, who is the snack chooser?",
+      "What would our co-op game's save point be — where do we pause and rest?",
+      "Invent a cheat code for a chore we both hate.",
+      "If we had a “team attack” for a hard day, what would it look like?",
+      "What is a chore that is *actually* fun when we do it as a co-op?",
+      "Design a co-op level for “getting ready to leave the house on time.”",
+      "What is our co-op victory dance?",
+      "If we could add one NPC (non-player character) to help us this week, who/what would it be?"
+    ],
+    "design": {
+      "title": "Couple Co-op",
+      "whatItDoes": "Turns a real task into a co-op game. Cooking, cleaning, planning, packing — all become a 2-player game with roles, power-ups, and a boss level. Play makes labor feel shared, not divided.",
+      "whyPromptsWork": "",
+      "playWhen": "Chores, cooking, or planning feel heavy. Pair with Tiny Shark Tank — Co-op is doing, Shark Tank is pitching.\n1. If cooking dinner were a video game, what would our roles be — and what is the boss level?\n2. Design a power-up for our least favorite chore. What does it do?\n3. What is the final boss of our week, and how do we beat it together?\n4. If tidying were a co-op game, what would the “combo move” be?\n5. Assign us co-op roles for a grocery run: who is the scout, who is the carrier, who is the snack chooser?\n6. What would our co-op game's save point be — where do we pause and rest?\n7. Invent a cheat code for a chore we both hate.\n8. If we had a “team attack” for a hard day, what would it look like?\n9. What is a chore that is *actually* fun when we do it as a co-op?\n10. Design a co-op level for “getting ready to leave the house on time.”\n11. What is our co-op victory dance?\n12. If we could add one NPC (non-player character) to help us this week, who/what would it be?",
+      "makeItLand": "",
+      "watchOut": "",
+      "twist": ""
+    },
+    "label": "Couple Co-op",
+    "savesToJournal": true,
+    "skippable": true,
+    "image": "/assets/activity-tiles/couple-coop.webp"
+  },
+  {
+    "id": "what-if-machine",
+    "title": "The What-If Machine",
+    "vibe": "playful",
+    "type": "prompt",
+    "intensity": 1,
+    "description": "A machine that generates absurd what-ifs — “What if we had to communicate only in song lyrics for a day?” — and you have to answer *seriously*. Absurd premises + serious answers = laughter + real insight.",
+    "prompts": [
+      "What if we could only communicate in emojis for a whole evening? How would we survive?",
+      "What if our house was a boat for a week? What would change?",
+      "What if we swapped morning routines for a day? What would we learn?",
+      "What if we had to plan a date using only a map and no phones?",
+      "What if we were the last two people awake in our town? What would we do?",
+      "What if we had a tiny dragon as a pet? Who would be in charge of feeding it?",
+      "What if we could hear each other's thoughts for 10 minutes? What would we hear?",
+      "What if we had to live in a different decade for a week? Which one?",
+      "What if our couch could talk? What would it say about us?",
+      "What if we had to throw a party for our future selves? What would we serve?",
+      "What if we could only eat one meal together for the rest of our lives? What would it be?",
+      "What if we had a time machine that only goes back 24 hours? What would we redo?"
+    ],
+    "design": {
+      "title": "The What-If Machine",
+      "whatItDoes": "A machine that generates absurd what-ifs — “What if we had to communicate only in song lyrics for a day?” — and you have to answer *seriously*. Absurd premises + serious answers = laughter + real insight.",
+      "whyPromptsWork": "",
+      "playWhen": "When you want imagination without pressure. Pair with What-If in Love in the Blanks — Machine is premise, Blanks is story.\n1. What if we could only communicate in emojis for a whole evening? How would we survive?\n2. What if our house was a boat for a week? What would change?\n3. What if we swapped morning routines for a day? What would we learn?\n4. What if we had to plan a date using only a map and no phones?\n5. What if we were the last two people awake in our town? What would we do?\n6. What if we had a tiny dragon as a pet? Who would be in charge of feeding it?\n7. What if we could hear each other's thoughts for 10 minutes? What would we hear?\n8. What if we had to live in a different decade for a week? Which one?\n9. What if our couch could talk? What would it say about us?\n10. What if we had to throw a party for our future selves? What would we serve?\n11. What if we could only eat one meal together for the rest of our lives? What would it be?\n12. What if we had a time machine that only goes back 24 hours? What would we redo?",
+      "makeItLand": "",
+      "watchOut": "",
+      "twist": ""
+    },
+    "label": "The What-If Machine",
+    "savesToJournal": true,
+    "skippable": true,
+    "image": "/assets/activity-tiles/what-if-machine.webp"
+  },
+  {
+    "id": "museum-gift-shop",
+    "title": "Tiny Museum Gift Shop",
+    "vibe": "playful",
+    "type": "journal",
+    "intensity": 1,
+    "description": "Companion to Museum of Us. If the museum is the exhibits, the gift shop is the souvenirs — what would you *sell* to visitors that captures us? Designing souvenirs forces you to distill your relationship into an object.",
+    "prompts": [
+      "What would our museum gift shop's best-selling item be?",
+      "Design a souvenir that makes no sense to outsiders but perfect sense to us.",
+      "What would the gift shop's “I was here” postcard say?",
+      "Invent a tiny, useless souvenir that we would both love.",
+      "What would our gift shop sell that is *actually* useful (e.g. a mug, a tote, a keychain)?",
+      "Design a gift-shop item for a *hard* chapter — how do you souvenir a hard time?",
+      "What would the gift shop's window display be?",
+      "If a stranger bought one item, which one would tell them the most about us?",
+      "Design a gift-shop item that is just a *sound* or a *smell*.",
+      "What would our gift shop's “staff pick” be, and who picked it?",
+      "Invent a souvenir for a memory we haven't made yet.",
+      "What would the gift shop's closing-time announcement say?"
+    ],
+    "design": {
+      "title": "Tiny Museum Gift Shop",
+      "whatItDoes": "Companion to Museum of Us. If the museum is the exhibits, the gift shop is the souvenirs — what would you *sell* to visitors that captures us? Designing souvenirs forces you to distill your relationship into an object.",
+      "whyPromptsWork": "",
+      "playWhen": "After Museum of Us. Pair with Museum — Museum is exhibits, Gift Shop is souvenirs.\n1. What would our museum gift shop's best-selling item be?\n2. Design a souvenir that makes no sense to outsiders but perfect sense to us.\n3. What would the gift shop's “I was here” postcard say?\n4. Invent a tiny, useless souvenir that we would both love.\n5. What would our gift shop sell that is *actually* useful (e.g. a mug, a tote, a keychain)?\n6. Design a gift-shop item for a *hard* chapter — how do you souvenir a hard time?\n7. What would the gift shop's window display be?\n8. If a stranger bought one item, which one would tell them the most about us?\n9. Design a gift-shop item that is just a *sound* or a *smell*.\n10. What would our gift shop's “staff pick” be, and who picked it?\n11. Invent a souvenir for a memory we haven't made yet.\n12. What would the gift shop's closing-time announcement say?",
+      "makeItLand": "",
+      "watchOut": "",
+      "twist": ""
+    },
+    "label": "Tiny Museum Gift Shop",
+    "savesToJournal": true,
+    "skippable": true,
+    "image": "/assets/activity-tiles/museum-gift-shop.webp"
+  },
+  {
+    "id": "daily-double",
+    "title": "The Daily Double",
+    "vibe": "playful",
+    "type": "match",
+    "intensity": 1,
+    "description": "Two quick matches a day — one silly, one tender. It's Mind Meld, but daily and tiny. The daily cadence makes it a ritual, not a game. Two questions, one match, done.",
+    "prompts": [
+      "Today, our ideal snack is… / Today, our ideal way to be cared for is…",
+      "If we had 10 minutes together right now, we'd… / The song that fits today is…",
+      "Our mascot today would be… / The look I love today is…",
+      "The best part of today was… / The hardest part of today was…",
+      "If today were a weather report, it would be… / If today were a color, it would be…",
+      "The tiny luxury we need today is… / The tiny adventure we could take today is…",
+      "Our ideal tonight is… / Our ideal tomorrow morning is…",
+      "The thing I want to thank you for today is… / The thing I want to ask you for today is…",
+      "If we had a free hour, we'd… / If we had a free day, we'd…",
+      "The emoji that fits today is… / The word that fits today is…",
+      "Our house rule for today is… / Our tradition for today is…",
+      "The memory I want to keep from today is… / The hope I have for tomorrow is…"
+    ],
+    "design": {
+      "title": "The Daily Double",
+      "whatItDoes": "Two quick matches a day — one silly, one tender. It's Mind Meld, but daily and tiny. The daily cadence makes it a ritual, not a game. Two questions, one match, done.",
+      "whyPromptsWork": "",
+      "playWhen": "Daily check-in. Pair with Mind Meld — Daily Double is daily, Mind Meld is nightly.\n1. Today, our ideal snack is… / Today, our ideal way to be cared for is…\n2. If we had 10 minutes together right now, we'd… / The song that fits today is…\n3. Our mascot today would be… / The look I love today is…\n4. The best part of today was… / The hardest part of today was…\n5. If today were a weather report, it would be… / If today were a color, it would be…\n6. The tiny luxury we need today is… / The tiny adventure we could take today is…\n7. Our ideal tonight is… / Our ideal tomorrow morning is…\n8. The thing I want to thank you for today is… / The thing I want to ask you for today is…\n9. If we had a free hour, we'd… / If we had a free day, we'd…\n10. The emoji that fits today is… / The word that fits today is…\n11. Our house rule for today is… / Our tradition for today is…\n12. The memory I want to keep from today is… / The hope I have for tomorrow is…",
+      "makeItLand": "",
+      "watchOut": "",
+      "twist": ""
+    },
+    "label": "The Daily Double",
+    "savesToJournal": true,
+    "skippable": true,
+    "image": "/assets/activity-tiles/daily-double.webp"
+  },
+  {
+    "id": "longing-ledger",
+    "title": "Longing Ledger",
+    "vibe": "spicy",
+    "type": "journal",
+    "intensity": 2,
+    "description": "Companion to What I Miss Today, but longer-form. You keep a running ledger of longing — not just what you miss, but *how* it feels, *when* it hits, and what you'd do when you reunite. Longing, written down, becomes anticipation, not just sadness.",
+    "prompts": [
+      "When does longing hit you hardest — morning, evening, or in between?",
+      "What is a specific, ordinary moment you long for that no one else would understand?",
+      "Describe longing as a weather, a color, or a sound. What is ours today?",
+      "What would the first 10 minutes of our reunion look like, in detail?",
+      "What is something you long for that is *not* physical — a conversation, a routine, a look?",
+      "Write a longing entry that is funny, not sad.",
+      "What is a longing you have that you *haven't* told me yet?",
+      "If longing had a gift, what would you give me when we reunite?",
+      "What is a small, daily longing that repeats — a coffee, a walk, a hello?",
+      "Describe a longing from *before* we met that makes more sense now.",
+      "What would you want me to know about longing on a day when you don't say it?",
+      "Write a longing entry for a future version of us who are *not* apart."
+    ],
+    "design": {
+      "title": "Longing Ledger",
+      "whatItDoes": "Companion to What I Miss Today, but longer-form. You keep a running ledger of longing — not just what you miss, but *how* it feels, *when* it hits, and what you'd do when you reunite. Longing, written down, becomes anticipation, not just sadness.",
+      "whyPromptsWork": "",
+      "playWhen": "Apart, or longing for closeness. Pair with What I Miss Today — Longing is ledger, Miss is daily.\n1. When does longing hit you hardest — morning, evening, or in between?\n2. What is a specific, ordinary moment you long for that no one else would understand?\n3. Describe longing as a weather, a color, or a sound. What is ours today?\n4. What would the first 10 minutes of our reunion look like, in detail?\n5. What is something you long for that is *not* physical — a conversation, a routine, a look?\n6. Write a longing entry that is funny, not sad.\n7. What is a longing you have that you *haven't* told me yet?\n8. If longing had a gift, what would you give me when we reunite?\n9. What is a small, daily longing that repeats — a coffee, a walk, a hello?\n10. Describe a longing from *before* we met that makes more sense now.\n11. What would you want me to know about longing on a day when you don't say it?\n12. Write a longing entry for a future version of us who are *not* apart.",
+      "makeItLand": "",
+      "watchOut": "",
+      "twist": ""
+    },
+    "label": "Longing Ledger",
+    "savesToJournal": true,
+    "skippable": true,
+    "image": "/assets/activity-tiles/longing-ledger.webp"
+  },
+  {
+    "id": "slow-hello",
+    "title": "The Slow Hello",
+    "vibe": "spicy",
+    "type": "ritual",
+    "intensity": 1,
+    "description": "A reunion ritual that is deliberately slow. Not a quick hug and back to phones, but a 60-second hello — eye contact, a breath, a touch, a sentence. Slowness makes hello feel like *arrival*.",
+    "prompts": [
+      "What would your ideal slow hello look like — where, how, for how long?",
+      "What is the first thing you'd want me to say when I see you after a day apart?",
+      "What is a touch that says “I missed you” without words?",
+      "How do you want to be greeted when you're tired vs when you're happy?",
+      "What is a slow hello that is just *looking* — no words, no touch, just seeing each other?",
+      "Design a slow hello for a day when one of us is grumpy.",
+      "What would a slow hello look like if we were in a crowd?",
+      "What is a hello you *wish* we had a ritual for?",
+      "If our hello had a soundtrack, what would it be?",
+      "What is one thing you'd want me *not* to do during our hello (e.g. check phone, ask about dinner)?",
+      "Write a slow hello for a version of us who haven't seen each other in a month.",
+      "What is a slow hello that is *also* a goodbye — for when one of us is leaving?"
+    ],
+    "design": {
+      "title": "The Slow Hello",
+      "whatItDoes": "A reunion ritual that is deliberately slow. Not a quick hug and back to phones, but a 60-second hello — eye contact, a breath, a touch, a sentence. Slowness makes hello feel like *arrival*.",
+      "whyPromptsWork": "",
+      "playWhen": "Reuniting after a day apart. Pair with Landing Lights — Slow Hello is arrival, Landing is end-of-day.\n1. What would your ideal slow hello look like — where, how, for how long?\n2. What is the first thing you'd want me to say when I see you after a day apart?\n3. What is a touch that says “I missed you” without words?\n4. How do you want to be greeted when you're tired vs when you're happy?\n5. What is a slow hello that is just *looking* — no words, no touch, just seeing each other?\n6. Design a slow hello for a day when one of us is grumpy.\n7. What would a slow hello look like if we were in a crowd?\n8. What is a hello you *wish* we had a ritual for?\n9. If our hello had a soundtrack, what would it be?\n10. What is one thing you'd want me *not* to do during our hello (e.g. check phone, ask about dinner)?\n11. Write a slow hello for a version of us who haven't seen each other in a month.\n12. What is a slow hello that is *also* a goodbye — for when one of us is leaving?",
+      "makeItLand": "",
+      "watchOut": "",
+      "twist": ""
+    },
+    "label": "The Slow Hello",
+    "savesToJournal": true,
+    "skippable": true,
+    "image": "/assets/activity-tiles/slow-hello.webp"
+  },
+  {
+    "id": "whispered-map",
+    "title": "Whispered Map",
+    "vibe": "spicy",
+    "type": "prompt",
+    "intensity": 2,
+    "description": "A map of closeness, whispered. You describe where closeness lives in your day — a chair, a kitchen, a walk, a car — and what makes that place feel close. Places carry intimacy; mapping them makes them intentional.",
+    "prompts": [
+      "Where in our home (or our day) do you feel closest to me?",
+      "What is a place that *only* feels close when we're together?",
+      "Describe a place you'd like to be close in that we've never been.",
+      "What makes a place feel close — light, sound, privacy, or something else?",
+      "What is a place where closeness feels *easy*, and a place where it feels *hard*?",
+      "If closeness had a map, where would “home” be?",
+      "What is a tiny, ordinary place (a doorway, a car, a kitchen) that feels like ours?",
+      "Describe a place you'd want to whisper in — not because it's secret, but because it's soft.",
+      "What place would you choose for a 10-minute closeness ritual?",
+      "If we could add a room to our home that is *only* for closeness, what would it have?",
+      "What is a place from our past that still feels close when you think of it?",
+      "Draw (or describe) a map of our closeness: 3 places, 3 feelings, 1 wish."
+    ],
+    "design": {
+      "title": "Whispered Map",
+      "whatItDoes": "A map of closeness, whispered. You describe where closeness lives in your day — a chair, a kitchen, a walk, a car — and what makes that place feel close. Places carry intimacy; mapping them makes them intentional.",
+      "whyPromptsWork": "",
+      "playWhen": "Tender, reflective. Pair with Whisper Line — Map is places, Whisper is words.\n1. Where in our home (or our day) do you feel closest to me?\n2. What is a place that *only* feels close when we're together?\n3. Describe a place you'd like to be close in that we've never been.\n4. What makes a place feel close — light, sound, privacy, or something else?\n5. What is a place where closeness feels *easy*, and a place where it feels *hard*?\n6. If closeness had a map, where would “home” be?\n7. What is a tiny, ordinary place (a doorway, a car, a kitchen) that feels like ours?\n8. Describe a place you'd want to whisper in — not because it's secret, but because it's soft.\n9. What place would you choose for a 10-minute closeness ritual?\n10. If we could add a room to our home that is *only* for closeness, what would it have?\n11. What is a place from our past that still feels close when you think of it?\n12. Draw (or describe) a map of our closeness: 3 places, 3 feelings, 1 wish.",
+      "makeItLand": "",
+      "watchOut": "",
+      "twist": ""
+    },
+    "label": "Whispered Map",
+    "savesToJournal": true,
+    "skippable": true,
+    "image": "/assets/activity-tiles/whispered-map.webp"
+  },
+  {
+    "id": "afterglow-notes",
+    "title": "Afterglow Notes",
+    "vibe": "spicy",
+    "type": "journal",
+    "intensity": 2,
+    "description": "A journal for the *after* — not the moment itself, but the soft, quiet feeling after a good evening, a good date, a good conversation. Afterglow is the feeling that lingers. Writing it down preserves it.",
+    "prompts": [
+      "What is lingering for you after tonight — a feeling, a sentence, a look?",
+      "Describe tonight's afterglow as a color, a temperature, or a sound.",
+      "What is one thing from tonight you want to remember tomorrow?",
+      "If tonight had a one-line afterglow note, what would it say?",
+      "What made tonight feel *soft* — not exciting, just soft?",
+      "What is a small detail from tonight that you didn't want to end?",
+      "Write an afterglow note for a night that was *ordinary* but still good.",
+      "What would you want me to remember about tonight if I forgot everything else?",
+      "Describe an afterglow from *before* we met that makes sense now.",
+      "What is an afterglow you want to *create* tomorrow?",
+      "If afterglow had a ritual, what would it be — a note, a photo, a sentence?",
+      "Write an afterglow note for a future night we haven't had yet."
+    ],
+    "design": {
+      "title": "Afterglow Notes",
+      "whatItDoes": "A journal for the *after* — not the moment itself, but the soft, quiet feeling after a good evening, a good date, a good conversation. Afterglow is the feeling that lingers. Writing it down preserves it.",
+      "whyPromptsWork": "",
+      "playWhen": "After a good night. Pair with After Hours — Afterglow is after, After Hours is during.\n1. What is lingering for you after tonight — a feeling, a sentence, a look?\n2. Describe tonight's afterglow as a color, a temperature, or a sound.\n3. What is one thing from tonight you want to remember tomorrow?\n4. If tonight had a one-line afterglow note, what would it say?\n5. What made tonight feel *soft* — not exciting, just soft?\n6. What is a small detail from tonight that you didn't want to end?\n7. Write an afterglow note for a night that was *ordinary* but still good.\n8. What would you want me to remember about tonight if I forgot everything else?\n9. Describe an afterglow from *before* we met that makes sense now.\n10. What is an afterglow you want to *create* tomorrow?\n11. If afterglow had a ritual, what would it be — a note, a photo, a sentence?\n12. Write an afterglow note for a future night we haven't had yet.\n\n\n## Prompt and question banks — expanded\n\nEach bank below keeps its original prompts (listed in the v2 catalog) and adds new ones in the same voice. The note at the start of each bank explains *why* the bank exists — what relational test it performs.",
+      "makeItLand": "",
+      "watchOut": "",
+      "twist": ""
+    },
+    "label": "Afterglow Notes",
+    "savesToJournal": true,
+    "skippable": true,
+    "image": "/assets/activity-tiles/afterglow-notes.webp"
   }
 ]
 ```
 
-### `duelDefinitions` (16 entries)
+### `duelDefinitions` (21 entries)
 
 ```json
 [
@@ -1804,6 +3339,129 @@ Source: `src/features/session/contentPackData.js`.
     "vibe": "playful",
     "label": "Wavelength",
     "prompt": "Five prompts mix choices and 1–10 scales. Answer for yourself, then guess your partner. Close scale guesses count."
+  },
+  {
+    "id": "love-in-the-blanks",
+    "vibe": "playful",
+    "intensity": 1,
+    "name": "Love in the Blanks",
+    "tagline": "Make tonight’s little story",
+    "durationSec": 60,
+    "players": 2,
+    "mechanics": "Each player fills a short romantic Mad Lib privately with At Long Last word choices. Both stories reveal together.",
+    "howToPlay": [
+      "Pick one word for each blank",
+      "Seal your story",
+      "Read both stories together later"
+    ],
+    "firebaseEvents": [
+      "duel:madLibSealed",
+      "duel:madLibReveal"
+    ],
+    "boardReward": "A shared story for the scrapbook",
+    "assetsNeeded": [
+      "word-choice cards",
+      "story reveal"
+    ],
+    "skippable": true,
+    "label": "Love in the Blanks",
+    "prompt": "Pick one word for each blank"
+  },
+  {
+    "id": "our-next-line",
+    "vibe": "tender",
+    "intensity": 1,
+    "name": "Our Next Line",
+    "tagline": "Write a story or song one word at a time",
+    "durationSec": 90,
+    "players": 2,
+    "mechanics": "Each player privately adds eight single words to a shared story or song seed, then the night reveal alternates their words.",
+    "howToPlay": [
+      "Choose a story or song seed",
+      "Add eight words, one at a time",
+      "Read the lines woven together later"
+    ],
+    "firebaseEvents": [
+      "duel:lineSealed",
+      "duel:lineReveal"
+    ],
+    "boardReward": "A co-written line for the scrapbook",
+    "assetsNeeded": [
+      "one-word steps",
+      "woven line reveal"
+    ],
+    "skippable": true,
+    "label": "Our Next Line",
+    "prompt": "Choose a story or song seed"
+  },
+  {
+    "id": "doodle-duel-postcard",
+    "vibe": "tender",
+    "intensity": 1,
+    "name": "Postcard Sketch",
+    "tagline": "Draw the place you want to find together",
+    "durationSec": 90,
+    "players": 2,
+    "mechanics": "Each player sketches a tiny postcard from a place they want to visit together. Both drawings reveal as one pair.",
+    "howToPlay": [
+      "Choose a detail from the prompt",
+      "Sketch your postcard",
+      "Reveal the two places together"
+    ],
+    "firebaseEvents": [
+      "duel:postcardDrawn",
+      "duel:postcardReveal"
+    ],
+    "boardReward": "A tiny place to keep",
+    "skippable": true,
+    "label": "Postcard Sketch",
+    "prompt": "Choose a detail from the prompt"
+  },
+  {
+    "id": "doodle-duel-tiny-world",
+    "vibe": "playful",
+    "intensity": 1,
+    "name": "Tiny World",
+    "tagline": "Build a little world for two",
+    "durationSec": 90,
+    "players": 2,
+    "mechanics": "Each player draws one tiny world detail from the same seed. The reveal asks what belongs in the space between them.",
+    "howToPlay": [
+      "Find the strangest detail",
+      "Draw it with room to breathe",
+      "Reveal both tiny worlds"
+    ],
+    "firebaseEvents": [
+      "duel:tinyWorldDrawn",
+      "duel:tinyWorldReveal"
+    ],
+    "boardReward": "A world made twice",
+    "skippable": true,
+    "label": "Tiny World",
+    "prompt": "Find the strangest detail"
+  },
+  {
+    "id": "doodle-duel-repair",
+    "vibe": "tender",
+    "intensity": 2,
+    "name": "Repair Sketch",
+    "tagline": "Draw the small thing that helps you come back",
+    "durationSec": 90,
+    "players": 2,
+    "mechanics": "Each player sketches a gesture, object, or place that makes repair feel possible. The drawings reveal without scoring.",
+    "howToPlay": [
+      "Think of a gentle return",
+      "Draw the symbol or scene",
+      "Reveal what helps you reconnect"
+    ],
+    "firebaseEvents": [
+      "duel:repairDrawn",
+      "duel:repairReveal"
+    ],
+    "boardReward": "A shared repair symbol",
+    "skippable": true,
+    "label": "Repair Sketch",
+    "prompt": "Think of a gentle return"
   }
 ]
 ```
@@ -2920,7 +4578,7 @@ Source: `src/features/session/nightQuestionBank.js`.
 ]
 ```
 
-### `EXTRA_VAULT_PROMPTS` (16 entries)
+### `EXTRA_VAULT_PROMPTS` (28 entries)
 
 ```json
 [
@@ -2987,6 +4645,54 @@ Source: `src/features/session/nightQuestionBank.js`.
   {
     "id": "vault-extra-16",
     "prompt": "Describe the place you would take your partner for one peaceful hour."
+  },
+  {
+    "id": "vault-extra-17",
+    "prompt": "Write a note about something you appreciate that is easy to overlook."
+  },
+  {
+    "id": "vault-extra-18",
+    "prompt": "Save a question you would like to ask when you both have more time."
+  },
+  {
+    "id": "vault-extra-19",
+    "prompt": "Leave a reminder that one difficult moment does not define the whole story."
+  },
+  {
+    "id": "vault-extra-20",
+    "prompt": "Describe a small way your partner helped you feel at home."
+  },
+  {
+    "id": "vault-extra-21",
+    "prompt": "Write a wish for one ordinary afternoon you could share soon."
+  },
+  {
+    "id": "vault-extra-22",
+    "prompt": "Save a memory that would make a good opening scene for a new chapter."
+  },
+  {
+    "id": "vault-extra-23",
+    "prompt": "Leave a thank-you for a choice your partner made with care."
+  },
+  {
+    "id": "vault-extra-24",
+    "prompt": "Write a sentence you would like your partner to find on a tired day."
+  },
+  {
+    "id": "vault-extra-25",
+    "prompt": "Save one thing you learned about each other this month."
+  },
+  {
+    "id": "vault-extra-26",
+    "prompt": "Describe a place where you would like to pause together for a while."
+  },
+  {
+    "id": "vault-extra-27",
+    "prompt": "Leave future-us a reminder to keep asking what kind of help is welcome."
+  },
+  {
+    "id": "vault-extra-28",
+    "prompt": "Write down a small hope that does not need a deadline."
   }
 ]
 ```
@@ -5518,7 +7224,7 @@ Source: `src/features/session/connectionGameData.js`.
 ]
 ```
 
-### `VAULT_PROMPTS` (20 entries)
+### `VAULT_PROMPTS` (32 entries)
 
 ```json
 [
@@ -5601,6 +7307,54 @@ Source: `src/features/session/connectionGameData.js`.
   {
     "id": "vault-extra-16",
     "prompt": "Describe the place you would take your partner for one peaceful hour."
+  },
+  {
+    "id": "vault-extra-17",
+    "prompt": "Write a note about something you appreciate that is easy to overlook."
+  },
+  {
+    "id": "vault-extra-18",
+    "prompt": "Save a question you would like to ask when you both have more time."
+  },
+  {
+    "id": "vault-extra-19",
+    "prompt": "Leave a reminder that one difficult moment does not define the whole story."
+  },
+  {
+    "id": "vault-extra-20",
+    "prompt": "Describe a small way your partner helped you feel at home."
+  },
+  {
+    "id": "vault-extra-21",
+    "prompt": "Write a wish for one ordinary afternoon you could share soon."
+  },
+  {
+    "id": "vault-extra-22",
+    "prompt": "Save a memory that would make a good opening scene for a new chapter."
+  },
+  {
+    "id": "vault-extra-23",
+    "prompt": "Leave a thank-you for a choice your partner made with care."
+  },
+  {
+    "id": "vault-extra-24",
+    "prompt": "Write a sentence you would like your partner to find on a tired day."
+  },
+  {
+    "id": "vault-extra-25",
+    "prompt": "Save one thing you learned about each other this month."
+  },
+  {
+    "id": "vault-extra-26",
+    "prompt": "Describe a place where you would like to pause together for a while."
+  },
+  {
+    "id": "vault-extra-27",
+    "prompt": "Leave future-us a reminder to keep asking what kind of help is welcome."
+  },
+  {
+    "id": "vault-extra-28",
+    "prompt": "Write down a small hope that does not need a deadline."
   }
 ]
 ```
@@ -5675,7 +7429,7 @@ Source: `src/features/session/sealedActivityData.js`.
 ]
 ```
 
-### `MUTUAL_YES_PROMPTS` (20 entries)
+### `MUTUAL_YES_PROMPTS` (32 entries)
 
 ```json
 [
@@ -5698,7 +7452,19 @@ Source: `src/features/session/sealedActivityData.js`.
   "An evening where neither of us has to make a plan?",
   "Making a playlist for our next trip?",
   "Looking through a few old photos together?",
-  "A slow, comfortable hug before the night ends?"
+  "A slow, comfortable hug before the night ends?",
+  "A shared playlist for an ordinary walk or drive?",
+  "A short outing where we choose the destination after we leave?",
+  "A quiet check-in where listening is enough?",
+  "Trying a new recipe with permission to order takeout instead?",
+  "Taking a photo together somewhere familiar?",
+  "A small surprise that can change if the day gets busy?",
+  "Setting aside ten minutes for a topic you choose?",
+  "A no-pressure cuddle or a nearby seat, whichever feels right?",
+  "Revisiting a place that matters to us, even briefly?",
+  "Making a tiny plan for a future day off?",
+  "Sharing a favorite story from when we were younger?",
+  "Choosing a restful activity together and leaving early if needed?"
 ]
 ```
 
@@ -5734,7 +7500,7 @@ Source: `src/features/session/sealedActivityData.js`.
 
 Source: `src/features/session/waveTwoGameData.js`.
 
-### `VIBE_CHECK_PROMPTS` (20 entries)
+### `VIBE_CHECK_PROMPTS` (32 entries)
 
 ```json
 [
@@ -5857,6 +7623,78 @@ Source: `src/features/session/waveTwoGameData.js`.
     "leftLabel": "Soft and reflective",
     "prompt": "What kind of conversation sounds best tonight?",
     "rightLabel": "Silly and chaotic"
+  },
+  {
+    "id": "rest-style",
+    "leftLabel": "A quiet pause",
+    "prompt": "What kind of rest would help most?",
+    "rightLabel": "A change of scene"
+  },
+  {
+    "id": "date-planning",
+    "leftLabel": "Keep it simple",
+    "prompt": "How much planning feels good for our next outing?",
+    "rightLabel": "Add a few details"
+  },
+  {
+    "id": "celebration-size",
+    "leftLabel": "A private little moment",
+    "prompt": "How should we celebrate a small win?",
+    "rightLabel": "Make an occasion of it"
+  },
+  {
+    "id": "new-tradition",
+    "leftLabel": "One easy repeat",
+    "prompt": "A new tradition should begin with…",
+    "rightLabel": "A memorable first try"
+  },
+  {
+    "id": "together-time",
+    "leftLabel": "Doing something side by side",
+    "prompt": "The best shared time today might be…",
+    "rightLabel": "Talking face to face"
+  },
+  {
+    "id": "weeknight-mood",
+    "leftLabel": "Soft and familiar",
+    "prompt": "A good weeknight feels…",
+    "rightLabel": "A little unexpected"
+  },
+  {
+    "id": "comfort-choice",
+    "leftLabel": "Something cozy",
+    "prompt": "For a reset, I would pick…",
+    "rightLabel": "Something energizing"
+  },
+  {
+    "id": "travel-pace",
+    "leftLabel": "Settle into one place",
+    "prompt": "On a trip, I like to…",
+    "rightLabel": "See what is around the corner"
+  },
+  {
+    "id": "music-mood",
+    "leftLabel": "Calm and steady",
+    "prompt": "Our shared soundtrack should be…",
+    "rightLabel": "Bright and bouncy"
+  },
+  {
+    "id": "memory-keeper",
+    "leftLabel": "A photo or object",
+    "prompt": "A memory is easiest to keep with…",
+    "rightLabel": "A story we retell"
+  },
+  {
+    "id": "home-atmosphere",
+    "leftLabel": "Quiet and tucked in",
+    "prompt": "Tonight, home should feel…",
+    "rightLabel": "Open and lively"
+  },
+  {
+    "id": "small-adventure",
+    "leftLabel": "Close to home",
+    "prompt": "A small adventure sounds best…",
+    "rightLabel": "Somewhere new"
   }
 ]
 ```
@@ -5916,7 +7754,7 @@ Source: `src/features/session/waveTwoGameData.js`.
 ]
 ```
 
-### `WORD_WEAVER_PUZZLES` (6 entries)
+### `WORD_WEAVER_PUZZLES` (12 entries)
 
 ```json
 [
@@ -6145,6 +7983,244 @@ Source: `src/features/session/waveTwoGameData.js`.
       "drag",
       "dean"
     ]
+  },
+  {
+    "id": "stream",
+    "letters": [
+      "S",
+      "T",
+      "R",
+      "E",
+      "A",
+      "M"
+    ],
+    "prompt": "Let this little STREAM of letters lead somewhere good.",
+    "allowedWords": [
+      "stream",
+      "master",
+      "smart",
+      "teams",
+      "terms",
+      "stare",
+      "rates",
+      "tears",
+      "steam",
+      "meats",
+      "tamer",
+      "smear",
+      "ream",
+      "same",
+      "mare",
+      "meat",
+      "mate",
+      "team",
+      "star",
+      "rats",
+      "arts",
+      "ear",
+      "are",
+      "sea",
+      "eat",
+      "tea",
+      "set",
+      "met",
+      "ram",
+      "arm",
+      "sat",
+      "tar"
+    ]
+  },
+  {
+    "id": "planet",
+    "letters": [
+      "P",
+      "L",
+      "A",
+      "N",
+      "E",
+      "T"
+    ],
+    "prompt": "Find a few words on this small PLANET of letters.",
+    "allowedWords": [
+      "planet",
+      "platen",
+      "panel",
+      "plane",
+      "plant",
+      "plate",
+      "pleat",
+      "petal",
+      "leapt",
+      "penal",
+      "late",
+      "lane",
+      "lean",
+      "neat",
+      "tale",
+      "teal",
+      "peat",
+      "pane",
+      "pale",
+      "peal",
+      "leap",
+      "tape",
+      "lap",
+      "pal",
+      "pen",
+      "net",
+      "ant",
+      "tan",
+      "pat",
+      "tap",
+      "pet",
+      "tea",
+      "eat",
+      "ate",
+      "let",
+      "ale",
+      "nap",
+      "pan",
+      "apt"
+    ]
+  },
+  {
+    "id": "orange",
+    "letters": [
+      "O",
+      "R",
+      "A",
+      "N",
+      "G",
+      "E"
+    ],
+    "prompt": "Turn this ORANGE tray into a small word garden.",
+    "allowedWords": [
+      "orange",
+      "groan",
+      "organ",
+      "anger",
+      "range",
+      "gone",
+      "gore",
+      "ogre",
+      "gear",
+      "earn",
+      "near",
+      "rage",
+      "oar",
+      "ore",
+      "are",
+      "ear",
+      "era",
+      "ran",
+      "nag",
+      "rag",
+      "ago",
+      "one",
+      "nor",
+      "roe",
+      "go",
+      "no",
+      "on",
+      "an",
+      "or",
+      "age"
+    ]
+  },
+  {
+    "id": "pocket",
+    "letters": [
+      "P",
+      "O",
+      "C",
+      "K",
+      "E",
+      "T"
+    ],
+    "prompt": "See what this POCKET-sized letter tray can hold.",
+    "allowedWords": [
+      "pocket",
+      "poke",
+      "poet",
+      "tope",
+      "cote",
+      "peck",
+      "kept",
+      "cope",
+      "coke",
+      "pock",
+      "tock",
+      "toke",
+      "top",
+      "cot",
+      "cop",
+      "pot",
+      "pet",
+      "toe",
+      "opt"
+    ]
+  },
+  {
+    "id": "gentle",
+    "letters": [
+      "G",
+      "E",
+      "N",
+      "T",
+      "L",
+      "E"
+    ],
+    "prompt": "A GENTLE round: collect the words that feel familiar.",
+    "allowedWords": [
+      "gentle",
+      "gent",
+      "gene",
+      "teen",
+      "lent",
+      "glee",
+      "eel",
+      "lee",
+      "tee",
+      "get",
+      "gel",
+      "leg",
+      "let",
+      "net",
+      "ten",
+      "gee",
+      "gleet"
+    ]
+  },
+  {
+    "id": "sunset",
+    "letters": [
+      "S",
+      "U",
+      "N",
+      "S",
+      "E",
+      "T"
+    ],
+    "prompt": "Catch a few last words before this SUNSET tray fades.",
+    "allowedWords": [
+      "sunset",
+      "unsets",
+      "tunes",
+      "tune",
+      "nest",
+      "sent",
+      "sets",
+      "nets",
+      "tens",
+      "suns",
+      "sun",
+      "use",
+      "ten",
+      "net",
+      "nut",
+      "sue",
+      "set"
+    ]
   }
 ]
 ```
@@ -6312,7 +8388,7 @@ Source: `src/features/session/waveThreeGameData.js`.
 ]
 ```
 
-### `BLIND_CANVAS_PROMPTS` (22 entries)
+### `BLIND_CANVAS_PROMPTS` (38 entries)
 
 ```json
 [
@@ -6387,6 +8463,70 @@ Source: `src/features/session/waveThreeGameData.js`.
   {
     "id": "canvas-extra-18",
     "prompt": "A tiny train carrying our favorite snacks"
+  },
+  {
+    "id": "canvas-extra-19",
+    "prompt": "A moonlit greenhouse for two"
+  },
+  {
+    "id": "canvas-extra-20",
+    "prompt": "A map where every path leads to a snack break"
+  },
+  {
+    "id": "canvas-extra-21",
+    "prompt": "A friendly sea monster who runs our favorite café"
+  },
+  {
+    "id": "canvas-extra-22",
+    "prompt": "A tiny parade celebrating a finished chore"
+  },
+  {
+    "id": "canvas-extra-23",
+    "prompt": "A tree that grows notes instead of leaves"
+  },
+  {
+    "id": "canvas-extra-24",
+    "prompt": "A cloud shaped like our next day off"
+  },
+  {
+    "id": "canvas-extra-25",
+    "prompt": "A neighborhood built for rainy afternoons"
+  },
+  {
+    "id": "canvas-extra-26",
+    "prompt": "A lighthouse that guides sleepy people home"
+  },
+  {
+    "id": "canvas-extra-27",
+    "prompt": "A pocket-sized planet with one perfect picnic spot"
+  },
+  {
+    "id": "canvas-extra-28",
+    "prompt": "A museum exhibit about our funniest detour"
+  },
+  {
+    "id": "canvas-extra-29",
+    "prompt": "A train station for people who need a fresh start"
+  },
+  {
+    "id": "canvas-extra-30",
+    "prompt": "A garden where each plant represents a shared hope"
+  },
+  {
+    "id": "canvas-extra-31",
+    "prompt": "A cozy spaceship with room for one more blanket"
+  },
+  {
+    "id": "canvas-extra-32",
+    "prompt": "A bridge between two very different snack opinions"
+  },
+  {
+    "id": "canvas-extra-33",
+    "prompt": "A tiny festival for an achievement nobody else noticed"
+  },
+  {
+    "id": "canvas-extra-34",
+    "prompt": "A friendly robot that remembers our best stories"
   },
   {
     "id": "cozy-cabin",
@@ -6531,7 +8671,7 @@ Source: `src/features/session/waveThreeGameData.js`.
 
 Source: `src/features/session/waveFourGameData.js`.
 
-### `BLUFF_BIDDING_TOPICS` (25 entries)
+### `BLUFF_BIDDING_TOPICS` (44 entries)
 
 ```json
 [
@@ -6616,6 +8756,82 @@ Source: `src/features/session/waveFourGameData.js`.
     "prompt": "Objects in our imaginary couple museum"
   },
   {
+    "id": "bluff-extra-21",
+    "prompt": "Things we would put in a tiny emergency comfort kit"
+  },
+  {
+    "id": "bluff-extra-22",
+    "prompt": "Jobs for a very polite dragon"
+  },
+  {
+    "id": "bluff-extra-23",
+    "prompt": "Reasons a neighborhood walk might become legendary"
+  },
+  {
+    "id": "bluff-extra-24",
+    "prompt": "Things we would name a boat that never leaves the lake"
+  },
+  {
+    "id": "bluff-extra-25",
+    "prompt": "Invented holidays worth celebrating in the kitchen"
+  },
+  {
+    "id": "bluff-extra-26",
+    "prompt": "Objects that could be a surprisingly good date planner"
+  },
+  {
+    "id": "bluff-extra-27",
+    "prompt": "Things we would bring to a picnic on another planet"
+  },
+  {
+    "id": "bluff-extra-28",
+    "prompt": "Awards for ordinary acts of teamwork"
+  },
+  {
+    "id": "bluff-extra-29",
+    "prompt": "Places to hide from a very boring robot"
+  },
+  {
+    "id": "bluff-extra-30",
+    "prompt": "Things that make a room feel welcoming"
+  },
+  {
+    "id": "bluff-extra-31",
+    "prompt": "Tiny problems that deserve an unnecessarily grand solution"
+  },
+  {
+    "id": "bluff-extra-32",
+    "prompt": "Names for a café run by our future selves"
+  },
+  {
+    "id": "bluff-extra-33",
+    "prompt": "Things a time traveler would misunderstand about our home"
+  },
+  {
+    "id": "bluff-extra-34",
+    "prompt": "Reasons to take the scenic route"
+  },
+  {
+    "id": "bluff-extra-35",
+    "prompt": "Items for a museum dedicated to good timing"
+  },
+  {
+    "id": "bluff-extra-36",
+    "prompt": "Things to do during a five-minute surprise holiday"
+  },
+  {
+    "id": "bluff-extra-37",
+    "prompt": "Objects that belong in a pocket-sized adventure"
+  },
+  {
+    "id": "bluff-extra-38",
+    "prompt": "Things we could teach a friendly alien about comfort"
+  },
+  {
+    "id": "bluff-extra-39",
+    "prompt": "Ideas for celebrating a plan that changed for the better"
+  },
+  {
     "id": "romance-movies",
     "prompt": "Famous romance movies"
   },
@@ -6638,7 +8854,7 @@ Source: `src/features/session/waveFourGameData.js`.
 ]
 ```
 
-### `PHOTO_FLASHBACK_PROMPTS` (20 entries)
+### `PHOTO_FLASHBACK_PROMPTS` (36 entries)
 
 ```json
 [
@@ -6705,6 +8921,70 @@ Source: `src/features/session/waveFourGameData.js`.
   {
     "id": "photo-extra-16",
     "prompt": "Choose a picture that deserves a handwritten note on the back."
+  },
+  {
+    "id": "photo-extra-17",
+    "prompt": "Choose a photo from a day that went differently than planned. What made it good anyway?"
+  },
+  {
+    "id": "photo-extra-18",
+    "prompt": "Find a picture where someone was paying attention to a small detail."
+  },
+  {
+    "id": "photo-extra-19",
+    "prompt": "Choose a photo that would make a lovely opening frame for a story about us."
+  },
+  {
+    "id": "photo-extra-20",
+    "prompt": "Find a shared picture with an object that has its own backstory."
+  },
+  {
+    "id": "photo-extra-21",
+    "prompt": "Choose a photo that reminds you how we handled a change of plans."
+  },
+  {
+    "id": "photo-extra-22",
+    "prompt": "Pick a picture that captures a kind thing one of us almost forgot to mention."
+  },
+  {
+    "id": "photo-extra-23",
+    "prompt": "Choose a photo that would make a good postcard from an ordinary day."
+  },
+  {
+    "id": "photo-extra-24",
+    "prompt": "Find a photo where the weather became part of the memory."
+  },
+  {
+    "id": "photo-extra-25",
+    "prompt": "Pick a shared picture that feels calmer now than it did when it was taken."
+  },
+  {
+    "id": "photo-extra-26",
+    "prompt": "Choose a photo from a small celebration. What were you proud of?"
+  },
+  {
+    "id": "photo-extra-27",
+    "prompt": "Find a picture that holds a sound you can still remember."
+  },
+  {
+    "id": "photo-extra-28",
+    "prompt": "Choose a photo where you can see a favorite way your partner looks at the world."
+  },
+  {
+    "id": "photo-extra-29",
+    "prompt": "Pick a picture of a place that feels different because you went there together."
+  },
+  {
+    "id": "photo-extra-30",
+    "prompt": "Choose a photo that deserves a caption from future-us."
+  },
+  {
+    "id": "photo-extra-31",
+    "prompt": "Find a picture of a simple moment you would happily make room for again."
+  },
+  {
+    "id": "photo-extra-32",
+    "prompt": "Choose a photo that shows a detail you appreciate more now than you did then."
   },
   {
     "id": "missing-detail",
@@ -6932,7 +9212,7 @@ Source: `src/features/session/moreNightPrompts.js`.
 }
 ```
 
-### `EXTRA_CANVAS_PROMPTS` (18 entries)
+### `EXTRA_CANVAS_PROMPTS` (34 entries)
 
 ```json
 [
@@ -7007,11 +9287,75 @@ Source: `src/features/session/moreNightPrompts.js`.
   {
     "id": "canvas-extra-18",
     "prompt": "A tiny train carrying our favorite snacks"
+  },
+  {
+    "id": "canvas-extra-19",
+    "prompt": "A moonlit greenhouse for two"
+  },
+  {
+    "id": "canvas-extra-20",
+    "prompt": "A map where every path leads to a snack break"
+  },
+  {
+    "id": "canvas-extra-21",
+    "prompt": "A friendly sea monster who runs our favorite café"
+  },
+  {
+    "id": "canvas-extra-22",
+    "prompt": "A tiny parade celebrating a finished chore"
+  },
+  {
+    "id": "canvas-extra-23",
+    "prompt": "A tree that grows notes instead of leaves"
+  },
+  {
+    "id": "canvas-extra-24",
+    "prompt": "A cloud shaped like our next day off"
+  },
+  {
+    "id": "canvas-extra-25",
+    "prompt": "A neighborhood built for rainy afternoons"
+  },
+  {
+    "id": "canvas-extra-26",
+    "prompt": "A lighthouse that guides sleepy people home"
+  },
+  {
+    "id": "canvas-extra-27",
+    "prompt": "A pocket-sized planet with one perfect picnic spot"
+  },
+  {
+    "id": "canvas-extra-28",
+    "prompt": "A museum exhibit about our funniest detour"
+  },
+  {
+    "id": "canvas-extra-29",
+    "prompt": "A train station for people who need a fresh start"
+  },
+  {
+    "id": "canvas-extra-30",
+    "prompt": "A garden where each plant represents a shared hope"
+  },
+  {
+    "id": "canvas-extra-31",
+    "prompt": "A cozy spaceship with room for one more blanket"
+  },
+  {
+    "id": "canvas-extra-32",
+    "prompt": "A bridge between two very different snack opinions"
+  },
+  {
+    "id": "canvas-extra-33",
+    "prompt": "A tiny festival for an achievement nobody else noticed"
+  },
+  {
+    "id": "canvas-extra-34",
+    "prompt": "A friendly robot that remembers our best stories"
   }
 ]
 ```
 
-### `EXTRA_PHOTO_PROMPTS` (16 entries)
+### `EXTRA_PHOTO_PROMPTS` (32 entries)
 
 ```json
 [
@@ -7078,11 +9422,75 @@ Source: `src/features/session/moreNightPrompts.js`.
   {
     "id": "photo-extra-16",
     "prompt": "Choose a picture that deserves a handwritten note on the back."
+  },
+  {
+    "id": "photo-extra-17",
+    "prompt": "Choose a photo from a day that went differently than planned. What made it good anyway?"
+  },
+  {
+    "id": "photo-extra-18",
+    "prompt": "Find a picture where someone was paying attention to a small detail."
+  },
+  {
+    "id": "photo-extra-19",
+    "prompt": "Choose a photo that would make a lovely opening frame for a story about us."
+  },
+  {
+    "id": "photo-extra-20",
+    "prompt": "Find a shared picture with an object that has its own backstory."
+  },
+  {
+    "id": "photo-extra-21",
+    "prompt": "Choose a photo that reminds you how we handled a change of plans."
+  },
+  {
+    "id": "photo-extra-22",
+    "prompt": "Pick a picture that captures a kind thing one of us almost forgot to mention."
+  },
+  {
+    "id": "photo-extra-23",
+    "prompt": "Choose a photo that would make a good postcard from an ordinary day."
+  },
+  {
+    "id": "photo-extra-24",
+    "prompt": "Find a photo where the weather became part of the memory."
+  },
+  {
+    "id": "photo-extra-25",
+    "prompt": "Pick a shared picture that feels calmer now than it did when it was taken."
+  },
+  {
+    "id": "photo-extra-26",
+    "prompt": "Choose a photo from a small celebration. What were you proud of?"
+  },
+  {
+    "id": "photo-extra-27",
+    "prompt": "Find a picture that holds a sound you can still remember."
+  },
+  {
+    "id": "photo-extra-28",
+    "prompt": "Choose a photo where you can see a favorite way your partner looks at the world."
+  },
+  {
+    "id": "photo-extra-29",
+    "prompt": "Pick a picture of a place that feels different because you went there together."
+  },
+  {
+    "id": "photo-extra-30",
+    "prompt": "Choose a photo that deserves a caption from future-us."
+  },
+  {
+    "id": "photo-extra-31",
+    "prompt": "Find a picture of a simple moment you would happily make room for again."
+  },
+  {
+    "id": "photo-extra-32",
+    "prompt": "Choose a photo that shows a detail you appreciate more now than you did then."
   }
 ]
 ```
 
-### `EXTRA_BLUFF_TOPICS` (20 entries)
+### `EXTRA_BLUFF_TOPICS` (39 entries)
 
 ```json
 [
@@ -7165,6 +9573,82 @@ Source: `src/features/session/moreNightPrompts.js`.
   {
     "id": "bluff-extra-20",
     "prompt": "Objects in our imaginary couple museum"
+  },
+  {
+    "id": "bluff-extra-21",
+    "prompt": "Things we would put in a tiny emergency comfort kit"
+  },
+  {
+    "id": "bluff-extra-22",
+    "prompt": "Jobs for a very polite dragon"
+  },
+  {
+    "id": "bluff-extra-23",
+    "prompt": "Reasons a neighborhood walk might become legendary"
+  },
+  {
+    "id": "bluff-extra-24",
+    "prompt": "Things we would name a boat that never leaves the lake"
+  },
+  {
+    "id": "bluff-extra-25",
+    "prompt": "Invented holidays worth celebrating in the kitchen"
+  },
+  {
+    "id": "bluff-extra-26",
+    "prompt": "Objects that could be a surprisingly good date planner"
+  },
+  {
+    "id": "bluff-extra-27",
+    "prompt": "Things we would bring to a picnic on another planet"
+  },
+  {
+    "id": "bluff-extra-28",
+    "prompt": "Awards for ordinary acts of teamwork"
+  },
+  {
+    "id": "bluff-extra-29",
+    "prompt": "Places to hide from a very boring robot"
+  },
+  {
+    "id": "bluff-extra-30",
+    "prompt": "Things that make a room feel welcoming"
+  },
+  {
+    "id": "bluff-extra-31",
+    "prompt": "Tiny problems that deserve an unnecessarily grand solution"
+  },
+  {
+    "id": "bluff-extra-32",
+    "prompt": "Names for a café run by our future selves"
+  },
+  {
+    "id": "bluff-extra-33",
+    "prompt": "Things a time traveler would misunderstand about our home"
+  },
+  {
+    "id": "bluff-extra-34",
+    "prompt": "Reasons to take the scenic route"
+  },
+  {
+    "id": "bluff-extra-35",
+    "prompt": "Items for a museum dedicated to good timing"
+  },
+  {
+    "id": "bluff-extra-36",
+    "prompt": "Things to do during a five-minute surprise holiday"
+  },
+  {
+    "id": "bluff-extra-37",
+    "prompt": "Objects that belong in a pocket-sized adventure"
+  },
+  {
+    "id": "bluff-extra-38",
+    "prompt": "Things we could teach a friendly alien about comfort"
+  },
+  {
+    "id": "bluff-extra-39",
+    "prompt": "Ideas for celebrating a plan that changed for the better"
   }
 ]
 ```
@@ -7870,7 +10354,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "How could we make waiting for difficult news a little gentler together?",
     "Describe your ideal welcome after a tiring journey, from the door to the first drink.",
     "When plans fall through, what helps you feel that the evening is still ours?",
-    "What does useful comfort look like when you are excited but nervous about something new?"
+    "What does useful comfort look like when you are excited but nervous about something new?",
+    "When you feel overloaded, would a smaller plan, a quieter room, or a little company help most?",
+    "What kind of check-in feels kind when you do not yet know what you need?",
+    "Choose one small comfort we could keep ready for a rough evening.",
+    "What helps you feel cared for without having to explain the whole day first?"
   ],
   "small-mercies": [
     "What ordinary thing did I make easier for you lately without realizing it?",
@@ -7883,7 +10371,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Name a small kindness we could offer each other on busy days without adding another task.",
     "What is an everyday favor between us that deserves a better thank-you?",
     "Which of our differences has quietly helped you lately?",
-    "What is a kind thing your partner does for other people that you admire?"
+    "What is a kind thing your partner does for other people that you admire?",
+    "What ordinary thing did we make easier for each other this week?",
+    "Name a moment when you felt included in my thinking, even while we were apart.",
+    "What small kindness would make a busy day feel less like a relay race?",
+    "Which helpful habit between us deserves to become a tiny tradition?"
   ],
   "weather-report": [
     "If your inner weather had a forecast for tomorrow, what would it predict and what might change it?",
@@ -7896,7 +10388,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Which feeling surprised you today like an unexpected change in the weather?",
     "Describe our week as a landscape, including one comfortable place to rest.",
     "What would a gentle change of pace look like for tomorrow?",
-    "If your mood had a weather advisory, what would you want me to know before coming closer?"
+    "If your mood had a weather advisory, what would you want me to know before coming closer?",
+    "Give your attention, energy, and optimism separate forecasts for today.",
+    "What weather would make a good backdrop for the kind of evening you want?",
+    "Is there a feeling you would like me to notice without trying to change it?",
+    "Describe one patch of clear sky you found in an otherwise crowded week."
   ],
   "receipts": [
     "Find a photo of an ordinary day together. Why did that small moment become worth keeping?",
@@ -7909,7 +10405,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Which photo captures a version of us you would like to thank?",
     "Pick a picture with food in it. What else was happening at that table?",
     "Find a photo where one small background detail tells the real story.",
-    "Choose a picture of somewhere ordinary. How did that place become part of us?"
+    "Choose a picture of somewhere ordinary. How did that place become part of us?",
+    "Find a shared photo with a background detail that deserves its own story.",
+    "Choose a picture that captures how the day felt more than how it looked.",
+    "Which photo would you send to future-us as proof that we made time for fun?",
+    "Pick a picture where the best part happened just outside the frame."
   ],
   "future-artifact": [
     "Choose three objects from your life now that future-you should never throw away. Why those three?",
@@ -7922,7 +10422,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Which worn-out object from our lives deserves to be repaired and kept?",
     "Imagine a receipt from our ideal future weekend. What would be listed on it?",
     "What note should we attach to a treasured object so its story is not forgotten?",
-    "If our future home had a drawer for this chapter, what would go inside first?"
+    "If our future home had a drawer for this chapter, what would go inside first?",
+    "Invent a keepsake from a future ordinary Tuesday we would be happy to repeat.",
+    "What small object would help future-us remember how this chapter began?",
+    "Choose a household item to turn into a time capsule, then name its first clue.",
+    "What would we leave in a drawer for ourselves to find after a long year?"
   ],
   "translation": [
     "A small action from you that always translates to “I am on your side” is...",
@@ -7935,7 +10439,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "How do you show that you are proud of someone when a big speech feels awkward?",
     "What little action from me means I remembered you while we were apart?",
     "Finish this translation: when I ask for a quiet evening, I am really hoping for...",
-    "Which kind of check-in feels caring to you without needing an immediate reply?"
+    "Which kind of check-in feels caring to you without needing an immediate reply?",
+    "Translate one of your partner's everyday phrases into the feeling underneath it.",
+    "What does a good apology sound like in your own dialect of care?",
+    "Complete the translation: when I make time for this, I am trying to say...",
+    "Which signal helps you hear encouragement when you are already doubting yourself?"
   ],
   "director-commentary": [
     "Give the director commentary for one tiny moment when you first realized this relationship mattered.",
@@ -7948,7 +10456,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "What would the costume designer notice about a favorite day we spent together?",
     "Describe a quiet moment between us using only what the audience could see and hear.",
     "Give a deleted scene from our week a title and explain why it deserves to return.",
-    "If our next chapter opened with one shot, where would the camera find us?"
+    "If our next chapter opened with one shot, where would the camera find us?",
+    "Add director commentary to a moment when one of you made the other laugh unexpectedly.",
+    "What would the camera catch during our best unplanned five minutes this month?",
+    "Narrate a small act of teamwork as if it were the turning point of a heist film.",
+    "Which quiet scene from our week would you keep in the final cut, and why?"
   ],
   "growth-ring": [
     "What is one way the two of you handle hard conversations better than you used to?",
@@ -7961,7 +10473,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "What would you tell an earlier version of us about taking things at our own pace?",
     "Name a mistake that taught us something useful without becoming our whole story.",
     "What is a shared strength we have built through ordinary repetition?",
-    "Which difference between us do you understand with more kindness now?"
+    "Which difference between us do you understand with more kindness now?",
+    "What conversation became easier because of something we practiced together?",
+    "Name a boundary or preference we understand more clearly now than before.",
+    "Which small change has made our shared routines fit us better?",
+    "What would an earlier version of us be relieved to know about where we are now?"
   ],
   "anchor-memory": [
     "Which shared memory can still calm your nervous system when you replay it slowly?",
@@ -7974,7 +10490,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Remember a moment when we laughed after something went wrong. What broke the tension?",
     "Describe a familiar route that carries a good memory of us.",
     "What is one sentence from a past conversation you still carry with you?",
-    "Choose a peaceful memory and describe where each of us was sitting or standing."
+    "Choose a peaceful memory and describe where each of us was sitting or standing.",
+    "Recall a shared moment that still feels steady when the week gets noisy.",
+    "Which place from our story would you visit for ten quiet minutes tonight?",
+    "What tiny detail from an old conversation still makes you feel understood?",
+    "Choose a memory that feels like a deep breath and tell me where it begins."
   ],
   "gratitude-snapshot": [
     "Take a photo of one ordinary thing near you that you wish your partner could see right now, then explain why.",
@@ -7987,7 +10507,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Choose a color around you and connect it to something you appreciate about us.",
     "Describe an empty space nearby where you wish your partner could sit for a minute.",
     "What unnoticed corner of your day would you like to show me, and why?",
-    "Imagine a before-and-after picture of a day your partner made better. What changes?"
+    "Imagine a before-and-after picture of a day your partner made better. What changes?",
+    "Take a picture of a small detail you noticed today and tell me why it stayed with you.",
+    "Photograph something ordinary that your partner helped make feel like home.",
+    "Capture the light where you are and add one sentence you want to keep from today.",
+    "Show me a corner of your day that you would like us to notice together."
   ],
   "cursed-date-12": [
     "Plan a date using only things found in a grocery store and a parking lot. Make it weirdly excellent.",
@@ -8000,7 +10524,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Our reservation is accidentally at a garden center. Make this the date of the year.",
     "Plan an elegant anniversary using only items from a convenience-store clearance shelf.",
     "Design a date for two people wearing fancy clothes in a very unfancy place.",
-    "We have one bench, two snacks, and a town neither of us knows. What happens next?"
+    "We have one bench, two snacks, and a town neither of us knows. What happens next?",
+    "Plan a date around a vending machine, a long hallway, and one excellent question.",
+    "Create a fancy tasting menu using only snacks from a gas station.",
+    "You have matching raincoats and a closed museum. Make the outing memorable anyway.",
+    "Design a date where every activity is chosen by a coin that keeps landing on its edge."
   ],
   "yelp-review": [
     "Review your partner as if they were a five-star roadside attraction. Be extremely specific.",
@@ -8013,7 +10541,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Review an imaginary business that sells the kind of hugs we like.",
     "Write a customer review of our ability to choose something to watch.",
     "Review your partner as an emergency snack-delivery service during a very long day.",
-    "Describe our inside jokes as a tourist attraction with confusing opening hours."
+    "Describe our inside jokes as a tourist attraction with confusing opening hours.",
+    "Review your partner as a late-night problem-solving desk with unusually good snacks.",
+    "Write a review of our shared calendar as if it were a tiny theme park.",
+    "Rate our ability to turn a wrong turn into an interesting stop, with evidence.",
+    "Review your partner as a personal hype team that occasionally misreads the assignment."
   ],
   "lore-drop": [
     "Turn one completely normal couple habit into an ancient prophecy.",
@@ -8026,7 +10558,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Invent the ancient rivalry between two objects in our imaginary home.",
     "Tell the legend of the first time we successfully chose what to watch.",
     "Explain an ordinary shared habit as if you are a historian from a thousand years in the future.",
-    "Which tiny event from our week would a traveling storyteller exaggerate beyond recognition?"
+    "Which tiny event from our week would a traveling storyteller exaggerate beyond recognition?",
+    "Give one shared routine a secret origin story involving a very small dragon.",
+    "Explain why a familiar object in your home is actually guarding a portal.",
+    "Write the legend of the snack that once saved an entire evening.",
+    "What would a future historian get hilariously wrong about one of our traditions?"
   ],
   "two-truths-one-dream": [
     "Share two real future plans and one impossible dream date. Let your partner find the impossible one.",
@@ -8039,7 +10575,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Share two true things about your ideal day and one invented detail for me to spot.",
     "Give me two real childhood ambitions and one career your younger self never considered.",
     "Describe two real gifts you have received and one dream gift. Let your partner find it.",
-    "Share two genuine places on your wish list and one imaginary destination. Which one did you invent?"
+    "Share two genuine places on your wish list and one imaginary destination. Which one did you invent?",
+    "Name two real places you would revisit and one invented place you would take me.",
+    "Offer two true things you admire about us and one dream you hope we try.",
+    "Share two real tiny luxuries and one impossible luxury for a perfect day.",
+    "Tell two true stories about a favorite meal and invent a third detail for me to spot."
   ],
   "alternate-job": [
     "Give your partner a highly specific job in a fantasy kingdom and defend the appointment.",
@@ -8052,7 +10592,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Which highly specific problem would make someone call your partner as the world expert?",
     "Invent a tiny shop your partner could run brilliantly, including its most popular item.",
     "Give your partner a behind-the-scenes job on the film of our lives.",
-    "If we ran a radio station for one day, what would each of our shows be called?"
+    "If we ran a radio station for one day, what would each of our shows be called?",
+    "Hire your partner to run one department in a hotel for time travelers.",
+    "What would your partner teach in a class for people learning to be excellent neighbors?",
+    "Give each of us a role in a tiny observatory that studies lost socks.",
+    "Invent a job title for the skill your partner uses when everyone else is flustered."
   ],
   "apocalypse-role": [
     "The power is out for a week. Assign each of you one useful role and one deeply unnecessary role.",
@@ -8065,7 +10609,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "We must turn an abandoned cinema into a home. What does each of us tackle first?",
     "The town has lost the ability to make decisions. Which tiny decision do we each take charge of?",
     "We have to lead a caravan of very dramatic cats. Divide the responsibilities.",
-    "Our island needs one useful invention and one morale-boosting luxury. Who makes which?"
+    "Our island needs one useful invention and one morale-boosting luxury. Who makes which?",
+    "The town's clocks all stop at once. What does each of us organize first?",
+    "We have to guide a group of confused tourists through a power outage. Divide the jobs.",
+    "Pick one practical task and one morale task for our two-person rescue crew.",
+    "Our shelter has room for one useful tool and one comfort item. Who chooses each?"
   ],
   "pet-peeve-love-letter": [
     "Deliver a dramatic acceptance speech thanking your partner for their most lovable annoying habit.",
@@ -8078,7 +10626,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Give one of our recurring tiny debates a ceremonial opening statement.",
     "Write a love note to the way we are both a little inconvenient sometimes.",
     "Nominate one harmless habit for a lifetime achievement award and read the citation.",
-    "Turn a small difference in our routines into an affectionate two-line poem."
+    "Turn a small difference in our routines into an affectionate two-line poem.",
+    "Write a loving award citation for a harmless habit that makes you laugh.",
+    "Turn one recurring household debate into an affectionate weather alert.",
+    "What small quirk would you list as a premium feature in your partner's brochure?",
+    "Write a peace treaty between two of our routines, with one silly ceremonial clause."
   ],
   "wikipedia-us": [
     "Write the section heading for the most chaotic era of your relationship and summarize it in one sentence.",
@@ -8091,7 +10643,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Invent a footnote explaining one phrase that outsiders never understand.",
     "Write the Geography section describing our most frequently visited places.",
     "Give a shared adventure a historical name and a one-sentence summary.",
-    "What would the References section cite as evidence that we make a good team?"
+    "What would the References section cite as evidence that we make a good team?",
+    "Draft the section on our unofficial snack-related achievements.",
+    "What belongs in the footnotes of our shared history because only we would understand it?",
+    "Write a two-sentence entry about a small tradition that quietly became important.",
+    "Name the chapter historians would call The Year We Finally Figured Out..."
   ],
   "theme-song": [
     "Choose the song that should play when the two of you enter a room this week. Explain the choreography.",
@@ -8104,7 +10660,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Write the chorus of a theme song for our least glamorous shared chore.",
     "Pick a song for the walk home after a really good date. What part would we sing?",
     "Our relationship becomes a cooking show. Describe its opening theme.",
-    "Choose an unexpectedly dramatic song for a very small victory we recently shared."
+    "Choose an unexpectedly dramatic song for a very small victory we recently shared.",
+    "Choose the music for the moment we successfully finish a boring task together.",
+    "Invent one lyric for our current chapter, then pick the instrument that carries it.",
+    "What song would play over a montage of our best tiny victories this month?",
+    "Pick a gentle closing theme for tonight and tell me what the final shot shows."
   ],
   "villain-origin": [
     "Invent the minor inconvenience that turns your partner into a glamorous supervillain.",
@@ -8117,7 +10677,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "What would your partner demand in exchange for returning all the missing teaspoons?",
     "Invent a hero whose only power can defeat our most ridiculous villain plan.",
     "Write the apology our villain duo sends after accidentally improving the town.",
-    "What is the one wholesome hobby our villain characters refuse to give up?"
+    "What is the one wholesome hobby our villain characters refuse to give up?",
+    "Our villain duo is defeated by one inconvenient household rule. What is it?",
+    "Design a dramatic lair with one practical feature for tired people.",
+    "Write the villain's first decree after discovering the world's last good pastry.",
+    "What kind act would give our fearsome characters an unexpectedly wholesome reputation?"
   ],
   "replay-favorite-kiss": [
     "Which almost-kiss or quick goodbye kiss deserves a slower replay, and what made it stay with you?",
@@ -8130,7 +10694,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Which ordinary hello would you turn into an unhurried reunion?",
     "What song, sound, or bit of weather belongs in the background of a kiss you remember?",
     "Imagine recreating a sweet moment with none of the original scenery. What would still matter?",
-    "What would your ideal goodnight kiss say without using any words?"
+    "What would your ideal goodnight kiss say without using any words?",
+    "What made a small affectionate moment feel especially welcome that day?",
+    "Describe a reunion you would like to make unhurried, even if the setting changes.",
+    "Which detail around a favorite kiss do you remember more clearly than you expected?",
+    "Imagine a quiet hello after a long day. What would help it feel like arrival?"
   ],
   "wanted-list": [
     "What is one way your partner pays attention that makes you feel unmistakably chosen?",
@@ -8143,7 +10711,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "What detail do you love it when I remember without being reminded?",
     "How would you like me to celebrate an achievement that feels small to everyone else?",
     "What makes a message feel personal to you rather than just a routine check-in?",
-    "Describe a moment when your partner made room for your interests, even if they were not their own."
+    "Describe a moment when your partner made room for your interests, even if they were not their own.",
+    "What invitation makes you feel that I want your company, not just your help?",
+    "Which part of your day would you like me to ask about more often?",
+    "How do you like to be included when a plan is still taking shape?",
+    "What kind of praise feels most like being seen for who you are?"
   ],
   "slow-morning": [
     "Design a no-alarm morning together using five small details from waking up through breakfast.",
@@ -8156,7 +10728,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Plan a relaxed breakfast using three things already in your kitchen.",
     "Imagine our ideal winter morning. What keeps us from rushing?",
     "What small preparation tonight could give us a gentler morning tomorrow?",
-    "Write a postcard from a lazy morning we might share ten years from now."
+    "Write a postcard from a lazy morning we might share ten years from now.",
+    "Choose the view, first drink, and no-rush activity for a morning we could share.",
+    "What tiny preparation tonight would make tomorrow start more gently?",
+    "Plan a slow morning where one of us wakes early and the other needs extra time.",
+    "Describe the most comforting ten minutes between waking up and getting moving."
   ],
   "confidence-fit": [
     "Describe the version of your partner who walks into a room already knowing they look incredible.",
@@ -8169,7 +10745,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "What would you wear on a date where feeling like yourself mattered more than dressing up?",
     "Describe a tiny getting-ready ritual that helps your confidence arrive.",
     "If we each picked one accessory for the other, what would we choose and why?",
-    "What compliment about your style would feel especially good to hear?"
+    "What compliment about your style would feel especially good to hear?",
+    "Choose an outfit for your partner's ordinary-day victory lap and name the soundtrack.",
+    "What detail helps you feel most like yourself when you enter a new room?",
+    "Describe a style choice your partner makes that feels unmistakably theirs.",
+    "What would you tell your partner to wear for a day they deserve to feel celebrated?"
   ],
   "whisper-line": [
     "You get one sentence in your partner’s ear before a crowded room goes quiet. What do you say?",
@@ -8182,7 +10762,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "We are pretending to be strangers at a party. What is your first quiet line to me?",
     "What one-sentence invitation would make an ordinary evening feel like a secret date?",
     "Choose a line for the moment we sneak away from a noisy gathering to get some air.",
-    "What could you whisper during a dull errand that would make your partner grin?"
+    "What could you whisper during a dull errand that would make your partner grin?",
+    "Write a six-word invitation for a quiet break together.",
+    "What would you whisper to make a long errand feel like a secret adventure?",
+    "Give your partner one soft sentence to carry into a busy room.",
+    "Choose a whispered line for the moment the two of you finally get a little quiet."
   ],
   "scent-memory": [
     "Build the scent of a favorite shared memory from three notes: something warm, something fresh, and something unexpected.",
@@ -8195,7 +10779,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "What smell would you hope to notice first when arriving at our ideal weekend getaway?",
     "Choose a familiar scent and tell me a story about it that I might not know.",
     "If a shared meal had a scent-based postcard, what would it remind us of?",
-    "What three scents would make a place feel like home to you?"
+    "What three scents would make a place feel like home to you?",
+    "Name three smells that would recreate a favorite shared afternoon.",
+    "What scent would you put in a tiny bottle labeled Home For A Minute?",
+    "Describe a place from your past through one smell, one sound, and one color.",
+    "Choose a familiar smell that would make a future trip feel instantly welcoming."
   ],
   "favorite-way-held": [
     "What kind of hug do you want when you need courage, and how is it different from a celebration hug?",
@@ -8208,7 +10796,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "How could we make a hug feel like a question you are free to answer?",
     "What is the difference between the comfort you want before a challenge and after it?",
     "Imagine a chilly evening outside. What small affectionate gesture sounds nicest?",
-    "What should I know about when you prefer company nearby without being touched?"
+    "What should I know about when you prefer company nearby without being touched?",
+    "What kind of closeness feels good when you want comfort but not a conversation?",
+    "How can we make affection easy to accept, adjust, or decline in the moment?",
+    "Describe a comfortable way to sit near each other during a quiet evening.",
+    "What small gesture helps you feel grounded after a stressful transition?"
   ],
   "look-you-love": [
     "What expression crosses your partner’s face right before they laugh for real?",
@@ -8221,7 +10813,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Which expression of yours do you think I would recognize from across a busy room?",
     "What does your partner look like when they feel completely at ease?",
     "Describe the face your partner makes when a favorite meal arrives.",
-    "What expression would you put on a tiny portrait of your partner, and why?"
+    "What expression would you put on a tiny portrait of your partner, and why?",
+    "What expression tells you your partner is enjoying a moment but trying to play it cool?",
+    "Describe the look your partner gets when they are proud of something they made.",
+    "Which tiny expression of yours would your partner recognize from across a room?",
+    "What does your partner's relaxed face look like when there is nowhere else to be?"
   ],
   "secret-admiration": [
     "What quality in your partner has become more attractive the longer you have known them?",
@@ -8234,7 +10830,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "What do you admire about how your partner approaches something they are still learning?",
     "Which small act of courage have you noticed in your partner lately?",
     "What is something your partner cares about that has helped you see it differently?",
-    "Finish this sentence: I hope you know how much I admire the way you..."
+    "Finish this sentence: I hope you know how much I admire the way you...",
+    "What quiet skill of your partner makes daily life better for people around them?",
+    "Name a time your partner kept trying after nobody was watching.",
+    "What value does your partner show through an ordinary choice?",
+    "Which part of your partner's character do you hope they give themselves more credit for?"
   ],
   "rewind-touch": [
     "Replay one tiny touch that made a public moment feel private for a second.",
@@ -8247,7 +10847,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "What small greeting could we make our own without needing a big occasion?",
     "What is a tiny gesture you would choose for wishing your partner good luck?",
     "Recall a time when sitting close was more comforting than finding the right words.",
-    "Imagine a quiet reunion at a station. What is the first gentle gesture you would offer?"
+    "Imagine a quiet reunion at a station. What is the first gentle gesture you would offer?",
+    "Which small affectionate gesture helps you shift from busy mode to together mode?",
+    "Describe a moment when sitting shoulder to shoulder felt like enough.",
+    "What touch-based greeting feels welcome after you have both been away?",
+    "Choose a gentle everyday gesture you would like to remember to offer more often."
   ],
   "postcard-next-year": [
     "Write two sentences to us one year from now about something ordinary you hope we still enjoy.",
@@ -8260,7 +10864,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Tell next-year us one thing you hope they have made more time for.",
     "Describe a little pleasure from today that you hope still exists in our lives in twelve months.",
     "Leave future-us a gentle reminder about taking life at our own pace.",
-    "Write a two-sentence toast for the day we read this note together a year from now."
+    "Write a two-sentence toast for the day we read this note together a year from now.",
+    "Write from one year ahead about a small routine you are glad you kept.",
+    "Send future-us a postcard from a place we have not visited yet.",
+    "What ordinary thing do you hope still makes us laugh next year?",
+    "Write one promise to future-us that leaves room for life to change the plan."
   ],
   "map-pin-wish": [
     "Imagine a pin on a map of your hometown. Where would you take me first, and why?",
@@ -8273,7 +10881,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Imagine a pin labeled No plans needed. Where is it, and what do we do there?",
     "Pick a meeting point halfway between our imaginary dream destinations. Describe the compromise.",
     "What place would you choose for watching the sun come up together?",
-    "Place an imaginary pin somewhere ordinary that could become special with the right company."
+    "Place an imaginary pin somewhere ordinary that could become special with the right company.",
+    "Pin a place for a ten-minute pause we could take together this month.",
+    "Choose a nearby spot where we could celebrate an ordinary win.",
+    "Mark a place you would like to show your partner through your own eyes.",
+    "Pick a destination for a gentle walk with no goal except noticing things."
   ],
   "house-rules": [
     "Invent a house rule for rainy Sundays that protects our right to be wonderfully unproductive.",
@@ -8286,7 +10898,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Create a house rule that allows a spontaneous tiny celebration on an ordinary day.",
     "What harmless behavior earns the title of Household Hero for the evening?",
     "Write the rule posted beside a secret cupboard full of emergency treats.",
-    "Invent a house rule our guests would find baffling but we would understand immediately."
+    "Invent a house rule our guests would find baffling but we would understand immediately.",
+    "Write a house rule for making plans when both of us are low on energy.",
+    "What rule would protect a little unstructured time in our week?",
+    "Invent a playful rule for choosing the next shared snack.",
+    "Draft one kind rule for pausing a conversation and returning to it later."
   ],
   "unsent-draft": [
     "What small compliment have you thought about giving me but not found the moment for?",
@@ -8299,7 +10915,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Share an appreciation that would have made a past conversation feel more complete.",
     "What would you text me from the queue at a shop if the goal were simply to make me smile?",
     "Write a kind message to us from the version of you who sometimes overthinks sending it.",
-    "What ordinary part of today deserved a quick thinking-of-you message?"
+    "What ordinary part of today deserved a quick thinking-of-you message?",
+    "Write the first sentence of something you have wanted to say but have not found the moment for.",
+    "What thank-you would you put in a draft and polish later?",
+    "Leave your partner an unfinished sentence they can answer when ready.",
+    "Write a note to your past self about what you needed from us then."
   ],
   "shared-seed": [
     "Imagine planting one tiny intention for us this week. What would help it grow?",
@@ -8312,7 +10932,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Pick a gardening metaphor for a habit we would like to care for more gently.",
     "What is already growing between us that we sometimes forget to notice?",
     "Imagine our first little harvest from a week of kindness. What do we gather?",
-    "What would a sign beside our shared seed remind us on a day when progress feels slow?"
+    "What would a sign beside our shared seed remind us on a day when progress feels slow?",
+    "Choose one small thing we can tend together this week, even from different places.",
+    "What shared habit would you like to water with five relaxed minutes?",
+    "Pick a tiny hope for our next chapter and name one gentle first step.",
+    "What would help our shared plans grow without turning them into pressure?"
   ],
   "build-a-cult": [
     "Invent a silly secret society devoted to our favorite snack. Give it a greeting and a hat.",
@@ -8325,7 +10949,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Create a recruitment poster for our imaginary order of excellent snack decisions.",
     "Our shared quirk needs a crest, a motto, and an official beverage. Choose all three.",
     "Invent a club tradition that turns one boring weekly task into a tiny ceremony.",
-    "What completely optional vow would members of our very unserious society make?"
+    "What completely optional vow would members of our very unserious society make?",
+    "Invent a ceremonial greeting for people who understand our favorite inside joke.",
+    "Name the tiny object our imaginary society treats as a symbol of good teamwork.",
+    "Write a friendly membership rule that is really just an excuse to do something fun.",
+    "What annual festival would our household mythology celebrate?"
   ],
   "conspiracy-us": [
     "Make the case that a tiny coincidence from our week was arranged by romantic pigeons.",
@@ -8338,7 +10966,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Our pets or houseplants are running a matchmaking agency. What is your evidence?",
     "Choose an inside joke and explain why it must be a coded message from future-us.",
     "What suspicious pattern connects our best ordinary evenings?",
-    "Invent the least believable explanation for why we make such a good team."
+    "Invent the least believable explanation for why we make such a good team.",
+    "Invent a harmless conspiracy explaining why we keep choosing the same comfort show.",
+    "What secret pattern might a detective notice in our snack choices?",
+    "Build a playful theory about how one of our routines became tradition.",
+    "What everyday coincidence would our fictional investigators dramatically connect?"
   ],
   "bad-advice": [
     "Give terrible advice for choosing dinner when both of us say we do not mind.",
@@ -8351,7 +10983,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Solve the imaginary problem of having too many snacks in the worst possible way.",
     "Offer an absurd productivity tip for a couple who would rather take a nap.",
     "Give the worst possible advice for keeping a very small plant alive in an imaginary house.",
-    "Invent a useless relationship tip from a self-help book written by a confused raccoon."
+    "Invent a useless relationship tip from a self-help book written by a confused raccoon.",
+    "Give intentionally terrible advice for choosing a movie, then reveal the useful advice hiding inside.",
+    "What is the worst possible way to prepare for a calm weekend together?",
+    "Offer bad advice for remembering a special date, followed by the kind version.",
+    "Invent a ridiculous rule for handling a minor household mystery."
   ],
   "nudge-wars": [
     "Imagine leaving a tiny rubber duck on my board. What encouraging message comes with it?",
@@ -8364,7 +11000,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Invent an imaginary cactus with a surprisingly affectionate message attached.",
     "Leave me a pretend clue for finding a very small treasure. What is the treasure?",
     "Design the least intimidating challenge you could leave beside my piece.",
-    "What imaginary surprise would say I know exactly what kind of day you have had?"
+    "What imaginary surprise would say I know exactly what kind of day you have had?",
+    "Send a tiny nudge that says I am thinking of you without requiring a reply.",
+    "Choose a harmless symbol that could mean time for a two-minute break.",
+    "What friendly reminder would make an ordinary afternoon feel more shared?",
+    "Invent a low-pressure signal for I saved you the last good snack."
   ],
   "sound-capsule": [
     "Describe seven seconds of sound that would transport me to a place you love.",
@@ -8377,7 +11017,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "What would the soundtrack to our shared laugh sound like without using music?",
     "Build a tiny sound capsule from a familiar voice, a background noise, and a moment of quiet.",
     "Describe a sound I would recognize immediately even if I could not see you.",
-    "Imagine leaving a gentle goodnight sound on the board. What would it be?"
+    "Imagine leaving a gentle goodnight sound on the board. What would it be?",
+    "Record a sound from your day that your partner might recognize without seeing it.",
+    "Capture ten seconds of the quiet where you are and add what you were thinking about.",
+    "Make a tiny audio postcard from a place you would like to revisit together.",
+    "What sound would you save to remember this season of ordinary life?"
   ],
   "flirt-resume": [
     "Write the opening line of your application for the position of My Favorite Distraction.",
@@ -8390,7 +11034,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "What is one flirting skill you would like to practice on our next date?",
     "Write a personal statement that begins: I bring enthusiasm, excellent company, and...",
     "What would your partner put in the Strengths section of your flirt resume?",
-    "Pitch yourself as a companion for an extremely ordinary errand that could become a date."
+    "Pitch yourself as a companion for an extremely ordinary errand that could become a date.",
+    "List one charming skill you bring to a shared evening and one you are still learning.",
+    "Write a playful headline for your partner's most attractive everyday talent.",
+    "What would your references say about the way you make someone feel welcome?",
+    "Add one oddly specific qualification for being an excellent date-night teammate."
   ],
   "what-miss-today": [
     "What is one tiny part of sharing a room with me that you would welcome right now?",
@@ -8403,7 +11051,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Which routine feels most different when we are not doing it together?",
     "What is one thing you would point out to me if I were sitting beside you now?",
     "What small shared pleasure would you like us to make time for soon?",
-    "Describe the place you would save for me next to you today."
+    "Describe the place you would save for me next to you today.",
+    "What small part of being together would you choose for a quick replay today?",
+    "Which sound from your partner's day would you be happiest to hear right now?",
+    "Name something ordinary you look forward to doing side by side again.",
+    "What helps missing each other feel like anticipation instead of just distance?"
   ],
   "date-that-never-ends": [
     "Our date begins at sunrise with no schedule. Describe the first three turns we take.",
@@ -8416,7 +11068,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Describe a wandering date in a city where neither of us knows the streets.",
     "Imagine a date with no purchases, no appointments, and a very comfortable pace.",
     "What would make us decide to keep an ordinary afternoon together going into the evening?",
-    "Write the final scene of a date that gently becomes the next morning over breakfast."
+    "Write the final scene of a date that gently becomes the next morning over breakfast.",
+    "Design a date with a built-in pause where either of you can change the plan.",
+    "What would we do if a favorite evening had one extra unhurried hour?",
+    "Build a date around one good view, one shared snack, and no schedule afterward.",
+    "Invent a date that can be enjoyed in short pieces across a busy week."
   ],
   "after-hours-tile": [
     "Describe the kind of quiet company you would welcome at the end of tonight.",
@@ -8429,7 +11085,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Choose one small comfort for an imaginary midnight kitchen visit together.",
     "Write a quiet invitation to sit beside you with no need to entertain each other.",
     "What part of yourself do you find easier to share when the evening slows down?",
-    "Imagine a peaceful late-night walk together. What do we notice that daytime hides?"
+    "Imagine a peaceful late-night walk together. What do we notice that daytime hides?",
+    "Choose a gentle way to mark the end of a busy day when the timing works for both of us.",
+    "What small ritual helps you switch from doing things to resting together?",
+    "Name a quiet sign that says I would enjoy a little company tonight.",
+    "Build a short end-of-day ritual with an easy skip option for tired nights."
   ],
   "landing-lights": [
     "Choose one thing from today to set down before we spend a few quiet minutes together.",
@@ -8442,7 +11102,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Choose a sound, a drink, and a comfortable place for our end-of-day landing.",
     "What would you like us to leave outside the door of this evening for a little while?",
     "Imagine meeting at our home tile after separate adventures. What do you tell me first?",
-    "What simple goodnight ritual could we keep even when our schedules do not match?"
+    "What simple goodnight ritual could we keep even when our schedules do not match?",
+    "Pick a shared song or phrase that could become our signal for winding down.",
+    "What would make a goodnight feel connected even when our schedules do not match?",
+    "Choose one detail to include in a calm bedtime check-in from different places.",
+    "Design a two-minute landing ritual that works on nights when words are scarce."
   ],
   "rose-thorn-seed": [
     "Share one small win, one lingering worry, and one gentle intention for tomorrow.",
@@ -8455,7 +11119,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Name something that made you laugh, something that tired you, and something you are looking forward to.",
     "Give this chapter of us a rose, a thorn, and a seed using one sentence for each.",
     "Share one thing to keep doing, one to approach more gently, and one small experiment for us.",
-    "What nourished you today, what drained you, and what might restore a little energy tomorrow?"
+    "What nourished you today, what drained you, and what might restore a little energy tomorrow?",
+    "Name one small good thing, one snag, and one possibility you want to carry forward.",
+    "What would you like your partner to know about the part of today that felt uneven?",
+    "Choose a tiny bright spot from today and a small thing you hope grows tomorrow.",
+    "What seed of an idea would you like us to revisit when there is more room?"
   ],
   "ordinary-treasure": [
     "Which everyday sound from a shared day would you put in a tiny treasure box?",
@@ -8468,7 +11136,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Which ordinary journey would you happily take together again?",
     "What is a little kindness between us that has become so familiar you almost overlook it?",
     "Choose a shared moment with no special occasion and tell me why you kept it.",
-    "What detail from today might become a treasure if we remember to notice it?"
+    "What detail from today might become a treasure if we remember to notice it?",
+    "What everyday object has quietly become part of our story?",
+    "Choose a tiny routine you would keep if we had to simplify the week.",
+    "What ordinary sound or smell would you save as a reminder of home?",
+    "Name a small moment from this month you would put behind glass for one day."
   ],
   "invisible-backpack": [
     "Which unfinished thought has been taking up more space than it deserves lately?",
@@ -8481,7 +11153,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Which expectation would you like permission to hold a little more loosely?",
     "What is a kind question I could ask when you seem to be carrying a lot?",
     "Describe one way we can share the weight of an ordinary busy day.",
-    "What would feeling ten percent less stretched look like for you tonight?"
+    "What would feeling ten percent less stretched look like for you tonight?",
+    "What responsibility are you carrying that I might not see from the outside?",
+    "Would it help more if I listened, helped with one task, or simply stayed nearby?",
+    "Name one thing in your backpack that can wait until tomorrow.",
+    "What could we take out of the load together without needing to solve everything?"
   ],
   "gentle-signal": [
     "Choose a tiny phrase that means I have room to listen if you want company.",
@@ -8494,7 +11170,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "What brief message would reassure you that a quiet reply is not a lack of affection?",
     "Create a phrase for I would love to share something good when you have a minute.",
     "What gentle opening could help us return to a conversation we left unfinished?",
-    "Choose a small check-in that leaves room for either yes, later, or not today."
+    "Choose a small check-in that leaves room for either yes, later, or not today.",
+    "Choose a short phrase that means I want to reconnect when you have room.",
+    "What signal could help us pause a tense moment without making either person wrong?",
+    "Invent a kind check-in that makes no demand for an immediate answer.",
+    "What would a clear, low-pressure invitation to repair sound like in your words?"
   ],
   "five-minute-tradition": [
     "Design a five-minute reunion ritual for days when we have been in different places.",
@@ -8507,7 +11187,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Create a five-minute tradition built around a song we both enjoy.",
     "What short routine could make a Sunday evening feel a little more welcoming?",
     "Design a five-minute adventure that starts at the nearest doorway.",
-    "Invent a tradition with a smaller version for days when we have only one minute."
+    "Invent a tradition with a smaller version for days when we have only one minute.",
+    "Invent a five-minute tradition for the start of a weekend together.",
+    "What repeatable ritual could fit between finishing work and making dinner?",
+    "Choose one tiny thing we could celebrate on the same day each month.",
+    "Design a tradition small enough to keep even when the week gets messy."
   ],
   "museum-of-us": [
     "Design a visiting exhibition about a place we both love, using three objects you would borrow.",
@@ -8520,7 +11204,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "What belongs in the museum gift shop that visitors would find puzzling but we would love?",
     "Design a temporary exhibition about our funniest shared habit.",
     "Write a museum label for a place we cannot physically bring into the collection.",
-    "What would you put in a small display called The Beginning of This Chapter?"
+    "What would you put in a small display called The Beginning of This Chapter?",
+    "Choose an everyday object for an exhibit called We Figured It Out Together.",
+    "What would the label say beside a receipt, ticket, or note from our story?",
+    "Invent a quiet room in our museum where visitors can rest before the next exhibit.",
+    "Which ordinary object deserves the most dramatic spotlight in our shared collection?"
   ],
   "wrong-answers-only": [
     "Why do we take so long to choose dinner? Wrong answers only.",
@@ -8533,7 +11221,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "What is the true meaning of our favorite inside joke? Answers must be spectacularly wrong.",
     "Why are we so qualified to run an imaginary tiny kingdom? Give terrible evidence.",
     "What is our couple superpower? Invent the least useful possible option.",
-    "Explain why an ordinary household object is obviously our relationship coach."
+    "Explain why an ordinary household object is obviously our relationship coach.",
+    "Why did we really take the scenic route to the kitchen? Wrong answers only.",
+    "Invent the official reason our favorite snack is missing from the cupboard.",
+    "What extremely suspicious hobby do we secretly share?",
+    "Give a ridiculous explanation for why our ordinary Tuesday made the history books."
   ],
   "couple-mascot": [
     "Invent a mascot for our rainy-day plans, including its name and most impractical accessory.",
@@ -8546,7 +11238,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "What advice would a mascot based on our best shared habit give us tonight?",
     "Choose an animal, an outfit, and a favorite snack for our weekend-adventure mascot.",
     "Our mascot is applying for a job. What does its reference from us say?",
-    "Design an emblem featuring our mascot that we would put on an imaginary club jacket."
+    "Design an emblem featuring our mascot that we would put on an imaginary club jacket.",
+    "Create a mascot that represents how we recover when a plan goes sideways.",
+    "What tiny creature would cheer us on during a week full of errands?",
+    "Give our mascot one helpful power and one extremely inconvenient habit.",
+    "Choose a catchphrase our mascot uses when we remember to be a team."
   ],
   "tiny-shark-tank": [
     "Pitch an unnecessary gadget that would settle our imaginary blanket disputes.",
@@ -8559,7 +11255,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Sell us an extremely overengineered way to leave each other a nice note.",
     "Invent a date-planning device with one brilliant feature and one obvious flaw.",
     "Pitch a travel accessory designed specifically for the two of us.",
-    "Our imaginary company needs a flagship product for cozy evenings. Convince your partner to invest."
+    "Our imaginary company needs a flagship product for cozy evenings. Convince your partner to invest.",
+    "Pitch a tiny invention that would make one shared chore more pleasant.",
+    "Sell your partner on a five-minute adventure with a very modest budget.",
+    "Invent a product for people who want to leave a party kindly and on time.",
+    "Make a one-minute pitch for a snack-saving device our home desperately needs."
   ],
   "plot-twist": [
     "Retell a shared journey with one invented passenger. Can your partner spot the addition?",
@@ -8572,7 +11272,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Describe a real place we have visited with one extra room that never existed.",
     "Tell the story of a good evening while changing one line of dialogue. Can I guess which?",
     "Give a shared memory a different ending and let your partner find where reality changed.",
-    "Retell an inside-joke origin with one fake witness. Let your partner investigate."
+    "Retell an inside-joke origin with one fake witness. Let your partner investigate.",
+    "Tell a short version of a shared memory with one detail changed. Can your partner spot it?",
+    "What harmless event from our week would make the best surprise reveal?",
+    "Add a gentle plot twist to the story of how we chose our favorite place.",
+    "Which small decision in our story had a sweeter result than expected?"
   ],
   "soundtrack-shuffle": [
     "Choose a song for getting ready, one for the journey, and one for the ride home from a date.",
@@ -8585,7 +11289,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Build the three-song score for our relationship as a wonderfully low-budget film.",
     "Pick songs for a quiet morning, a spontaneous afternoon, and a long conversation after dark.",
     "Choose a track for each of us and a third that sounds like us together.",
-    "Make a three-song soundtrack for our imaginary home: the doorway, the kitchen, and the sofa."
+    "Make a three-song soundtrack for our imaginary home: the doorway, the kitchen, and the sofa.",
+    "Choose one song for the chapter we are in and one for the chapter we hope to enter.",
+    "Build a three-song soundtrack for an ordinary errand that becomes a mini adventure.",
+    "What song would help us slow down after a day that moved too fast?",
+    "Pick an instrumental theme for the small ritual we want to keep."
   ],
   "emoji-forecast": [
     "Predict our ideal weekend using five emoji, then explain the one your partner is least likely to guess.",
@@ -8598,7 +11306,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Use five emoji to describe what a wonderfully lazy day together would contain.",
     "Give our current chapter a five-emoji title sequence and explain your casting choices.",
     "Choose five emoji for an evening that starts badly and ends sweetly. What happens?",
-    "Send future-us a forecast in five emoji for something you hope we will try together."
+    "Send future-us a forecast in five emoji for something you hope we will try together.",
+    "Send three emojis for the kind of evening you would welcome, then explain one of them.",
+    "Predict tomorrow with an emoji forecast and one small suggestion for bringing sunshine.",
+    "Choose an emoji for what you need, one for what you can offer, and one for our shared mood.",
+    "Make a playful forecast for our next date and include one possible plot twist."
   ],
   "closer-than-words": [
     "What kind of quiet company makes you feel especially understood?",
@@ -8611,7 +11323,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "What could we do for a minute together when neither of us has words left?",
     "Which small sign tells you that your partner is fully present with you?",
     "What affectionate habit would you like us to notice more deliberately?",
-    "Describe a moment when silence between us felt comfortable rather than empty."
+    "Describe a moment when silence between us felt comfortable rather than empty.",
+    "What low-key invitation helps you feel close without needing a big conversation?",
+    "Choose a comfortable way to share space when one of us is quiet.",
+    "What small act of attention makes you feel like we are on the same side?",
+    "Describe a moment when simply doing the same thing nearby felt connecting."
   ],
   "date-trailer": [
     "Write a trailer for a date that begins with a shared umbrella and a very small mystery.",
@@ -8624,7 +11340,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Pitch a date trailer with one spectacular promise that costs absolutely nothing.",
     "Write a trailer for a sequel to a date we would happily revisit.",
     "Tease a spontaneous date using three quick scenes and one unanswered question.",
-    "Write a trailer for our ideal slow evening as if it were the adventure of a lifetime."
+    "Write a trailer for our ideal slow evening as if it were the adventure of a lifetime.",
+    "Write a dramatic trailer line for a very ordinary date we could actually do this week.",
+    "Describe the opening shot, the snack, and the surprise cameo in our next outing.",
+    "Give a title to an evening with no reservations and one excellent detour.",
+    "Pitch a cozy date in three scenes, ending with a reason to make a sequel."
   ],
   "favorite-detail": [
     "What is a small detail in how I speak that you think you would recognize anywhere?",
@@ -8637,7 +11357,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "What is a detail about me that you first overlooked and now find endearing?",
     "Which little expression, phrase, or gesture would you include in a portrait of us?",
     "What tiny sign tells you that I am having a particularly good day?",
-    "Name one small detail you would point out if someone asked what makes me me."
+    "Name one small detail you would point out if someone asked what makes me me.",
+    "Name a small detail your partner pays attention to that makes shared life smoother.",
+    "What is something your partner does with care even when nobody praises it?",
+    "Choose a detail in your partner's way of thinking that you hope they keep.",
+    "What ordinary moment recently showed you a side of your partner you appreciate?"
   ],
   "green-light-tonight": [
     "Would a sweet message, a little flirting, quiet company, or space feel nicest tonight? You can choose none.",
@@ -8650,7 +11374,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Choose a small way we could show care tonight that asks very little of either of us.",
     "Would you welcome a playful question, a tender one, or a change of subject right now?",
     "What is one gentle way to ask whether you are in the mood for closeness?",
-    "What could an especially considerate goodnight look like for you tonight?"
+    "What could an especially considerate goodnight look like for you tonight?",
+    "Offer one invitation for tonight and make the easiest possible pass feel welcome too.",
+    "What kind of closeness sounds good, maybe, or not today? Share only what feels useful.",
+    "Name one small thing you would enjoy together and one alternative if energy changes.",
+    "What is a clear way to ask for connection while leaving room for either answer?"
   ],
   "chemistry-recipe": [
     "Write a recipe for our perfect ordinary evening, including one ingredient that cannot be bought.",
@@ -8663,7 +11391,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Describe our teamwork as a recipe that somehow works despite the unusual combination.",
     "Invent a cozy-night recipe with a generous helping of something your partner does well.",
     "Write a warning label for a recipe containing too much of our shared sense of humor.",
-    "What are the essential ingredients in a reunion that feels like us?"
+    "What are the essential ingredients in a reunion that feels like us?",
+    "Write a recipe for a good shared evening with one ingredient each of you contributes.",
+    "What is the secret seasoning that makes your teamwork feel like yours?",
+    "Mix one part silliness, one part comfort, and one part surprise into a date idea.",
+    "Which ingredient would you add when we need a reset, and which can wait?"
   ],
   "doorstep-scene": [
     "Write the first three lines of a reunion scene on a rainy evening, with a familiar bag by the door.",
@@ -8676,7 +11408,11 @@ Source: `src/features/session/expandedPromptData.js`.
     "Imagine a reunion in a place neither of us has visited. What familiar thing happens first?",
     "Write a doorstep scene with one tiny surprise hidden behind your back.",
     "Describe our reunion as the opening of a cozy film, including the first sound we hear.",
-    "Write three lines of a reunion scene where everything goes a little wrong and we laugh anyway."
+    "Write three lines of a reunion scene where everything goes a little wrong and we laugh anyway.",
+    "Describe a reunion scene where the first thing you notice is a small familiar detail.",
+    "What would make arriving home feel warm even if the day had been ordinary?",
+    "Write a short scene about one of you arriving with a tiny surprise and no big plan.",
+    "Choose the first line, gesture, and background sound for a welcome you would enjoy."
   ]
 }
 ```
@@ -12500,7 +15236,7 @@ Source: `src/features/session/wavelengthDuelData.js`.
 
 Source: `src/features/session/letterpressData.js`.
 
-### `LETTERPRESS_PROMPTS` (43 entries)
+### `LETTERPRESS_PROMPTS` (55 entries)
 
 ```json
 [
@@ -12546,7 +15282,19 @@ Source: `src/features/session/letterpressData.js`.
   "The way we make room for each other…",
   "Something we should make time to enjoy…",
   "A kindness I hope becomes our habit…",
-  "The next chapter could include…"
+  "The next chapter could include…",
+  "A quiet evening together feels best when…",
+  "The next small adventure we should take is…",
+  "A memory I want to keep from this week…",
+  "Our home feels most like ours when…",
+  "A tiny kindness I want to offer this week…",
+  "The best way to say “I'm here” without words…",
+  "A place we should visit together someday…",
+  "One thing we should celebrate, even if it's small…",
+  "A tradition we could start tonight…",
+  "The sound of our home on a good day…",
+  "A future version of us I can't wait to meet…",
+  "The next chapter should start with…"
 ]
 ```
 
@@ -12832,7 +15580,7 @@ Source: `src/board/boardThemes.js`.
       "count": 18,
       "panorama": "/assets/board/skyboxes/cozy.webp"
     },
-    "skinOverlay": "/assets/board/skins/cozy.svg",
+    "skinOverlay": "/assets/board/skins/cozy.png",
     "diceSkin": {
       "face": "#493042",
       "alternate": "#382335",
@@ -12953,7 +15701,7 @@ Source: `src/board/boardThemes.js`.
       "count": 25,
       "panorama": "/assets/board/skyboxes/garden.webp"
     },
-    "skinOverlay": "/assets/board/skins/garden.svg",
+    "skinOverlay": "/assets/board/skins/garden.png",
     "diceSkin": {
       "face": "#315241",
       "alternate": "#243f3b",
@@ -13071,7 +15819,7 @@ Source: `src/board/boardThemes.js`.
       "count": 20,
       "panorama": "/assets/board/skyboxes/beach.webp"
     },
-    "skinOverlay": "/assets/board/skins/beach.svg",
+    "skinOverlay": "/assets/board/skins/beach.png",
     "diceSkin": {
       "face": "#26556b",
       "alternate": "#183f55",
@@ -13192,7 +15940,7 @@ Source: `src/board/boardThemes.js`.
       "count": 22,
       "panorama": "/assets/board/skyboxes/city.webp"
     },
-    "skinOverlay": "/assets/board/skins/city.svg",
+    "skinOverlay": "/assets/board/skins/city.png",
     "diceSkin": {
       "face": "#3b315f",
       "alternate": "#25203f",
@@ -13313,7 +16061,7 @@ Source: `src/board/boardThemes.js`.
       "count": 42,
       "panorama": "/assets/board/skyboxes/holiday.webp"
     },
-    "skinOverlay": "/assets/board/skins/holiday.svg",
+    "skinOverlay": "/assets/board/skins/holiday.png",
     "diceSkin": {
       "face": "#294a56",
       "alternate": "#1b3543",

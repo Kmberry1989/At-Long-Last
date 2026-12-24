@@ -107,7 +107,7 @@ describe('FinaleScreen', () => {
     expect(screen.getByText('Sunset Promise')).toBeDefined()
     expect(screen.getByText('Doodle Duel in sync')).toBeDefined()
 
-    const openBtn = screen.getByRole('button', { name: /Open Bound Scrapbook/i })
+    const openBtn = screen.getByRole('button', { name: /Open Scrapbook/i })
     fireEvent.click(openBtn)
     expect(onOpenScrapbook).toHaveBeenCalled()
     expect(audioMocks.playAction).toHaveBeenCalled()

@@ -3,7 +3,6 @@ import { Suspense, lazy, useEffect, useState } from 'react'
 import { useAudio } from '../audio/AudioProvider.jsx'
 import { useCouple } from '../features/couple/CoupleProvider.jsx'
 import { useFirebaseApp } from '../features/couple/FirebaseAppContext.jsx'
-import { YearInReview } from './YearInReview.jsx'
 import {
   BASE_THEME_CARDS,
   BRIDGE_SECTIONS,
@@ -18,7 +17,6 @@ import {
   resolveBridge,
   resolveFlower,
   spendableHearts,
-  resolveKouponLabel,
 } from '../features/couple/progressService.js'
 import { getFlowerSpecies } from '../flower/flowerSpecies.js'
 import { saveThemeVote, subscribePieceStyles } from '../features/couple/portraitService.js'
@@ -472,40 +470,6 @@ function TrophyCase() {
   )
 }
 
-function PromiseWallet() {
-  const { progress, redeemKoupon, fulfillKoupon } = useCouple()
-  const promises = (progress?.koupons || []).filter((koupon) => koupon.status === 'active')
-
-  return (
-    <div className="progress-section">
-      <h3>Pinky swears</h3>
-      {promises.length === 0 ? (
-        <p className="support-copy">
-          No pinky swears yet
-        </p>
-      ) : (
-        <div className="koupon-list">
-          {promises.map((promise) => (
-            <div className="koupon" key={promise.id}>
-              <div>
-                <strong>{resolveKouponLabel(promise.label)}</strong>
-              </div>
-              <div className="button-row">
-                <button className="primary-btn alt" onClick={() => redeemKoupon(promise.id)} type="button">
-                  Redeem
-                </button>
-                <button aria-label={`Mark ${resolveKouponLabel(promise.label)} fulfilled`} className="secondary-link" onClick={() => fulfillKoupon(promise.id)} type="button">
-                  <span aria-hidden="true"><BrandText text={"✓"} /></span>
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  )
-}
-
 function AnniversaryRow() {
   const { progress, setAnniversary } = useCouple()
   const [editing, setEditing] = useState(false)
@@ -621,7 +585,7 @@ function ExportSection() {
 
   return (
     <div className="progress-section">
-      <h3>Memories</h3>
+      <h3>Your data</h3>
       <p className="support-copy">
         Download your data (JSON)
       </p>
@@ -638,7 +602,7 @@ function ExportSection() {
   )
 }
 
-export function ProgressHub({ themeLocked = false }) {
+export function ProgressHub({ themeLocked = false, onOpenVaultTab }) {
   const { progress } = useCouple()
 
   if (!progress) {
@@ -647,16 +611,42 @@ export function ProgressHub({ themeLocked = false }) {
 
   return (
     <div className="progress-hub">
-      <StreakRow />
-      <HeartsRow />
-      <ThemePicker locked={themeLocked} />
-      <FlowerCard />
-      <BridgeCard />
-      <TrophyCase />
-      <PromiseWallet />
-      <AnniversaryRow />
-      <YearInReview />
-      <ExportSection />
+      <nav aria-label="Collection sections" className="collection-jump-nav">
+        <a href="#collection-theme">Themes</a>
+        <a href="#collection-growth">Shared progress</a>
+        <a href="#collection-promises">Promises &amp; milestones</a>
+        <a href="#collection-data">Your data</a>
+      </nav>
+      <section aria-labelledby="collection-theme-heading" className="collection-group" id="collection-theme">
+        <h2 id="collection-theme-heading">Personalize your night</h2>
+        <ThemePicker locked={themeLocked} />
+      </section>
+      <section aria-labelledby="collection-growth-heading" className="collection-group" id="collection-growth">
+        <h2 id="collection-growth-heading">Grow together</h2>
+        <StreakRow />
+        <HeartsRow />
+        <FlowerCard />
+        <BridgeCard />
+        <TrophyCase />
+      </section>
+      <section aria-labelledby="collection-promises-heading" className="collection-group" id="collection-promises">
+        <h2 id="collection-promises-heading">Promises &amp; milestones</h2>
+        <div className="progress-section collection-vault-link">
+          <h3>Promises</h3>
+          <p className="support-copy">View, use, and mark promises kept in one shared ledger.</p>
+          <button className="secondary-btn" onClick={() => onOpenVaultTab?.('pinkieswears')} type="button">Open Pinkies ledger</button>
+        </div>
+        <AnniversaryRow />
+        <div className="progress-section collection-vault-link">
+          <h3>Your year in review</h3>
+          <p className="support-copy">See your shared story stats and shareable recap in the Vault.</p>
+          <button className="secondary-btn" onClick={() => onOpenVaultTab?.('recap')} type="button">Open our recap</button>
+        </div>
+      </section>
+      <section aria-labelledby="collection-data-heading" className="collection-group" id="collection-data">
+        <h2 id="collection-data-heading">Your data</h2>
+        <ExportSection />
+      </section>
     </div>
   )
 }

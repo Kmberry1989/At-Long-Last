@@ -1,47 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { getScrapbookMomentCount } from '../features/session/journalHelpers.js'
+import { getCompletedJournalNights, JOURNAL_FILTERS, matchesJournalFilter } from '../features/session/journalFilters.js'
 import { JournalTimeline } from './JournalTimeline.jsx'
 import { PairingStory } from './Milestones.jsx'
 import { useAudio } from '../audio/AudioProvider.jsx'
 import { createPortal } from 'react-dom'
 import { NightReplay } from './NightReplay.jsx'
 
-const FILTERS = [
-  { id: 'all', label: 'All' },
-  { id: 'activities', label: 'Activities' },
-  { id: 'duels', label: 'Duels' },
-  { id: 'keepsakes', label: 'Keepsakes' },
-]
-
-function matchesFilter(entry, filterId) {
-  if (filterId === 'activities') {
-    return !['duel', 'finale', 'keepsake'].includes(entry.type)
-  }
-
-  if (filterId === 'duels') {
-    return entry.type === 'duel'
-  }
-
-  if (filterId === 'keepsakes') {
-    return entry.type === 'keepsake'
-  }
-
-  return entry.type !== 'finale'
-}
-
 export function JournalDrawer({ entries, open, onClose, players = [], sessionId }) {
   const { setScrapbookOpen } = useAudio() || {}
   const [activeFilter, setActiveFilter] = useState('all')
   const [nightScope, setNightScope] = useState('tonight')
   const [replaySessionId, setReplaySessionId] = useState(null)
-  const completedNights = useMemo(() => {
-    const seen = new Set()
-    return entries.filter(entry => {
-      if (entry.type !== 'finale' || !entry.sessionId || seen.has(entry.sessionId)) return false
-      seen.add(entry.sessionId)
-      return true
-    })
-  }, [entries])
+  const completedNights = useMemo(() => getCompletedJournalNights(entries), [entries])
   useEffect(() => { setNightScope('tonight') }, [sessionId])
   const scopedEntries = useMemo(
     () => {
@@ -67,7 +38,7 @@ export function JournalDrawer({ entries, open, onClose, players = [], sessionId 
   const keepsakeCount = scopedEntries.filter((entry) => entry.type === 'keepsake').length
   const headline = finaleEntry?.payload?.headline || 'Every good round deserves its own page.'
   const filteredEntries = useMemo(
-    () => scopedEntries.filter((entry) => matchesFilter(entry, activeFilter)),
+    () => scopedEntries.filter((entry) => matchesJournalFilter(entry, activeFilter)),
     [activeFilter, scopedEntries],
   )
 
@@ -81,7 +52,7 @@ export function JournalDrawer({ entries, open, onClose, players = [], sessionId 
     <aside aria-hidden={!open} inert={!open} className={`journal-drawer${open ? ' open' : ''}`} ref={drawerRef}>
       <div className="journal-header">
         <div className="journal-heading">
-          <p className="eyebrow">Shared Scrapbook</p>
+          <p className="eyebrow">Scrapbook</p>
           <h3>{nightScope === 'all' ? 'Your Nights Together' : 'What You Made Tonight'}</h3>
           <p className="support-copy">{headline}</p>
         </div>
@@ -137,9 +108,10 @@ export function JournalDrawer({ entries, open, onClose, players = [], sessionId 
           {nightScope !== 'all' && finaleEntry.sessionId && <button className="scrapbook-replay-action" onClick={() => setReplaySessionId(finaleEntry.sessionId)} type="button">Replay this night</button>}
         </div>
       )}
-      <div className="mode-toggle journal-filter-row" role="tablist" aria-label="Scrapbook filter">
-        {FILTERS.map((filter) => (
+      <div className="mode-toggle journal-filter-row" role="group" aria-label="Scrapbook filter">
+        {JOURNAL_FILTERS.map((filter) => (
           <button
+            aria-pressed={activeFilter === filter.id}
             className={`mode-pill${activeFilter === filter.id ? ' active' : ''}`}
             key={filter.id}
             onClick={() => setActiveFilter(filter.id)}

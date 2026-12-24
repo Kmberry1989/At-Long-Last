@@ -4,7 +4,7 @@
 // needing Firebase. They import only the additive expanded/ folder.
 
 import { describe, it, expect } from 'vitest';
-import { EXPANDED_ACTIVITY_REGISTRY, getExpandedActivity } from '../at-long-last-content-pack-v2/expanded/expandedActivityRegistry.js';
+import { EXPANDED_ACTIVITY_REGISTRY } from '../at-long-last-content-pack-v2/expanded/expandedActivityRegistry.js';
 import { EXPANDED_BOARD_PROMPTS } from '../at-long-last-content-pack-v2/expanded/expandedBoardPrompts.js';
 import { NEW_BOARD_ACTIVITIES } from '../at-long-last-content-pack-v2/expanded/expandedNewActivities.js';
 import { ACTIVITY_DESIGN } from '../at-long-last-content-pack-v2/expanded/expandedActivityDesign.js';

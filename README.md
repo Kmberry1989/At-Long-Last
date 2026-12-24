@@ -55,9 +55,11 @@ The main collections are `profiles`, `couples`, `playerCouples`, `coupleInvites`
 
 Without Firebase configuration the app supports **local preview** for UI/gameplay checks. Preview does not create a real connection or permanent email lock.
 
-## Implemented activity possibilities
+## Activity and prompt library
 
-Inventory of the **current working source**, audited October 29, 2026: **76 board activities plus 16 duel types = 92 implemented entries**. These counts describe the source in this checkout, including its expanded prompt banks; they do not assert that every bank or this connection feature is already deployed to the live site.
+Browse activities, every registered prompt variant, and mini-games from **Explore activities** in the paired lobby or **Our Story → Explore**. The in-app library reads from the current registries, distinguishes items in the night rotation from reference or legacy entries, and never changes an active or saved night.
+
+The detailed inventory below is a **historical October 29, 2026 snapshot**, not a current count. For the current source-backed inventory, see the [Game Content Catalog](docs/GAME_CONTENT_CATALOG.md), generated on December 24, 2026 with `node scripts/generate-game-content-catalog.mjs`.
 
 “Possibilities” below means authored prompts, puzzles, rhythms, or scenarios actually connected to a registered activity. Responses, photos, drawings, timing, bid sequences, and replay order create additional variation. Those are not presented as a finite authored content count. A shared question can appear in more than one activity, so adding bank sizes does not count globally unique questions. Presets and board routing change which entries appear during a night, not these bank sizes.
 

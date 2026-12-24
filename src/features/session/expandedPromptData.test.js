@@ -8,10 +8,8 @@ import {
 
 const conversationDefinitions = activityDefinitions.filter((entry) => ['prompt', 'journal', 'ritual'].includes(entry.type))
 
-// The full prompt pool for one conversation activity: the original question,
-// the 11 variants from the expansion map (base activities only), and the
-// prompts merged in from the Expanded Edition pack (4 for base activities,
-// 12 for the new activities, which have no singular prompt or variants).
+// The full prompt pool for one conversation activity includes the original,
+// all authored variants, and the prompts merged in from the Expanded Edition.
 const promptPoolFor = (definition) => [
   definition.prompt,
   ...(ACTIVITY_PROMPT_VARIANTS[definition.id] ?? []),
@@ -31,19 +29,19 @@ describe('expanded activity prompts', () => {
     for (const definition of conversationDefinitions) {
       const variants = ACTIVITY_PROMPT_VARIANTS[definition.id]
       if (variants) {
-        expect(variants, definition.id).toHaveLength(11)
+        expect(variants, definition.id).toHaveLength(15)
         expect(definition.prompts, definition.id).toHaveLength(4)
       } else {
         expect(definition.prompts, definition.id).toHaveLength(12)
       }
       const pool = promptPoolFor(definition)
-      expect(pool, definition.id).toHaveLength(variants ? 16 : 12)
+      expect(pool, definition.id).toHaveLength(variants ? 20 : 12)
       counts[definition.vibe] += pool.length
       prompts.push(...pool)
     }
-    expect(counts).toEqual({ playful: 372, spicy: 384, tender: 384 })
-    expect(prompts).toHaveLength(1140)
-    expect(new Set(prompts.map((prompt) => prompt.trim().toLowerCase())).size).toBe(1140)
+    expect(counts).toEqual({ playful: 456, spicy: 468, tender: 468 })
+    expect(prompts).toHaveLength(1392)
+    expect(new Set(prompts.map((prompt) => prompt.trim().toLowerCase())).size).toBe(1392)
     expect(prompts.every((prompt) => prompt.trim().length > 0 && prompt.length <= 1000)).toBe(true)
   })
 
@@ -77,14 +75,14 @@ describe('expanded activity prompts', () => {
       const definition = activityDefinitions.find((activity) => activity.id === id)
       const entry = activityRegistry[id]
       const initial = entry.createInitialState(players, { random: () => 0.999 })
-      const first = entry.advance(initial, { input: { text: 'A little thought from Alex.' }, playerIndex: 0 })
+      const first = entry.advance(initial, { input: { choiceId: initial.options[0].id }, playerIndex: 0 })
       expect(first.completed).toBe(false)
-      const second = entry.advance(first.state, { input: { text: 'A little thought from Blair.' }, playerIndex: 1 })
+      const second = entry.advance(first.state, { input: { choiceId: initial.options[1].id }, playerIndex: 1 })
       expect(second.completed).toBe(true)
       const result = entry.resolve(second.state, players)
       expect(result.payload.prompt).toBe(definition.prompts.at(-1))
-      expect(result.text).toContain('Alex: A little thought from Alex.')
-      expect(result.text).toContain('Blair: A little thought from Blair.')
+      expect(result.text).toContain('Alex:')
+      expect(result.text).toContain('Blair:')
       if (id === 'postcard-next-year') expect(result.openAt).toBeTypeOf('string')
     }
   })

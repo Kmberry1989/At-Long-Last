@@ -317,10 +317,10 @@ export function colorSharedColoringRegion(state, { playerUid, pageId, regionId, 
   if (state.status !== 'playing' || !state.playerUids.includes(playerUid)) throw new Error('This coloring book is not available now.')
   const page = SHARED_COLORING_PAGES.find(item => item.id === pageId)
   if (!page || !page.regions.includes(regionId) || !SHARED_COLORING_PALETTE.some(item => item.id === color)) throw new Error('Choose a page, color, and space to paint.')
-  const pageColors = { ...(state.colors?.[pageId] || {}), [regionId]: color }
+  const pageColors = { ...state.colors?.[pageId], [regionId]: color }
   const colors = { ...state.colors, [pageId]: pageColors }
   const isComplete = page.regions.every(id => Boolean(pageColors[id]))
-  const savedPages = isComplete && !state.savedPages?.includes(pageId) ? [...(state.savedPages || []), pageId] : (state.savedPages || [])
+  const savedPages = isComplete && !state.savedPages?.includes(pageId) ? [...state.savedPages, pageId] : (state.savedPages || [])
   return { ...state, colors, savedPages, lastActionBy: playerUid }
 }
 

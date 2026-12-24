@@ -5246,6 +5246,61 @@ body:has(.our-story-screen) .app-shell > .account-toggle { opacity: 0; pointer-e
   margin: 0;
 }
 
+.collection-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 2px 0 4px;
+}
+
+.collection-jump-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 7px 11px;
+  border: 1px solid #dfc18c55;
+  border-radius: 999px;
+  background: #fff1d50c;
+  color: #f5dfbc;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.collection-jump-nav a:focus-visible {
+  outline: 2px solid #f2c990;
+  outline-offset: 2px;
+}
+
+.collection-group {
+  display: grid;
+  gap: 13px;
+  scroll-margin-top: 82px;
+  padding: 15px;
+  border: 1px solid #dfc18c36;
+  border-radius: 18px;
+  background: #fff1d508;
+}
+
+.collection-group > h2 {
+  color: #fff0d4;
+  font: 600 20px/1.2 'Fraunces', Georgia, serif;
+}
+
+.collection-vault-link {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 13px;
+  border: 1px solid #dfc18c28;
+  border-radius: 14px;
+  background: #fff1d506;
+}
+
+.collection-vault-link h3,
+.collection-vault-link p { margin: 0; }
+.collection-vault-link .secondary-btn { min-height: 38px; }
+
 .progress-row {
   display: flex;
   align-items: center;
@@ -5903,33 +5958,6 @@ body:has(.our-story-screen) .app-shell > .account-toggle { opacity: 0; pointer-e
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 10px;
   margin-top: 10px;
-}
-
-.recap-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 10px;
-  margin: 12px 0;
-}
-
-.recap-tile {
-  border-radius: 12px;
-  padding: 12px 10px;
-  background: rgba(255, 255, 255, 0.08);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  text-align: center;
-}
-
-.recap-tile > span:first-child {
-  font-size: 22px;
-}
-
-.recap-tile strong {
-  font-size: 18px;
 }
 
 .trophy {

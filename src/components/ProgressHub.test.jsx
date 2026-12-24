@@ -7,25 +7,31 @@ vi.mock('../features/couple/FirebaseAppContext.jsx', () => ({ useFirebaseApp: ()
 vi.mock('../audio/AudioProvider.jsx', () => ({ useAudio: () => ({ playAction: vi.fn(), playSuccess: vi.fn() }) }))
 vi.mock('./YearInReview.jsx', () => ({ YearInReview: () => null }))
 
-import { BridgeCard } from './ProgressHub.jsx'
+import { BridgeCard, ProgressHub } from './ProgressHub.jsx'
 
-function setup(bridge) {
+beforeEach(() => {
   state.couple = {
     addBridgePiece: vi.fn(async () => ({ events: [{ piece: 'rope', type: 'bridge-piece-added' }] })),
     couple: {
       id: 'pair-1',
       playerIds: ['a', 'b'],
-      players: [
-        { uid: 'a', displayName: 'Alex' },
-        { uid: 'b', displayName: 'Blair' },
-      ],
+      players: [{ uid: 'a', displayName: 'Alex' }, { uid: 'b', displayName: 'Blair' }],
     },
-    progress: { bridge },
+    progress: {
+      bridge: { bridgesBuilt: 0, completed: 2, plankBy: 'b', ropeBy: null },
+      selectedTheme: 'cozy',
+      unlockedThemes: [],
+      koupons: [],
+      trophies: [],
+      lifetimeNights: 0,
+      lifetimeHearts: 0,
+      streakCount: 0,
+    },
+    unlockTheme: vi.fn(),
+    setAnniversary: vi.fn(),
   }
-  state.firebase = { userId: 'a' }
-}
-
-beforeEach(() => setup({ bridgesBuilt: 0, completed: 2, plankBy: 'b', ropeBy: null }))
+  state.firebase = { db: null, enabled: false, userId: 'a' }
+})
 afterEach(() => cleanup())
 
 describe('Our Bridge card', () => {
@@ -42,10 +48,27 @@ describe('Our Bridge card', () => {
   })
 
   it('honestly waits when your piece is already in', () => {
-    setup({ bridgesBuilt: 1, completed: 0, plankBy: 'a', ropeBy: null })
+    state.couple.progress.bridge = { bridgesBuilt: 1, completed: 0, plankBy: 'a', ropeBy: null }
     render(<BridgeCard />)
     expect(screen.getByText('Waiting on Blair')).toBeVisible()
     expect(screen.getByText('1 built together')).toBeVisible()
     expect(screen.getByRole('button', { name: 'Add rope' })).toBeDisabled()
+  })
+})
+
+describe('Collection links to canonical Vault views', () => {
+  it('opens Pinkies directly from the Collection promises section', () => {
+    const onOpenVaultTab = vi.fn()
+    render(<ProgressHub onOpenVaultTab={onOpenVaultTab} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Open Pinkies ledger' }))
+    expect(onOpenVaultTab).toHaveBeenCalledWith('pinkieswears')
+    expect(screen.queryByRole('button', { name: 'Redeem' })).not.toBeInTheDocument()
+  })
+
+  it('opens the shared recap in Vault', () => {
+    const onOpenVaultTab = vi.fn()
+    render(<ProgressHub onOpenVaultTab={onOpenVaultTab} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Open our recap' }))
+    expect(onOpenVaultTab).toHaveBeenCalledWith('recap')
   })
 })

@@ -24,52 +24,47 @@ describe('sealed activities', () => {
     expect(activityRegistry['mutual-yes'].type).toBe('mutual-yes')
   })
 
-  it('seals mind-meld answers until both players submit', () => {
+  it('uses a choice-based turn and waits for both players to acknowledge the reveal', () => {
     const entry = activityRegistry['same-wavelength']
     let state = entry.createInitialState(players, { activePlayerIndex: 0 })
 
     expect(state.prompt).toBeTruthy()
     expect(state.turnIndex).toBe(0)
+    const firstChoice = state.options[0]
+    const secondChoice = state.options[1]
 
     let step = entry.advance(state, {
-      input: { text: 'The beach house' },
+      input: { choiceId: firstChoice.id },
       playerIndex: 0,
     })
     expect(step.completed).toBe(false)
-    expect(step.state.answers).toEqual({ 0: 'The beach house' })
+    expect(step.state.answers).toEqual({ 0: firstChoice.id })
     expect(step.state.turnIndex).toBe(1)
 
     // Wrong player cannot submit out of turn.
     const rejected = entry.advance(step.state, {
-      input: { text: 'Sneaky' },
+      input: { choiceId: secondChoice.id },
       playerIndex: 0,
     })
-    expect(rejected.state.answers).toEqual({ 0: 'The beach house' })
+    expect(rejected.state.answers).toEqual({ 0: firstChoice.id })
 
     step = entry.advance(step.state, {
-      input: { text: 'The beach house!' },
+      input: { choiceId: firstChoice.id },
       playerIndex: 1,
     })
     expect(step.completed).toBe(false)
     expect(Object.keys(step.state.answers)).toHaveLength(2)
-    // The second sealer calls the verdict.
+    expect(step.state.matched).toBe(true)
     expect(step.state.turnIndex).toBe(1)
 
-    // The verdict opens the reveal but does NOT complete the activity.
-    step = entry.advance(step.state, {
-      input: { matched: true },
-      playerIndex: 1,
-    })
-    expect(step.completed).toBe(false)
-    expect(step.state.matched).toBe(true)
-    expect(step.state.revealAcks).toEqual([1])
-
-    // One continue is not enough — the reveal waits for both players.
+    // Each player acknowledges the synchronized reveal.
     step = entry.advance(step.state, {
       input: { revealAck: true },
       playerIndex: 1,
     })
     expect(step.completed).toBe(false)
+    expect(step.state.matched).toBe(true)
+    expect(step.state.revealAcks).toEqual([1])
 
     step = entry.advance(step.state, {
       input: { revealAck: true },
@@ -80,20 +75,19 @@ describe('sealed activities', () => {
     const result = entry.resolve(step.state, players)
     expect(result.heartBonus).toBe(6)
     expect(result.payload.sealedMatch).toBe(true)
-    expect(result.text).toContain('The beach house')
+    expect(result.text).toContain(firstChoice.label)
   })
 
   it('resumes the mind-meld reveal after a reconnect', () => {
     const entry = activityRegistry['same-wavelength']
     let state = entry.createInitialState(players, { activePlayerIndex: 0 })
 
-    state = entry.advance(state, { input: { text: 'Pizza' }, playerIndex: 0 }).state
-    state = entry.advance(state, { input: { text: 'Sushi' }, playerIndex: 1 }).state
-    state = entry.advance(state, { input: { matched: false }, playerIndex: 1 }).state
+    state = entry.advance(state, { input: { choiceId: state.options[0].id }, playerIndex: 0 }).state
+    state = entry.advance(state, { input: { choiceId: state.options[1].id }, playerIndex: 1 }).state
+    state = entry.advance(state, { input: { revealAck: true }, playerIndex: 1 }).state
 
     // Player 0's phone died at the reveal; they come back to the same state.
-    // Player 1 (who called the verdict) already acked, so player 0's
-    // continue completes the activity.
+    // Player 1 already acknowledged, so player 0's continue completes it.
     const resumed = roundTrip(state)
     const done = entry.advance(resumed, {
       input: { revealAck: true },

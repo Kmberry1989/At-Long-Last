@@ -8,21 +8,21 @@ It is also the shared product reference for the current gameplay and presentatio
 
 At Long Last is a cooperative date-night game for two connected players. The goal is to make a night together, collect moments for the shared scrapbook, and earn shared hearts that can be used for keepsakes. It is not a compatibility test, a quiz with a correct partner, or a competition to know the other person best.
 
-Board turns alternate. The active player rolls two dice, adds their values, and advances their own piece around the 20-space board, then resolves the landing and moment card before passing. A landing can create a personal activity, a keepsake to collect, or no additional action. The night also creates a paired duel for a round. Each player's comparison answers can still be prepared separately.
+Board turns alternate automatically. The active player rolls two dice, adds their values, and advances their own piece around the 20-space board, then resolves the landing and moment card. Any shared activity attached to the roll must also be complete before the partner's roll becomes available. A landing can create a personal activity, a keepsake to collect, or no additional action. The night also creates a paired duel for a round. Each player's comparison answers can still be prepared separately.
 
 Answers and guesses can remain private while each player progresses. Comparison moments are collected for the end of the night, when both players have time to look at them together. Each player can open and acknowledge the finale at their own pace. The final scrapbook entry is shared. Hearts are a shared resource: give a small bonus for a correct partner prediction or a same-answer reveal when the activity compares independent choices. Never remove hearts for a mismatch, sharing a personal detail, or declining affection.
 
-The current lobby starts Long with eight roll rounds. Quick and Standard are defined for four and six rounds but are not offered in the current lobby. Each round has a roll slot for each player and one paired duel slot. The game is ready for its end-of-night reveal when both players have completed their roll slots and every paired duel is ready. Author content against the session and registry data rather than hard-coding eight.
+The lobby offers Quick (four rounds), Date night (six rounds), and Stay awhile (eight rounds). Each round has a roll slot for each player and one paired duel slot. The game is ready for its end-of-night reveal when both players have completed their roll slots and every paired duel is ready. Author content against the session and registry data rather than hard-coding a round count.
 
 ## The night from a player's point of view
 
 1. The player touches or swipes the board dice. The gesture shapes the tumble; the saved roll, not the gesture's direction, determines the random dice result.
 2. The piece moves space by space. Each landing is a small beat with its own sound.
 3. The game flips the moment coin, draws a Trash or Treasure card, and offers any action attached to the landing. The player can answer privately or collect a keepsake.
-4. The player returns the dice and passes the board turn. Paired comparisons record each person's contribution separately after the rolls.
+4. The turn advances automatically after the landing, moment card, and any attached shared activity are complete. Paired comparisons record each person's contribution separately.
 5. At the end, the game gathers comparisons, duel results, keepsakes, and other moments for the shared reveal and scrapbook.
 
-The board turn waits for the partner's pass. Keep comparison input independent whenever the mechanic permits it, and gather synchronized reveals later.
+The next board turn waits for required work on the current roll, not a separate pass action. Keep comparison input independent whenever the mechanic permits it, and gather synchronized reveals later.
 
 ## Activity families already in the game
 
@@ -36,7 +36,7 @@ The activity registry combines the original content pack with several newer fami
 | Creative play | Blind Canvas, Keepsake Sketch, Word Weaver, photo prompts, story and caption cards | The play itself is the answer. Let players create at their own pace; do not require a partner to predict an exact sentence or image. |
 | Paired microgames | rhythm/tapping, mazes, resonance, Bluff Bidding, Wavelength | A clear, short mechanic produces a result that can be saved per player. Explain input visually and keep the time limit humane. |
 | Keepsakes and vaults | mystery card collection, The Vault, Pinky Swears | These create a saved object or note. Promise cards must be randomly dealt from their deck, not selected from a menu. |
-| Paired mini-games | Guess & Reveal, Playful Games, Creative & Calm | New nights currently draw from Wavelength, Kiss Courier, Keepsake Sketch, Letterpress, Gratitude Duel, Star Map, Quiet Moment, Portrait Panic, Love in the Blanks, and Our Next Line. Portrait Panic players send three visual drawing cues independently, then draw their partner from the cues received; the scrapbook preserves both drawings and cue sets. Heartflash remains in the registry but is hidden from new nights. Wavelength Slider and Temperature Check prompts are folded into Wavelength. Trailer Voice is archived as a separate game; its voice prompt is part of the Kiss Courier note. Keep old IDs for historical sessions. |
+| Paired mini-games | Guess & Reveal, Playful Games, Creative & Calm | New nights currently draw from 13 mini-games: Wavelength, Kiss Courier, Keepsake Sketch, Postcard Sketch, Tiny World, Repair Sketch, Letterpress, Gratitude Duel, Star Map, Quiet Moment, Portrait Panic, Love in the Blanks, and Our Next Line. Portrait Panic players send three visual drawing cues independently, then draw their partner from the cues received; the scrapbook preserves both drawings and cue sets. Heartflash remains in the registry but is hidden from new nights. Wavelength Slider and Temperature Check prompts are folded into Wavelength. Trailer Voice is archived as a separate game; its voice prompt is part of the Kiss Courier note. Keep old IDs for historical sessions. |
 
 Before adding a new family, decide whether the moment is an activity or a duel. Activities attach to a player's landing and may be private. A duel is paired by round and is answered by both players. A keepsake is a collection action. Do not make the UI pretend that a step is shared if the data model stores it for one owner.
 
@@ -354,7 +354,7 @@ The board card deck has two content families: **Trash** cards turn everyday hass
 
 Moment cards are a short required part of the drawing player's turn. Give each a short, memorable title, one specific everyday or milestone scene, and an effect label that clearly connects the title to its movement. Trash always causes a setback; Treasure always advances the player. Do not make heart or health totals the penalty/reward, and do not ask players to choose between unequal rewards. Discard after resolution and include the card and movement in the end-of-night scrapbook recap.
 
-The initial authored library lives in `src/features/session/momentCards.js` and contains 12 Trash and 12 Treasure cards. Preserve those rules when expanding it: one distinct scene and named effect, Trash moves backward, Treasure moves forward, the lower-die face directly sets movement from one to six spaces, and effects do not change shared hearts.
+The authored library lives in `src/features/session/momentCards.js` and combines 12 base Trash and 12 base Treasure cards with 6 expanded cards of each kind, for 18 per deck. Preserve those rules when expanding it: one distinct scene and named effect, Trash moves backward, Treasure moves forward, the lower-die face directly sets movement from one to six spaces, and effects do not change shared hearts.
 
 Each moment card has its own square, painterly still-life illustration in `public/assets/moment-cards/`, displayed as a cropped card image. Keep the shared rose, ivory, plum, and amber palette and readable object-centered composition. Prefer objects and settings; do not add people or characters. Never put card title, time, or other copy inside the generated artwork. Keep scene titles timeless; for example, use “Dinner Runs Late” rather than a specific clock time. The paired portrait card backs live at `public/assets/game-ui/trash-moment-card-back.webp` and `treasure-moment-card-back.webp`; use distinct but coordinated deck marks, with no starburst iconography.
 
@@ -379,7 +379,7 @@ This section gathers the cross-screen requests that shape future work. It is a d
 
 ### Pacing, turns, and the finale
 
-- Alternate board turns after each resolved landing and Pass. Paired activities collect input separately and resolve only when their actual dependency is met.
+- Advance board turns automatically after each resolved landing and any required shared activity. Paired activities collect input separately and resolve only when their actual dependency is met.
 - Keep a player's own landing and reflection usable during their turn. The shared end-of-night reveal is the intended place to gather comparison moments.
 - Preserve both answers until the reveal. At the end of the night, collect comparisons and saved moments into a clear shared recap and scrapbook entry.
 - Count shared hearts visibly at the finale, one point at a time, with a soft cue for each point and an optional flourish such as hearts arriving into the total. Keep the count readable and let the celebration finish before presenting the saved keepsake.

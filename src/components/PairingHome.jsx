@@ -16,8 +16,8 @@ import { createConnectFourState, getConnectFourMovePlayer, getConnectFourTokenPr
 import { dropConnectFourMove, selectConnectFourTokenPreference, startNewConnectFourMatch, subscribeToCoupleProgress } from '../features/couple/progressService.js'
 import { useAudio } from '../audio/AudioProvider.jsx'
 import { arcadeStage } from '../audio/arcadeThemes.js'
-import { savePieceStyle, subscribePieceStyles } from '../features/couple/portraitService.js'
-import { activeFlowerSpecies, localDateStr, resolveFlower } from '../features/couple/progressService.js'
+import { savePieceStyle, saveThemeVote, subscribePieceStyles } from '../features/couple/portraitService.js'
+import { activeFlowerSpecies, BASE_THEME_CARDS, localDateStr, resolveFlower } from '../features/couple/progressService.js'
 import { getSessionPreset, SESSION_PRESET_OPTIONS } from '../features/session/sessionPresets.js'
 import './PairingHome.css'
 
@@ -41,6 +41,9 @@ export function PairingHome({ avatar, onAvatarChange }) {
   const [profileInitialTab, setProfileInitialTab] = useState('frames')
   const [pieceStyles, setPieceStyles] = useState({})
   const [themeVotesLoaded, setThemeVotesLoaded] = useState(false)
+  const [themePickerOpen, setThemePickerOpen] = useState(false)
+  const [themeVoteSaving, setThemeVoteSaving] = useState(false)
+  const [themeVoteError, setThemeVoteError] = useState('')
   const [storyScreen, setStoryScreen] = useState('')
   const [connectFourOpen, setConnectFourOpen] = useState(false)
   const [connectFourPreview, setConnectFourPreview] = useState(null)
@@ -83,6 +86,13 @@ export function PairingHome({ avatar, onAvatarChange }) {
   const currentThemeVote = pieceStyles[user?.uid]?.themeVote || (!hasThemeVote ? coupleProgress?.selectedTheme || null : null)
   const partnerThemeVote = pieceStyles[partner?.uid]?.themeVote || (!hasThemeVote ? coupleProgress?.selectedTheme || null : null)
   const themeAgreed = Boolean(currentThemeVote && currentThemeVote === partnerThemeVote)
+  let themeSetupStatus = 'Choose one board theme together before you begin.'
+  if (!enabled) themeSetupStatus = 'Local preview does not sync shared theme votes.'
+  else if (!themeVotesLoaded) themeSetupStatus = 'Checking your shared theme…'
+  else if (themeAgreed) themeSetupStatus = 'Theme agreed. Your night is ready to begin.'
+  else if (currentThemeVote && partnerThemeVote) themeSetupStatus = 'Your theme choices differ. Choose the same one to begin.'
+  else if (currentThemeVote) themeSetupStatus = 'Your vote is saved. Waiting for your person to choose.'
+  else if (partnerThemeVote) themeSetupStatus = 'Your person voted. Choose the same theme to begin.'
   const bloomFlower = coupleProgress ? resolveFlower(coupleProgress) : null
   const bloomWateredToday = bloomFlower?.wateredDate === localDateStr() ? bloomFlower.wateredBy || [] : []
   const showBloomWaterNudge = Boolean(
@@ -143,10 +153,27 @@ export function PairingHome({ avatar, onAvatarChange }) {
 
   function beginOrChooseTheme() {
     if (enabled && (!themeVotesLoaded || !themeAgreed)) {
-      setStoryScreen('collection')
+      setThemePickerOpen(true)
       return
     }
     act(() => beginNight(selectedPreset.id))
+  }
+
+  async function voteForTheme(themeId) {
+    if (!user?.uid || themeVoteSaving || hasCurrentNight) return
+    setThemeVoteSaving(true)
+    setThemeVoteError('')
+    try {
+      if (enabled && db && couple?.id && partner?.uid) {
+        await saveThemeVote(db, couple.id, user.uid, partner.uid, themeId)
+      } else {
+        setPieceStyles(current => ({ ...current, [user.uid]: { ...current[user.uid], themeVote: themeId } }))
+      }
+    } catch (nextError) {
+      setThemeVoteError(nextError.message || 'Could not save your theme vote.')
+    } finally {
+      setThemeVoteSaving(false)
+    }
   }
 
   async function chooseSessionPreset(presetId) {
@@ -313,7 +340,22 @@ export function PairingHome({ avatar, onAvatarChange }) {
           </div>
         </section>}
         {hasCurrentNight ? <button className="primary-btn night-start-button" disabled={disabled} onClick={openGame} type="button"><BrandIcon name="moon" /><span>Continue our night</span></button> : <button className="primary-btn night-start-button" disabled={disabled} onClick={beginOrChooseTheme} type="button"><BrandIcon name="moon" /><span>{themeAgreed ? 'Begin our night' : 'Choose a theme together'}</span></button>}
+        {!hasCurrentNight && <p className="night-theme-status" role="status" aria-live="polite">{themeSetupStatus}</p>}
+        {!hasCurrentNight && <details className="night-theme-quick-picker" open={themePickerOpen}>
+          <summary>Pick a board theme</summary>
+          <div aria-label="Board theme" className="night-theme-quick-options" role="radiogroup">
+            {[{ id: 'auto', label: 'Surprise us' }, ...BASE_THEME_CARDS].map(theme => {
+              const selected = currentThemeVote === theme.id
+              return <button aria-checked={selected} className={`night-theme-quick-option${selected ? ' selected' : ''}`} disabled={disabled || themeVoteSaving} key={theme.id} onClick={() => voteForTheme(theme.id)} role="radio" type="button">
+                <span>{theme.label}</span>{selected && <span aria-label="Your vote" className="night-theme-quick-check">✓</span>}
+              </button>
+            })}
+          </div>
+          {themeVoteError && <p className="error-copy" role="alert">{themeVoteError}</p>}
+          <p className="night-theme-quick-note">Your person votes separately. You both need to choose the same theme before the night starts. Unlock extra themes in Collection.</p>
+        </details>}
         <div className="lobby-game-links">
+          <button className="activity-library-lobby-link" onClick={() => setStoryScreen('explore')} type="button"><BrandIcon name="book" /><span>Explore activities</span></button>
           <button aria-label="Open Our Arcade" className="secondary-link couple-arcade-lobby-link" onClick={() => { audio?.playArcadeSfx?.('four-ever', 'open'); setArcadeOpen(true) }} type="button"><img alt="" src="/assets/arcade/icons/our-arcade.png" /></button>
         </div>
         {sessionError && !gameOpen && <p className="error-copy" role="alert">{hasCurrentNight ? 'Saved game unavailable. Try Continue again.' : 'Couldn’t start. Try again.'}</p>}

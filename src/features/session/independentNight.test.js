@@ -132,26 +132,24 @@ describe('independent night pacing', () => {
     await expect(advanceNightStep(s, [duel], duel.id, 0, { excerpt: 'ok' })).rejects.toThrow('three letters')
   })
 
-  it('alternates a shared turn and reveals the landing after both partners respond', async () => {
+  it('alternates the board turn after the first player submits a choice', async () => {
     const s = session()
     expect(getNightProgress(s, [], 1).canRoll).toBe(false)
     expect(getNightProgress(s, [], 0).canRoll).toBe(true)
     let steps = [activity()]
     expect(getNightProgress(s, steps, 0).canRoll).toBe(false)
-    steps = await answer(s, steps, steps[0].id, 0, { text: 'My answer', guess: 'My guess' })
+    steps = await answer(s, steps, steps[0].id, 0, { choiceId: steps[0].state.options[0].id })
     expect(getNightProgress(s, steps, 0).canRoll).toBe(false)
-    expect(getNightProgress(s, steps, 0).pendingTurnStep?.id).toBe('roll-1-0')
-    const returned = updateNightTurn(s, steps, 'roll-1-0', 0, 'return-dice')
-    const ended = updateNightTurn(s, [returned.step], 'roll-1-0', 0, 'end-turn')
+    const ended = updateNightTurn(s, steps, 'roll-1-0', 0, 'end-turn')
     steps = [ended.step]
     expect(getNightProgress(s, steps, 1).canRoll).toBe(false)
     expect(getNightProgress(s, steps, 1).available.some(step => step.id === 'roll-1-0')).toBe(true)
-    steps = await answer(s, steps, steps[0].id, 1, { text: 'Their answer', guess: '' })
+    steps = await answer(s, steps, steps[0].id, 1, { choiceId: steps[0].state.options[1].id })
     expect(steps[0].ready).toBe(true)
     expect(getNightProgress(s, steps, 1).canRoll).toBe(true)
     const next = makeRollSteps(s, steps, 1, [1, 1], [], () => 0)
     expect(next.created[0].round).toBe(1)
-    expect(steps[0].state.entries).toHaveLength(2)
+    expect(Object.keys(steps[0].state.answers)).toHaveLength(2)
     expect(getNightProgress(s, steps, 0).ownRolls).toBe(1)
     expect(getNightProgress(s, steps, 0).readyToReveal).toBe(false)
   })
@@ -199,15 +197,17 @@ describe('independent night pacing', () => {
     expect(result.entries.find(entry => entry.type === 'trophy').payload.winnerIndex).toBe(0)
   })
 
-  it('keeps submitted answers immutable and accepts the partner first on private cards', async () => {
+  it('keeps submitted choices immutable and accepts the partner prediction afterward', async () => {
     const s = session()
     let steps = [activity()]
-    steps = await answer(s, steps, steps[0].id, 1, { text: 'Partner first' })
-    const duplicate = await advanceNightStep(s, steps, steps[0].id, 1, { text: 'Overwrite' })
+    const answerId = steps[0].state.options[0].id
+    const predictionId = steps[0].state.options[1].id
+    steps = await answer(s, steps, steps[0].id, 0, { choiceId: answerId })
+    const duplicate = await advanceNightStep(s, steps, steps[0].id, 0, { choiceId: predictionId })
     expect(duplicate).toBeNull()
-    steps = await answer(s, steps, steps[0].id, 0, { text: 'Other answer' })
+    steps = await answer(s, steps, steps[0].id, 1, { choiceId: predictionId })
     expect(steps[0].ready).toBe(true)
-    expect(steps[0].state.entries.map(row => row.text)).toEqual(['Partner first', 'Other answer'])
+    expect(steps[0].state.answers).toEqual({ 0: answerId, 1: predictionId })
     expect(s.hearts).toBe(6)
   })
 
@@ -252,8 +252,10 @@ describe('independent night pacing', () => {
     const steps = []
     for (let round = 1; round <= s.totalRounds; round++) for (const ownerIndex of [0, 1]) {
       let task = activity('comfort-menu', round, ownerIndex)
-      task = (await advanceNightStep(s, [task], task.id, 0, { text: `Answer A ${round}` })).step
-      task = (await advanceNightStep(s, [task], task.id, 1, { text: `Answer B ${round}` })).step
+      const answerer = task.ownerIndex
+      const predictor = 1 - answerer
+      task = (await advanceNightStep(s, [task], task.id, answerer, { choiceId: task.state.options[0].id })).step
+      task = (await advanceNightStep(s, [task], task.id, predictor, { choiceId: task.state.options[1].id })).step
       steps.push(task)
     }
     steps.push(...duels(s))
@@ -265,7 +267,7 @@ describe('independent night pacing', () => {
     expect(entries.filter(item => item.type === 'trophy')).toHaveLength(1)
     expect(entries.every(item => item.sessionId === s.id)).toBe(true)
     expect(final.hearts).toBeGreaterThan(6)
-    expect(entries[0].payload.entries).toHaveLength(2)
+    expect(Object.keys(entries[0].payload.answers)).toHaveLength(2)
   })
 })
 
@@ -292,15 +294,17 @@ describe('end-of-night acknowledgements', () => {
     }
     return [...rolls, ...duels(s).filter(duel => duel.id !== task.id), ...(task.kind === 'duel' ? [task] : [])]
   }
-  it('does not strand the first player after the second player calls a matching verdict', async () => {
+  it('lets both players acknowledge a completed matching choice', async () => {
     const s = session()
     let task=activity('same-wavelength')
-    task=(await advanceNightStep(s,[task],task.id,0,{text:'Coffee'})).step
-    task=(await advanceNightStep(s,[task],task.id,1,{text:'Coffee'})).step
+    const choiceId = task.state.options[0].id
+    task=(await advanceNightStep(s,[task],task.id,0,{choiceId})).step
+    task=(await advanceNightStep(s,[task],task.id,1,{choiceId})).step
     let steps=finishedBoard(s,task)
-    steps=await answer(s,steps,task.id,1,{matched:true})
     expect(canAnswerStep(steps.find(item=>item.id===task.id),0,true)).toBe(true)
     steps=await answer(s,steps,task.id,0,{revealAck:true})
+    expect(getNightProgress(s,steps,1).readyToFinish).toBe(false)
+    steps=await answer(s,steps,task.id,1,{revealAck:true})
     expect(getNightProgress(s,steps,0).readyToFinish).toBe(true)
   })
   it('closes an exact Heartflash tie without a replay or points', async () => {

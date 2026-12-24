@@ -1,4 +1,4 @@
-.our-story-screen { position: fixed; inset: 0; z-index: 110; display: grid; grid-template-rows: auto 1fr; overflow: auto; padding: max(18px, env(safe-area-inset-top)) max(18px, calc((100vw - 620px) / 2)) max(20px, env(safe-area-inset-bottom)); color: #f8ead5; background: radial-gradient(ellipse at 50% 18%, #f2c99012, transparent 58%), linear-gradient(180deg, #25152255, #120f1970), url('/assets/backgrounds/romance-story-plum.webp') center / cover no-repeat; animation: storyFilmReveal 460ms ease-out both; }
+.our-story-screen { position: fixed; inset: 0; z-index: 110; display: grid; grid-template-rows: auto 1fr; overflow: auto; scroll-behavior: smooth; padding: max(18px, env(safe-area-inset-top)) max(18px, calc((100vw - 620px) / 2)) max(20px, env(safe-area-inset-bottom)); color: #f8ead5; background: radial-gradient(ellipse at 50% 18%, #f2c99012, transparent 58%), linear-gradient(180deg, #25152255, #120f1970), url('/assets/backgrounds/romance-story-plum.webp') center / cover no-repeat; animation: storyFilmReveal 460ms ease-out both; }
 @keyframes storyFilmReveal { from { opacity: 0; filter: blur(5px) saturate(.86); transform: scale(1.012); } to { opacity: 1; filter: blur(0) saturate(1); transform: none; } }
 .our-story-header { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; min-height: 56px; margin-bottom: 18px; background: linear-gradient(#211b2a 75%, transparent); }
 .our-story-header h1 { margin: 0; text-align: center; font-family: 'Fraunces', Georgia, serif; font-size: 26px; }
@@ -8,6 +8,9 @@
 .our-story-choices { align-self: start; display: grid; gap: 12px; padding-top: 14px; }
 .our-story-choice { display: grid; grid-template-columns: 42px 1fr 24px; gap: 14px; align-items: center; min-height: 82px; padding: 16px 18px; color: #f8ead5; text-align: left; border: 1px solid #d9bc8755; border-radius: 22px; background: linear-gradient(130deg, #fff2d414, #fff2d407); box-shadow: 0 10px 28px #0003; font: 700 20px 'Fraunces', Georgia, serif; }
 .our-story-choice > .brand-icon { width: 30px; height: 30px; color: #e4c58e; }
+.our-story-choice-copy { display: grid; gap: 4px; }
+.our-story-choice-copy strong { font: inherit; }
+.our-story-choice-copy > span { color: #d6c4ab; font: 400 12px/1.4 system-ui, sans-serif; }
 .our-story-choice .our-story-choice-arrow { width: 20px; height: 20px; color: #bb9b70; }
 .our-story-content { width: min(100%, 620px); margin: 0 auto; }
 .our-story-content .progress-hub { padding: 0; }
@@ -23,4 +26,4 @@
 .scrapbook-screen-content .story-moment p:not(.eyebrow) { margin: 0; color: #e5d4c3; }
 .scrapbook-screen-content .story-moment time { margin-top: 6px; color: #bba98f; }
 @media (max-width: 460px) { .our-story-screen { padding-left: 16px; padding-right: 16px; } .our-story-choice { min-height: 70px; font-size: 18px; } }
-@media (prefers-reduced-motion: reduce) { .our-story-screen { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .our-story-screen { animation: none; scroll-behavior: auto; } }

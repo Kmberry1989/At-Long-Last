@@ -243,7 +243,7 @@ export function FinaleScreen({
               type="button"
               className="finale-btn finale-primary-btn"
               onClick={handleOpenScrapbook}
-            ><BrandText text={"Open Bound Scrapbook 📖 "} /></button>
+            ><BrandText text={"Open Scrapbook 📖 "} /></button>
 
             <button
               type="button"

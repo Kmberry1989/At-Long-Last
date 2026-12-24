@@ -33,7 +33,6 @@ export function ActivityCardModal({
   const answerId = state.answerId || null
   const predictionId = state.predictionId || null
   const myAnswer = entries[String(playerIndex)] || null
-  const partnerAnswer = entries[String(partnerIndex)] || null
   const submittedCount = isMatchMode ? Object.keys(entries).length : Number(Boolean(answerId)) + Number(Boolean(predictionId))
   const isBothSubmitted = isMatchMode ? submittedCount === 2 : Boolean(answerId && predictionId)
   const predictionCorrect = !isMatchMode && isBothSubmitted && predictionId === answerId

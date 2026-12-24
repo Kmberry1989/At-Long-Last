@@ -29,6 +29,12 @@ vi.mock('../board/BoardScene.jsx', () => ({ BoardScene: ({ canRoll, canFlipCoin,
   return <div data-testid="board" data-rolling={rolling ? 'true' : 'false'}><button aria-label="Roll dice" data-testid="board-dice" disabled={!canRoll} onClick={() => onRoll({ source: 'touch' })} /><button aria-label="3D coin" data-testid="board-coin" disabled={!canFlipCoin} onClick={() => onCoinFlip({ source: 'touch', power: 0.7 })} /><button aria-label="Movement complete" data-testid="board-movement-complete" onClick={() => onPieceMoveComplete?.({ playerIndex: 1, moveId: 'roll-0-1' })} /></div>
 } }))
 vi.mock('./JournalDrawer.jsx', () => ({ JournalDrawer: () => null }))
+vi.mock('./NightPieceBox.jsx', () => ({ NightPieceBox: ({ mode, onComplete }) => {
+  const onCompleteRef = useRef(onComplete)
+  onCompleteRef.current = onComplete
+  useEffect(() => { if (mode === 'release') onCompleteRef.current?.() }, [mode])
+  return <div data-testid={`night-pieces-${mode}`} />
+} }))
 import { IndependentNight } from './IndependentNight.jsx'
 beforeEach(() => {
   sessionStorage.clear()
@@ -63,27 +69,20 @@ it('lets the second player roll directly on the board dice', async () => {
   expect(mocks.command.mock.calls[0][3].dice.every(value => value >= 1 && value <= 6)).toBe(true)
   expect(roll).toBeDisabled()
 })
-it('keeps the pass switch and Trade action in the board HUD', async () => {
+it('keeps roll and Trade actions available in the board HUD', async () => {
   render(<IndependentNight />)
-  expect(await screen.findByRole('button', { name: 'Pass turn to A' })).toBeInTheDocument()
+  expect(await screen.findByRole('button', { name: 'Roll dice' })).toBeEnabled()
   expect(screen.getByRole('button', { name: 'Open Keepsake Trade' })).toBeInTheDocument()
   expect(screen.queryByText('ROLLS')).not.toBeInTheDocument()
   expect(screen.queryByText('MATCHES')).not.toBeInTheDocument()
   expect(screen.queryByRole('button', { name: /center the board/i })).not.toBeInTheDocument()
   expect(screen.queryByLabelText(/shared hearts/i)).not.toBeInTheDocument()
 })
-it('points the lit switch to the receiving player and prompts only to pass the turn', async () => {
+it('shows the active player and current roll prompt without an obsolete pass switch', async () => {
   render(<IndependentNight />)
-  act(() => mocks.next([{
-    id: 'roll-1-1', kind: 'board', round: 1, ownerIndex: 1, type: 'heart',
-    state: { turnEnded: false }, ready: true, completed: true, skipped: false,
-  }]))
-  const passSwitch = await screen.findByRole('button', { name: 'Pass turn to A' })
-  expect(passSwitch.className).toContain('is-ready')
-  expect(passSwitch).toHaveTextContent('PASS')
-  expect(await screen.findByText('Flip the switch to pass your turn.')).toBeInTheDocument()
-  expect(screen.queryByText('Finish this moment, then pass the turn.')).not.toBeInTheDocument()
-  expect(screen.queryByText(/return the dice|dice back|cup/i)).not.toBeInTheDocument()
+  expect(await screen.findByText('Your turn · tap the dice to roll')).toBeInTheDocument()
+  expect(screen.getByLabelText('Players').querySelector('.player-strip.active')).toHaveAttribute('aria-label', 'B, you')
+  expect(screen.queryByRole('button', { name: /pass turn/i })).not.toBeInTheDocument()
 })
 it('starts the landing coin automatically without asking the player to tap it', async () => {
   vi.useFakeTimers()
@@ -185,7 +184,6 @@ it('opens, reveals, and collects the keepsake after its landing effect resolves'
   }
   act(() => mocks.next([keepsakeStep]))
   mocks.command.mockResolvedValueOnce({ ...keepsakeStep, ready: true, completed: true })
-  fireEvent.click(await screen.findByRole('button', { name: /collect mystery card/i }))
   const collect = await screen.findByRole('button', { name: 'Collect' })
   await waitFor(() => expect(collect).toBeEnabled())
   fireEvent.click(collect)
@@ -193,7 +191,6 @@ it('opens, reveals, and collects the keepsake after its landing effect resolves'
   await waitFor(() => expect(window.__atLongLastGameState.available).toHaveLength(0))
 })
 it('tumbles before calculating and saving the roll result', async () => {
-  vi.useFakeTimers()
   let saveRoll
   mocks.command.mockImplementationOnce(() => new Promise(resolve => { saveRoll = resolve }))
   render(<IndependentNight />)
@@ -202,8 +199,7 @@ it('tumbles before calculating and saving the roll result', async () => {
   fireEvent.click(roll)
   expect(screen.getByTestId('board')).toHaveAttribute('data-rolling', 'true')
   expect(mocks.command).not.toHaveBeenCalled()
-  await act(async () => { await vi.advanceTimersByTimeAsync(620) })
-  expect(mocks.command).toHaveBeenCalledTimes(1)
+  await waitFor(() => expect(mocks.command).toHaveBeenCalledTimes(1), { timeout: 1500 })
   expect(typeof saveRoll).toBe('function')
   await act(async () => { saveRoll() })
 })

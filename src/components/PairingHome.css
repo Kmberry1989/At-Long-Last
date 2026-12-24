@@ -356,6 +356,19 @@
   .couple-portrait-stage::before { opacity: .65; }
 }
 .couple-arcade-lobby-link{display:inline-grid;place-items:center;min-height:0;padding:0;border:0;background:transparent;box-shadow:none;line-height:0}
+.lobby-game-links { display: grid; justify-items: center; gap: 6px; }
+.activity-library-lobby-link { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 8px 13px; border: 1px solid #b58b6466; border-radius: 999px; background: #fff5e6d9; color: #704a40; font: inherit; font-size: 12px; font-weight: 800; }
+.activity-library-lobby-link .brand-icon { width: 18px; height: 18px; }
+.activity-library-lobby-link:focus-visible { outline: 3px solid #ffe2a4; outline-offset: 3px; }
+.night-theme-status { width: min(100%, 390px); margin: -2px auto 0; color: #704a40; font-size: 12px; line-height: 1.4; text-align: center; }
+.night-theme-quick-picker { width: min(100%, 390px); margin: -3px auto 2px; color: #704a40; font-size: 12px; text-align: center; }
+.night-theme-quick-picker summary { display: inline-block; padding: 5px 10px; border-radius: 999px; cursor: pointer; font-weight: 750; text-decoration: underline; text-decoration-color: rgba(112, 74, 64, .35); text-underline-offset: 3px; }
+.night-theme-quick-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; padding: 10px 0 4px; }
+.night-theme-quick-option { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 7px 11px; border: 1px solid rgba(142, 93, 74, .22); border-radius: 999px; color: var(--app-ink); background: rgba(255, 251, 247, .8); font: inherit; font-weight: 700; }
+.night-theme-quick-option[aria-checked="true"] { border-color: rgba(198, 84, 102, .58); background: rgba(217, 111, 123, .13); box-shadow: 0 0 0 2px rgba(198, 84, 102, .08); }
+.night-theme-quick-option:disabled { cursor: default; opacity: .65; }
+.night-theme-quick-check { color: #87384e; font-weight: 900; }
+.night-theme-quick-note { max-width: 34ch; margin: 7px auto 0; color: #795a52; font-size: 11px; line-height: 1.4; }
 
 /* Keep the paired wordmark compact while a saved night reconnects. */
 .lobby-screen:has(.game-loading-state) { padding-top: 116px; }
