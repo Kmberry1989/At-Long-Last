@@ -20,6 +20,18 @@ beforeEach(() => {
 })
 afterEach(() => { cleanup(); history.replaceState({}, '', '/') })
 describe('permanent pairing menus', () => {
+  it('opens the arcade from the paired lobby and returns to the game list', async () => {
+    pair()
+    render(<LobbyScreen />)
+    fireEvent.click(screen.getByRole('button', { name: 'Open Our Arcade' }))
+    expect(screen.getByRole('dialog', { name: 'Our Arcade' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'My One and Only!' }))
+    expect(screen.getByRole('dialog', { name: 'My One and Only!' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'All games' }))
+    expect(screen.getByRole('dialog', { name: 'Our Arcade' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Close games' }))
+    expect(screen.queryByRole('dialog', { name: 'Our Arcade' })).toBeNull()
+  })
   it('offers one email invitation form without code or link controls', () => {
     render(<LobbyScreen />)
     expect(screen.getByRole('button', { name: 'Invite your person' })).toBeDisabled()
