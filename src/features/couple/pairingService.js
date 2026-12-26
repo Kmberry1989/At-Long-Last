@@ -109,20 +109,26 @@ export async function unpairAccounts({ db, coupleId, userId }) {
   await runTransaction(db, async (transaction) => {
     const snapshot = await transaction.get(ref)
     if (!snapshot.exists() || !snapshot.data().playerIds.includes(userId)) throw new Error('This connection is unavailable.')
-    const couple = snapshot.data()
-    if (hasCommitted(couple)) throw new Error('This commitment is permanent and cannot be undone.')
-    const inviteRef = doc(db, 'coupleInvites', couple.inviteCode)
-    const publicRef = doc(db, 'publicLobbies', coupleId)
-    const invite = await transaction.get(inviteRef)
-    const publicLobby = await transaction.get(publicRef)
-    const emailRef = doc(db, 'emailInvitations', coupleId)
-    const emailInvite = await transaction.get(emailRef)
-    transaction.update(ref, { status: 'unpaired', activeSessionId: null, visibility: 'private', updatedAt: serverTimestamp() })
+    await closeCouple(transaction, db, snapshot)
     transaction.delete(doc(db, 'playerCouples', userId))
-    if (invite.exists()) transaction.delete(inviteRef)
-    if (publicLobby.exists()) transaction.delete(publicRef)
-    if (emailInvite.exists()) transaction.delete(emailRef)
   })
+}
+
+// The caller either removes the player link or replaces it in this transaction.
+export async function closeCouple(transaction, db, snapshot) {
+  const { id: coupleId, ref } = snapshot
+  const couple = snapshot.data()
+  if (hasCommitted(couple)) throw new Error('This commitment is permanent and cannot be undone.')
+  const inviteRef = doc(db, 'coupleInvites', couple.inviteCode)
+  const publicRef = doc(db, 'publicLobbies', coupleId)
+  const invite = await transaction.get(inviteRef)
+  const publicLobby = await transaction.get(publicRef)
+  const emailRef = doc(db, 'emailInvitations', coupleId)
+  const emailInvite = await transaction.get(emailRef)
+  transaction.update(ref, { status: 'unpaired', activeSessionId: null, visibility: 'private', updatedAt: serverTimestamp() })
+  if (invite.exists()) transaction.delete(inviteRef)
+  if (publicLobby.exists()) transaction.delete(publicRef)
+  if (emailInvite.exists()) transaction.delete(emailRef)
 }
 
 export async function beginPairingNight({ db, coupleId, preset }) {

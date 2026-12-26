@@ -350,13 +350,25 @@ service cloud.firestore {
         && data.get('commitmentEmails', {}).size() == 2;
     }
 
-    function canConnect() {
+    function replacesWaitingRoom(previous, target) {
+      return target != null
+        && coupleData(previous).status == 'waiting'
+        && coupleData(previous).playerIds == [request.auth.uid]
+        && coupleDataAfter(previous).status == 'unpaired'
+        && !existsAfter(/databases/$(database)/documents/emailInvitations/$(previous))
+        && exists(/databases/$(database)/documents/emailInvitations/$(target))
+        && !existsAfter(/databases/$(database)/documents/emailInvitations/$(target))
+        && coupleDataAfter(target).status == 'paired';
+    }
+
+    function canConnect(target) {
       let link = /databases/$(database)/documents/playerCouples/$(request.auth.uid);
       let email = request.auth.token.get('email', '');
       return email.size() > 0
         && !exists(/databases/$(database)/documents/pairingLocks/$(emailLockKey(email)))
         && (!exists(link) || !coupleExists(get(link).data.coupleId)
-          || coupleData(get(link).data.coupleId).status == 'unpaired');
+          || coupleData(get(link).data.coupleId).status == 'unpaired'
+          || replacesWaitingRoom(get(link).data.coupleId, target));
     }
 
     function isActiveParticipant(coupleId) {
@@ -368,7 +380,7 @@ service cloud.firestore {
       let before = resource.data;
       let after = request.resource.data;
       return before.status == 'waiting' && !isCoupleParticipantData(before)
-        && canConnect() && hasNoActiveSession(before)
+        && canConnect(coupleId) && hasNoActiveSession(before)
         && hasOnlyChanged(['playerIds', 'players', 'status', 'updatedAt'])
         && after.status == 'paired' && after.updatedAt == request.time
         && after.playerIds == [before.playerIds[0], request.auth.uid]
@@ -465,7 +477,7 @@ service cloud.firestore {
     function isValidCoupleCreate(coupleId) {
       let data = request.resource.data;
       return isValidCurrentCoupleWrite()
-        && canConnect()
+        && canConnect(null)
         && data.playerIds.size() == 1
         && data.playerIds[0] == request.auth.uid
         && data.status == 'waiting'
@@ -574,7 +586,7 @@ service cloud.firestore {
           )
           || (
             !callerWasParticipant
-            && canConnect()
+            && canConnect(null)
             && changed.hasOnly(['playerIds', 'players', 'status', 'updatedAt'])
             && before.status == 'waiting'
             && hasNoActiveSession(before)
@@ -1697,7 +1709,7 @@ service cloud.firestore {
         && isValidPlayerCoupleLink(request.resource.data)
         && isParticipantAfter(request.resource.data.coupleId)
         && coupleDataAfter(request.resource.data.coupleId).status != 'unpaired'
-        && (canConnect() || (resource != null && resource.data.coupleId == request.resource.data.coupleId));
+        && (canConnect(request.resource.data.coupleId) || (resource != null && resource.data.coupleId == request.resource.data.coupleId));
 
       allow read: if isOwner(userId);
       allow delete: if isOwner(userId) && (!coupleExists(resource.data.coupleId)

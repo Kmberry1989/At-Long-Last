@@ -1,11 +1,12 @@
 /* @vitest-environment jsdom */
 
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 const mockState = vi.hoisted(() => ({
   firebaseContext: null,
   listeners: [],
+  waiting: false,
 }))
 
 vi.mock('./FirebaseAppContext.jsx', () => ({
@@ -31,12 +32,12 @@ vi.mock('firebase/firestore', () => ({
     if (reference.path === 'couples/couple-1') {
       next({
         data: () => ({
-          playerIds: ['u1', 'u2'],
+          playerIds: mockState.waiting ? ['u1'] : ['u1', 'u2'],
           players: [
             { displayName: 'Kyle', uid: 'u1' },
             { displayName: 'Rochelle', uid: 'u2' },
-          ],
-          status: 'paired',
+          ].slice(0, mockState.waiting ? 1 : 2),
+          status: mockState.waiting ? 'waiting' : 'paired',
         }),
         exists: () => true,
         id: 'couple-1',
@@ -59,6 +60,24 @@ vi.mock('./coupleService.js', () => ({
   updateCoupleSessionPreset: vi.fn(),
 }))
 
+vi.mock('./pairingService.js', async (original) => ({ ...await original(), unpairAccounts: vi.fn() }))
+vi.mock('./emailInvitationService.js', async (original) => ({
+  ...await original(),
+  acceptEmailInvitation: vi.fn(),
+  subscribeToEmailInvitations: (_, email, next) => {
+    next([{ id: 'incoming', senderName: 'Alex', senderEmail: 'alex@example.test' }])
+    return vi.fn()
+  },
+  subscribeToSentInvitation: (_, id, next) => {
+    next({ id, status: 'pending', recipientEmail: 'alex@example.test' })
+    return vi.fn()
+  },
+}))
+vi.mock('../session/SessionProvider.jsx', () => ({ useSession: () => ({}) }))
+vi.mock('../../audio/AudioProvider.jsx', () => ({ useAudio: () => ({ setStage: vi.fn() }) }))
+import { LobbyScreen } from '../../components/LobbyScreen.jsx'
+import { unpairAccounts } from './pairingService.js'
+import { acceptEmailInvitation } from './emailInvitationService.js'
 import { CoupleProvider, useCouple } from './CoupleProvider.jsx'
 
 function Probe() {
@@ -69,8 +88,24 @@ function Probe() {
 describe('CoupleProvider', () => {
   afterEach(() => {
     cleanup()
+    mockState.waiting = false
     mockState.firebaseContext = null
     mockState.listeners = []
+  })
+
+  it('does not cancel the waiting room before an unavailable invitation fails', async () => {
+    mockState.waiting = true
+    mockState.firebaseContext = {
+      db: {}, enabled: true, ready: true, isSignedIn: true, userId: 'u1',
+      user: { uid: 'u1', email: 'kyle@example.test', emailVerified: true },
+    }
+    acceptEmailInvitation.mockRejectedValueOnce(new Error('Invitation unavailable'))
+    render(<CoupleProvider><LobbyScreen /></CoupleProvider>)
+    await screen.findByText('Waiting for your person')
+    fireEvent.click(screen.getByRole('button', { name: 'Accept invitation' }))
+    await screen.findByText('Invitation unavailable')
+    expect(screen.getByText('Waiting for your person')).toBeVisible()
+    expect(unpairAccounts).not.toHaveBeenCalled()
   })
 
   it('tears down room listeners and clears the old couple when auth signs out', async () => {

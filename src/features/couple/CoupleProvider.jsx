@@ -240,7 +240,6 @@ export function CoupleProvider({ children }) {
   async function acceptInvitation(invitationId, avatar) {
     setError('')
     try {
-      if (couple?.status === 'waiting') await unpairAccounts({ db, coupleId: couple.id, userId })
       setBlockedCoupleId(null)
       return await acceptEmailInvitation({ db, invitationId, userId, email: user.email, emailVerified: user.emailVerified, displayName: getPreferredName(), avatar })
     } catch (nextError) { setError(nextError.message); throw nextError }

@@ -1,5 +1,6 @@
 import { collection, doc, onSnapshot, query, runTransaction, serverTimestamp, updateDoc, where } from 'firebase/firestore'
 import { buildCreateCouplePayload, createInviteCode } from './coupleService.js'
+import { closeCouple } from './pairingService.js'
 import { PLAYER_THEMES, resolvePlayerAvatar } from './playerAvatar.js'
 import { momentId, momentPayload } from './milestoneService.js'
 
@@ -56,15 +57,15 @@ export async function acceptEmailInvitation({ db, invitationId, userId, email, e
   return runTransaction(db, async (transaction) => {
     const linkRef = doc(db, 'playerCouples', userId)
     const link = await transaction.get(linkRef)
-    if (link.exists()) {
-      const existing = await transaction.get(doc(db, 'couples', link.data().coupleId))
-      if (existing.exists() && existing.data().status !== 'unpaired') throw new Error('Cancel your pending invitation before accepting this one.')
-    }
+    const existing = link.exists() ? await transaction.get(doc(db, 'couples', link.data().coupleId)) : null
+    const waiting = existing?.exists() && existing.data().status === 'waiting' && existing.data().playerIds[0] === userId
+    if (existing?.exists() && existing.data().status !== 'unpaired' && !waiting) throw new Error('You are already connected to your person.')
     const inviteRef = doc(db, 'emailInvitations', invitationId)
     const snapshot = await transaction.get(inviteRef)
     if (!snapshot.exists() || snapshot.data().status !== 'pending') throw new Error('This invitation is no longer available.')
     const invite = snapshot.data()
     if (invite.recipientEmail !== normalizePartnerEmail(email) || invite.senderId === userId) throw new Error('This invitation belongs to a different email address.')
+    if (waiting) await closeCouple(transaction, db, existing)
     const players = [
       { uid: invite.senderId, displayName: invite.senderName, avatar: invite.senderAvatar, ...PLAYER_THEMES[0] },
       { uid: userId, displayName: displayName.trim(), avatar: resolvePlayerAvatar(avatar), ...PLAYER_THEMES[1] },
